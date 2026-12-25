@@ -1,0 +1,1502 @@
+[
+  {
+    "query": "grilled watermellon",
+    "kind": "typo-1",
+    "intent": ["grilled", "watermelon"],
+    "target": "sha256:299a534a143fce72"
+  },
+  {
+    "query": "eggs harissa mozzarella",
+    "kind": "multi-word",
+    "intent": ["eggs", "harissa", "mozzarella"],
+    "target": "sha256:b1e439402f1d2c24"
+  },
+  {
+    "query": "hazelnut meringeus",
+    "kind": "typo-1",
+    "intent": ["hazelnut", "meringues"],
+    "target": "sha256:49c12274fb5b9fb6"
+  },
+  {
+    "query": "rasberry icebox",
+    "kind": "typo-1",
+    "intent": ["raspberry", "icebox"],
+    "target": "sha256:d9fbe43afdef8080"
+  },
+  {
+    "query": "cream biscuits",
+    "kind": "exact",
+    "intent": ["cream", "biscuits"],
+    "target": "sha256:298ae7c51d547b4b"
+  },
+  {
+    "query": "carot smoothie",
+    "kind": "typo-1",
+    "intent": ["carrot", "smoothie"],
+    "target": "sha256:dfeac943f06bcc87"
+  },
+  {
+    "query": "pecans baby sprouts",
+    "kind": "multi-word",
+    "intent": ["pecans", "baby", "sprouts"],
+    "target": "sha256:215242e0b4f1e972"
+  },
+  {
+    "query": "lemon herb turkey",
+    "kind": "exact",
+    "intent": ["lemon", "herb", "turkey"],
+    "target": "sha256:11cd57d87f4b6644"
+  },
+  {
+    "query": "donuts banana",
+    "kind": "typo-1",
+    "intent": ["doughnuts", "banana"],
+    "target": "sha256:b507588033fc7860"
+  },
+  {
+    "query": "beet soup horseradsh",
+    "kind": "typo-1",
+    "intent": ["beet", "soup", "horseradish"],
+    "target": "sha256:a39a5061ba2105bb"
+  },
+  {
+    "query": "slice and bak",
+    "kind": "partial",
+    "intent": ["slice", "and", "bak"],
+    "target": "sha256:ed9a6734e87cb5db"
+  },
+  {
+    "query": "scallions shrimp dipping",
+    "kind": "multi-word",
+    "intent": ["scallions", "shrimp", "dipping"],
+    "target": "sha256:95d3038a35b1728e"
+  },
+  {
+    "query": "sparkling apple",
+    "kind": "exact",
+    "intent": ["sparkling", "apple"],
+    "target": "sha256:91d769e2792abd32"
+  },
+  {
+    "query": "broiled tofu cilanto",
+    "kind": "typo-1",
+    "intent": ["broiled", "tofu", "cilantro"],
+    "target": "sha256:bb3f34048ce74475"
+  },
+  {
+    "query": "red snaper cocnut",
+    "kind": "typo-2",
+    "intent": ["red", "snapper", "coconut"],
+    "target": "sha256:dd628bc8f1266c27"
+  },
+  {
+    "query": "chedder horseradish",
+    "kind": "typo-1",
+    "intent": ["cheddar", "horseradish"],
+    "target": "sha256:05b6b61b6af4d2d7"
+  },
+  {
+    "query": "onions roasted croutons",
+    "kind": "multi-word",
+    "intent": ["onions", "roasted", "croutons"],
+    "target": "sha256:fd3e59c19bf3752a"
+  },
+  { "query": "memela", "kind": "exact", "intent": ["memela"], "target": "sha256:81540e468e8b501c" },
+  {
+    "query": "flourless choclate hazelnut",
+    "kind": "typo-1",
+    "intent": ["flourless", "chocolate", "hazelnut"],
+    "target": "sha256:2d68377822199988"
+  },
+  {
+    "query": "breakfast wraps hummus",
+    "kind": "multi-word",
+    "intent": ["breakfast", "wraps", "hummus"],
+    "target": "sha256:2fd9ddc98dd16712"
+  },
+  {
+    "query": "peach cardamon pie",
+    "kind": "typo-1",
+    "intent": ["peach", "cardamom", "pie"],
+    "target": "sha256:7f7e960ad78933c1"
+  },
+  {
+    "query": "puled chiken cherry",
+    "kind": "typo-2",
+    "intent": ["pulled", "chicken", "cherry"],
+    "target": "sha256:e9eb172a22b90a51"
+  },
+  {
+    "query": "sesame shortbr",
+    "kind": "partial",
+    "intent": ["sesame", "shortbr"],
+    "target": "sha256:13424dfd1975529b"
+  },
+  {
+    "query": "gin cherries cake",
+    "kind": "multi-word",
+    "intent": ["gin", "cherries", "cake"],
+    "target": "sha256:5d3829b6e037aa4d"
+  },
+  {
+    "query": "angry lobster",
+    "kind": "exact",
+    "intent": ["angry", "lobster"],
+    "target": "sha256:c9b77bc91eac3c9b"
+  },
+  {
+    "query": "potato cake",
+    "kind": "exact",
+    "intent": ["potato", "cake"],
+    "target": "sha256:c70fb48344c39fc5"
+  },
+  {
+    "query": "shrimp spi",
+    "kind": "partial",
+    "intent": ["shrimp", "spi"],
+    "target": "sha256:2316719225d6bcc9"
+  },
+  {
+    "query": "make ahead mashd",
+    "kind": "typo-1",
+    "intent": ["make", "ahead", "mashed"],
+    "target": "sha256:7580e9ea9d25bdee"
+  },
+  {
+    "query": "wontom triangles",
+    "kind": "typo-1",
+    "intent": ["wonton", "triangles"],
+    "target": "sha256:75cdffe3b32306ac"
+  },
+  {
+    "query": "vegan cheescake",
+    "kind": "typo-1",
+    "intent": ["vegan", "cheesecake"],
+    "target": "sha256:6bf4a641cf1036fe"
+  },
+  {
+    "query": "pea bean salad",
+    "kind": "multi-word",
+    "intent": ["pea", "bean", "salad"],
+    "target": "sha256:a9f33d13b9c165bd"
+  },
+  {
+    "query": "brased lam shanks gremolata",
+    "kind": "typo-2",
+    "intent": ["braised", "lamb", "shanks", "gremolata"],
+    "target": "sha256:ad5482e9adf46a6a"
+  },
+  {
+    "query": "coffee crunch bars",
+    "kind": "exact",
+    "intent": ["coffee", "crunch", "bars"],
+    "target": "sha256:6d95f6bbb2433c5b"
+  },
+  {
+    "query": "ginger floats",
+    "kind": "multi-word",
+    "intent": ["ginger", "floats"],
+    "target": "sha256:f3fcb5ba020ef8c4"
+  },
+  {
+    "query": "creamy mac and chese",
+    "kind": "typo-1",
+    "intent": ["creamy", "mac", "and", "cheese"],
+    "target": "sha256:b3c690e83b2d9d43"
+  },
+  {
+    "query": "fennel lamb shanks",
+    "kind": "multi-word",
+    "intent": ["fennel", "lamb", "shanks"],
+    "target": "sha256:4da1ed2b2f855c14"
+  },
+  {
+    "query": "spoon cookies",
+    "kind": "exact",
+    "intent": ["spoon", "cookies"],
+    "target": "sha256:17380c6e8cb11d70"
+  },
+  {
+    "query": "rasberry creme fresh tart",
+    "kind": "typo-2",
+    "intent": ["raspberry", "creme", "fraiche", "tart"],
+    "target": "sha256:97a6725155216b02"
+  },
+  {
+    "query": "two bean tur",
+    "kind": "partial",
+    "intent": ["two", "bean", "tur"],
+    "target": "sha256:b5fa5db48b81d1fc"
+  },
+  {
+    "query": "bone marow",
+    "kind": "typo-1",
+    "intent": ["bone", "marrow"],
+    "target": "sha256:096d999f2619da5b"
+  },
+  {
+    "query": "bleeding hea",
+    "kind": "partial",
+    "intent": ["bleeding", "hea"],
+    "target": "sha256:7f4a1f7984c063e3"
+  },
+  {
+    "query": "lemon merange ice crem pie",
+    "kind": "typo-2",
+    "intent": ["lemon", "meringue", "ice", "cream", "pie"],
+    "target": "sha256:477a873246db9c68"
+  },
+  {
+    "query": "mezcal hibis",
+    "kind": "partial",
+    "intent": ["mezcal", "hibis"],
+    "target": "sha256:2d53080d16b3d5a8"
+  },
+  {
+    "query": "tourtierre",
+    "kind": "typo-1",
+    "intent": ["tourtiere"],
+    "target": "sha256:1bffc1af11a23b2a"
+  },
+  {
+    "query": "bacon corn muffins",
+    "kind": "exact",
+    "intent": ["bacon", "corn", "muffins"],
+    "target": "sha256:1f0e5623d77e092a"
+  },
+  {
+    "query": "boiled peanuts",
+    "kind": "exact",
+    "intent": ["boiled", "peanuts"],
+    "target": "sha256:11ab20b09d0d7b3c"
+  },
+  {
+    "query": "zuchini rice gratin",
+    "kind": "typo-1",
+    "intent": ["zucchini", "rice", "gratin"],
+    "target": "sha256:455ca0ce923d2ff2"
+  },
+  {
+    "query": "homade harisa",
+    "kind": "typo-2",
+    "intent": ["homemade", "harissa"],
+    "target": "sha256:b5335fa170fb9d66"
+  },
+  {
+    "query": "cheese toast greens",
+    "kind": "multi-word",
+    "intent": ["cheese", "toast", "greens"],
+    "target": "sha256:6d3761fa55aef7bf"
+  },
+  { "query": "limon", "kind": "partial", "intent": ["limon"], "target": "sha256:9310ca8b9d2cd4e7" },
+  {
+    "query": "hash bown cakes",
+    "kind": "typo-1",
+    "intent": ["hash", "brown", "cakes"],
+    "target": "sha256:45ecca13c505f33d"
+  },
+  {
+    "query": "potato salad prosciutto truffle",
+    "kind": "multi-word",
+    "intent": ["potato", "salad", "prosciutto", "truffle"],
+    "target": "sha256:33f01037ec4a6ae6"
+  },
+  {
+    "query": "tricolor veg",
+    "kind": "partial",
+    "intent": ["tricolor", "veg"],
+    "target": "sha256:51d7a6b8f84a282c"
+  },
+  {
+    "query": "mini chur",
+    "kind": "partial",
+    "intent": ["mini", "chur"],
+    "target": "sha256:29be883972d587bd"
+  },
+  {
+    "query": "duk egg cake",
+    "kind": "typo-1",
+    "intent": ["duck", "egg", "cake"],
+    "target": "sha256:93ebadaf5b6483d0"
+  },
+  {
+    "query": "southern fried chicken",
+    "kind": "exact",
+    "intent": ["southern", "fried", "chicken"],
+    "target": "sha256:ab3aa0af44d7cba9"
+  },
+  {
+    "query": "canoli",
+    "kind": "typo-1",
+    "intent": ["cannoli"],
+    "target": "sha256:635beaa420c303a8"
+  },
+  {
+    "query": "saltimb",
+    "kind": "partial",
+    "intent": ["saltimb"],
+    "target": "sha256:7b8af8eb09120891"
+  },
+  {
+    "query": "esy aoili",
+    "kind": "typo-2",
+    "intent": ["easy", "aioli"],
+    "target": "sha256:5ffd66ca36f9b218"
+  },
+  {
+    "query": "cripsy garbonzo",
+    "kind": "typo-2",
+    "intent": ["crispy", "garbanzo"],
+    "target": "sha256:11501dffb894589b"
+  },
+  {
+    "query": "salad spring green simple",
+    "kind": "multi-word",
+    "intent": ["salad", "spring", "green", "simple"],
+    "target": "sha256:c55bc11a83d4926c"
+  },
+  {
+    "query": "sea breeze",
+    "kind": "exact",
+    "intent": ["sea", "breeze"],
+    "target": "sha256:5df8a9054011d01d"
+  },
+  {
+    "query": "salt cod confti",
+    "kind": "typo-1",
+    "intent": ["salt", "cod", "confit"],
+    "target": "sha256:75ffd82af22b6fbe"
+  },
+  {
+    "query": "alsation chese tart",
+    "kind": "typo-2",
+    "intent": ["alsatian", "cheese", "tart"],
+    "target": "sha256:853264a889029ca3"
+  },
+  {
+    "query": "pepper zucchini grilled",
+    "kind": "multi-word",
+    "intent": ["pepper", "zucchini", "grilled"],
+    "target": "sha256:3b90365f5bb3a55c"
+  },
+  {
+    "query": "panna cotta sab",
+    "kind": "partial",
+    "intent": ["panna", "cotta", "sab"],
+    "target": "sha256:fb8d122a2dcc6add"
+  },
+  {
+    "query": "bouillabase simplfied",
+    "kind": "typo-2",
+    "intent": ["bouillabaisse", "simplified"],
+    "target": "sha256:0f6fa2ead11aaa00"
+  },
+  {
+    "query": "basil lime peaches",
+    "kind": "multi-word",
+    "intent": ["basil", "lime", "peaches"],
+    "target": "sha256:a76ef936755d2be3"
+  },
+  {
+    "query": "kabocha pork stirfy",
+    "kind": "typo-1",
+    "intent": ["kabocha", "pork", "stir"],
+    "target": "sha256:39de5bdc2035cad8"
+  },
+  {
+    "query": "ukrainian gra",
+    "kind": "partial",
+    "intent": ["ukrainian", "gra"],
+    "target": "sha256:551980f0da96098a"
+  },
+  {
+    "query": "pineapple mustard ham",
+    "kind": "multi-word",
+    "intent": ["pineapple", "mustard", "ham"],
+    "target": "sha256:15c5d29dd2073005"
+  },
+  {
+    "query": "borsht horsradish terine",
+    "kind": "typo-2",
+    "intent": ["borscht", "horseradish", "terrine"],
+    "target": "sha256:016ed07f844dc785"
+  },
+  {
+    "query": "salmon yogurt cilantro",
+    "kind": "multi-word",
+    "intent": ["salmon", "yogurt", "cilantro"],
+    "target": "sha256:bf4d5b7b436b8855"
+  },
+  {
+    "query": "leek pea ris",
+    "kind": "partial",
+    "intent": ["leek", "pea", "ris"],
+    "target": "sha256:d3a63a2585679c2b"
+  },
+  {
+    "query": "puttanesca",
+    "kind": "exact",
+    "intent": ["puttanesca"],
+    "target": "sha256:3f1cb0e1d5417aaa"
+  },
+  {
+    "query": "swordfsh tostaditas",
+    "kind": "typo-1",
+    "intent": ["swordfish", "tostaditas"],
+    "target": "sha256:97b56fa00bf4f5bf"
+  },
+  {
+    "query": "seattle tun",
+    "kind": "partial",
+    "intent": ["seattle", "tun"],
+    "target": "sha256:135efc7dd24705ed"
+  },
+  {
+    "query": "mexican chocolate mouse",
+    "kind": "typo-1",
+    "intent": ["mexican", "chocolate", "mousse"],
+    "target": "sha256:b9028ba3f643bef4"
+  },
+  {
+    "query": "green beans mush",
+    "kind": "partial",
+    "intent": ["green", "beans", "mush"],
+    "target": "sha256:050e5fc4175e3ee2"
+  },
+  {
+    "query": "cold brew coffee",
+    "kind": "exact",
+    "intent": ["cold", "brew", "coffee"],
+    "target": "sha256:0dbf2182da17c212"
+  },
+  {
+    "query": "green godess little gem",
+    "kind": "typo-1",
+    "intent": ["green", "goddess", "little", "gem"],
+    "target": "sha256:b75f4941698dce4e"
+  },
+  {
+    "query": "far breton",
+    "kind": "exact",
+    "intent": ["far", "breton"],
+    "target": "sha256:e521ba7d9104834e"
+  },
+  {
+    "query": "white bean dip",
+    "kind": "multi-word",
+    "intent": ["white", "bean", "dip"],
+    "target": "sha256:57b507252d8a0375"
+  },
+  {
+    "query": "cranbery sauce port",
+    "kind": "typo-1",
+    "intent": ["cranberry", "sauce", "port"],
+    "target": "sha256:41a5cab5b8c4debf"
+  },
+  {
+    "query": "cranberry bun",
+    "kind": "partial",
+    "intent": ["cranberry", "bun"],
+    "target": "sha256:bb06a73ebca83958"
+  },
+  {
+    "query": "watermelon tomato",
+    "kind": "multi-word",
+    "intent": ["watermelon", "tomato"],
+    "target": "sha256:e5740a0bd26ecf3e"
+  },
+  {
+    "query": "flag cak",
+    "kind": "partial",
+    "intent": ["flag", "cak"],
+    "target": "sha256:df20cc2ea57f7f66"
+  },
+  {
+    "query": "pickled turnps",
+    "kind": "typo-1",
+    "intent": ["pickled", "turnips"],
+    "target": "sha256:2fd72334a0a939e9"
+  },
+  {
+    "query": "harvest tart",
+    "kind": "exact",
+    "intent": ["harvest", "tart"],
+    "target": "sha256:c177ba085057127b"
+  },
+  {
+    "query": "chiken shnitzel spaetzel",
+    "kind": "typo-2",
+    "intent": ["chicken", "schnitzel", "spaetzle"],
+    "target": "sha256:cb21f267d29be7b2"
+  },
+  {
+    "query": "shrimp scampi",
+    "kind": "exact",
+    "intent": ["shrimp", "scampi"],
+    "target": "sha256:1f258e7417366ef4"
+  },
+  {
+    "query": "souflee cheescake",
+    "kind": "typo-2",
+    "intent": ["souffleed", "cheesecake"],
+    "target": "sha256:f93c4d4e2ccf07ac"
+  },
+  {
+    "query": "lemon corriander chicken",
+    "kind": "typo-1",
+    "intent": ["lemon", "coriander", "chicken"],
+    "target": "sha256:6f05dc2368fcaef6"
+  },
+  {
+    "query": "sausage rag",
+    "kind": "partial",
+    "intent": ["sausage", "rag"],
+    "target": "sha256:af4d14763c621d11"
+  },
+  {
+    "query": "arugula goat cheese raviolli",
+    "kind": "typo-1",
+    "intent": ["arugula", "goat", "cheese", "ravioli"],
+    "target": "sha256:6b25803ec1f99fa4"
+  },
+  {
+    "query": "goat cheese chive potatoes",
+    "kind": "multi-word",
+    "intent": ["goat", "cheese", "chive", "potatoes"],
+    "target": "sha256:1132d4c30208aa13"
+  },
+  {
+    "query": "beef chili",
+    "kind": "exact",
+    "intent": ["beef", "chili"],
+    "target": "sha256:dfc7c8c59d563602"
+  },
+  {
+    "query": "lamb chops with lemon",
+    "kind": "exact",
+    "intent": ["lamb", "chops", "with", "lemon"],
+    "target": "sha256:27d77e779439efb1"
+  },
+  {
+    "query": "pear bacon bread",
+    "kind": "multi-word",
+    "intent": ["pear", "bacon", "bread"],
+    "target": "sha256:5fb479b2bb1607bf"
+  },
+  {
+    "query": "atlanta briskit",
+    "kind": "typo-1",
+    "intent": ["atlanta", "brisket"],
+    "target": "sha256:237603fb78d8c09e"
+  },
+  {
+    "query": "hamburger sou",
+    "kind": "partial",
+    "intent": ["hamburger", "sou"],
+    "target": "sha256:d7054208977ad95c"
+  },
+  {
+    "query": "carmelized shalot mash",
+    "kind": "typo-2",
+    "intent": ["caramelized", "shallot", "mashed"],
+    "target": "sha256:3fa6b41a26760c83"
+  },
+  {
+    "query": "old fashoned lemonade",
+    "kind": "typo-1",
+    "intent": ["old", "fashioned", "lemonade"],
+    "target": "sha256:09dd3cb199c94376"
+  },
+  {
+    "query": "grandma sty",
+    "kind": "partial",
+    "intent": ["grandma", "sty"],
+    "target": "sha256:6b84497295f094cb"
+  },
+  {
+    "query": "soy marinted fish",
+    "kind": "typo-1",
+    "intent": ["soy", "marinated", "fish"],
+    "target": "sha256:bb036cc4811c736d"
+  },
+  {
+    "query": "polenta greens bake",
+    "kind": "multi-word",
+    "intent": ["polenta", "greens", "bake"],
+    "target": "sha256:15816487d85614a6"
+  },
+  {
+    "query": "rhubarb chut",
+    "kind": "partial",
+    "intent": ["rhubarb", "chut"],
+    "target": "sha256:55080b9da20f0faf"
+  },
+  {
+    "query": "brochete lapin pruno",
+    "kind": "typo-2",
+    "intent": ["brochette", "lapin", "pruneaux"],
+    "target": "sha256:e3e96403750f5498"
+  },
+  {
+    "query": "cod oysters black",
+    "kind": "multi-word",
+    "intent": ["cod", "oysters", "black"],
+    "target": "sha256:21746b984eef06ca"
+  },
+  {
+    "query": "silky turky gravy",
+    "kind": "typo-1",
+    "intent": ["silky", "turkey", "gravy"],
+    "target": "sha256:f77c25c72e9adaa9"
+  },
+  {
+    "query": "chery chipolte chili",
+    "kind": "typo-2",
+    "intent": ["cherry", "chipotle", "chili"],
+    "target": "sha256:d188bb2b64e14ed8"
+  },
+  {
+    "query": "hot mead",
+    "kind": "exact",
+    "intent": ["hot", "mead"],
+    "target": "sha256:a1107079afea6216"
+  },
+  {
+    "query": "glutin free buckweat wafles",
+    "kind": "typo-2",
+    "intent": ["gluten", "free", "buckwheat", "waffles"],
+    "target": "sha256:3b29592a74bfa604"
+  },
+  {
+    "query": "tapioka pilaf",
+    "kind": "typo-1",
+    "intent": ["tapioca", "pilaf"],
+    "target": "sha256:e91d683813736586"
+  },
+  {
+    "query": "crunch bars",
+    "kind": "exact",
+    "intent": ["crunch", "bars"],
+    "target": "sha256:ebab61811902b7c1"
+  },
+  {
+    "query": "sausage challah stuffing",
+    "kind": "multi-word",
+    "intent": ["sausage", "challah", "stuffing"],
+    "target": "sha256:497e3b291230f065"
+  },
+  {
+    "query": "drumstiks rice",
+    "kind": "typo-1",
+    "intent": ["drumsticks", "rice"],
+    "target": "sha256:2dfc77540f069b5b"
+  },
+  {
+    "query": "planked fig",
+    "kind": "partial",
+    "intent": ["planked", "fig"],
+    "target": "sha256:27066ec31a084b3e"
+  },
+  {
+    "query": "blackeyed pea salat vinagrette",
+    "kind": "typo-2",
+    "intent": ["black", "eyed", "pea", "salad", "vinaigrette"],
+    "target": "sha256:8932ca13ab4df0ae"
+  },
+  {
+    "query": "salami bit",
+    "kind": "partial",
+    "intent": ["salami", "bit"],
+    "target": "sha256:275ac1b3ac86cfd5"
+  },
+  {
+    "query": "shrimp mango salad",
+    "kind": "exact",
+    "intent": ["shrimp", "mango", "salad"],
+    "target": "sha256:ffb7af274f8e6c65"
+  },
+  {
+    "query": "cardomom pound cake",
+    "kind": "typo-1",
+    "intent": ["cardamom", "pound", "cake"],
+    "target": "sha256:89a8e24b90756f0a"
+  },
+  {
+    "query": "spicey lamb egplant",
+    "kind": "typo-2",
+    "intent": ["spicy", "lamb", "eggplant"],
+    "target": "sha256:bf66361ae17b3c32"
+  },
+  {
+    "query": "tuna capers spaghetti",
+    "kind": "multi-word",
+    "intent": ["tuna", "capers", "spaghetti"],
+    "target": "sha256:f5a987e36567f8b4"
+  },
+  {
+    "query": "cranberry pepper jely",
+    "kind": "typo-1",
+    "intent": ["cranberry", "pepper", "jelly"],
+    "target": "sha256:9584581919e8186e"
+  },
+  {
+    "query": "pinapple agua fresca",
+    "kind": "typo-1",
+    "intent": ["pineapple", "agua", "fresca"],
+    "target": "sha256:77e3779e640f2832"
+  },
+  {
+    "query": "safron shrimp paella",
+    "kind": "typo-1",
+    "intent": ["saffron", "shrimp", "paella"],
+    "target": "sha256:a9cbb9ad06fccd97"
+  },
+  {
+    "query": "lobstar fra diablo",
+    "kind": "typo-2",
+    "intent": ["lobster", "fra", "diavolo"],
+    "target": "sha256:35bb4303032601cc"
+  },
+  {
+    "query": "summer tomatoes herbs",
+    "kind": "multi-word",
+    "intent": ["summer", "tomatoes", "herbs"],
+    "target": "sha256:a5a4304eafe45ed8"
+  },
+  {
+    "query": "curryed lentil colrabi",
+    "kind": "typo-2",
+    "intent": ["curried", "lentil", "kohlrabi"],
+    "target": "sha256:5143b9dde268bbe8"
+  },
+  {
+    "query": "green goddess dressing",
+    "kind": "exact",
+    "intent": ["green", "goddess", "dressing"],
+    "target": "sha256:85375e94af72efdc"
+  },
+  {
+    "query": "skillet steak spring",
+    "kind": "partial",
+    "intent": ["skillet", "steak", "spring"],
+    "target": "sha256:f7ffcd84438036bc"
+  },
+  {
+    "query": "stiky rice chineese sausge",
+    "kind": "typo-2",
+    "intent": ["sticky", "rice", "chinese", "sausage"],
+    "target": "sha256:a1c1275b814cbd41"
+  },
+  {
+    "query": "chicken alfedo",
+    "kind": "typo-1",
+    "intent": ["chicken", "alfredo"],
+    "target": "sha256:33320fe97fa217b7"
+  },
+  {
+    "query": "shrimp ginger but",
+    "kind": "partial",
+    "intent": ["shrimp", "ginger", "but"],
+    "target": "sha256:6103b0830b8784b2"
+  },
+  {
+    "query": "sauted shrimp romseco",
+    "kind": "typo-2",
+    "intent": ["sauteed", "shrimp", "romesco"],
+    "target": "sha256:c10e3f8a0df9b6ae"
+  },
+  {
+    "query": "fontina quich",
+    "kind": "typo-1",
+    "intent": ["fontina", "quiche"],
+    "target": "sha256:c128e1654777e1c5"
+  },
+  {
+    "query": "southwest veggie casserole",
+    "kind": "exact",
+    "intent": ["southwest", "veggie", "casserole"],
+    "target": "sha256:536f9e1a2cbf753a"
+  },
+  {
+    "query": "cauliflower capers jalapeno",
+    "kind": "multi-word",
+    "intent": ["cauliflower", "capers", "jalapeno"],
+    "target": "sha256:ff7d6c737d7bc849"
+  },
+  {
+    "query": "chorizo lemon but",
+    "kind": "partial",
+    "intent": ["chorizo", "lemon", "but"],
+    "target": "sha256:bd9245e9049bf15c"
+  },
+  {
+    "query": "peanut butter banana muffins",
+    "kind": "exact",
+    "intent": ["peanut", "butter", "banana", "muffins"],
+    "target": "sha256:5bafb3973b408501"
+  },
+  { "query": "purit", "kind": "partial", "intent": ["purit"], "target": "sha256:c3630bbca0343abf" },
+  {
+    "query": "smashed potatos",
+    "kind": "typo-1",
+    "intent": ["smashed", "potatoes"],
+    "target": "sha256:59338598ca1bf3b4"
+  },
+  {
+    "query": "burgers thai turkey",
+    "kind": "multi-word",
+    "intent": ["burgers", "thai", "turkey"],
+    "target": "sha256:5926ebfb7d38bbd9"
+  },
+  {
+    "query": "pasion fruit jello wip",
+    "kind": "typo-2",
+    "intent": ["passion", "fruit", "jell", "whip"],
+    "target": "sha256:8becbafcb42194f8"
+  },
+  {
+    "query": "classic potato gratin",
+    "kind": "exact",
+    "intent": ["classic", "potato", "gratin"],
+    "target": "sha256:1f82677393f10288"
+  },
+  {
+    "query": "salmon rice bowl",
+    "kind": "partial",
+    "intent": ["salmon", "rice", "bowl"],
+    "target": "sha256:1f009e9a4015f857"
+  },
+  {
+    "query": "green papaya salad",
+    "kind": "exact",
+    "intent": ["green", "papaya", "salad"],
+    "target": "sha256:e540564d004e5105"
+  },
+  {
+    "query": "chipotle snapper",
+    "kind": "multi-word",
+    "intent": ["chipotle", "snapper"],
+    "target": "sha256:8f0e95fef1c77559"
+  },
+  {
+    "query": "sour cherry relish",
+    "kind": "exact",
+    "intent": ["sour", "cherry", "relish"],
+    "target": "sha256:b1d0c4e8014fcde2"
+  },
+  {
+    "query": "carrot tarragon soop",
+    "kind": "typo-1",
+    "intent": ["carrot", "tarragon", "soup"],
+    "target": "sha256:7db18566948bbddc"
+  },
+  {
+    "query": "mamay milkshak",
+    "kind": "typo-2",
+    "intent": ["mamey", "milkshake"],
+    "target": "sha256:450864c3aa644cab"
+  },
+  {
+    "query": "almond banana smoo",
+    "kind": "partial",
+    "intent": ["almond", "banana", "smoo"],
+    "target": "sha256:4f4326dcb98673f0"
+  },
+  {
+    "query": "peach proscuitto crostini",
+    "kind": "typo-1",
+    "intent": ["peach", "prosciutto", "crostini"],
+    "target": "sha256:6167b731f9862263"
+  },
+  {
+    "query": "cajun spice mix",
+    "kind": "exact",
+    "intent": ["cajun", "spice", "mix"],
+    "target": "sha256:6166d02fce01d761"
+  },
+  {
+    "query": "hake green sauce potatoes",
+    "kind": "multi-word",
+    "intent": ["hake", "green", "sauce", "potatoes"],
+    "target": "sha256:9bb42666c3fe471e"
+  },
+  {
+    "query": "gias mushroms",
+    "kind": "typo-1",
+    "intent": ["gias", "mushrooms"],
+    "target": "sha256:5f6d272a050e9e44"
+  },
+  {
+    "query": "chiken schnitzle mozarella",
+    "kind": "typo-2",
+    "intent": ["chicken", "schnitzel", "mozzarella"],
+    "target": "sha256:614ddbe772459796"
+  },
+  {
+    "query": "tomatilo salsa verda",
+    "kind": "typo-2",
+    "intent": ["tomatillo", "salsa", "verde"],
+    "target": "sha256:3fced38509d520a1"
+  },
+  {
+    "query": "blueberry oaty mufins",
+    "kind": "typo-1",
+    "intent": ["blueberry", "oaty", "muffins"],
+    "target": "sha256:1b9672618ccd94c6"
+  },
+  {
+    "query": "british fool",
+    "kind": "exact",
+    "intent": ["british", "fool"],
+    "target": "sha256:1581194239a9f5bf"
+  },
+  {
+    "query": "pumpkin cheesecak marshmellow",
+    "kind": "typo-2",
+    "intent": ["pumpkin", "cheesecake", "marshmallow"],
+    "target": "sha256:657163045d9992f4"
+  },
+  {
+    "query": "squash panzanella miso chicken",
+    "kind": "multi-word",
+    "intent": ["squash", "panzanella", "miso", "chicken"],
+    "target": "sha256:c7f62f0ab2457fd6"
+  },
+  {
+    "query": "four cheese manicoti",
+    "kind": "typo-1",
+    "intent": ["four", "cheese", "manicotti"],
+    "target": "sha256:d7c68ba90ad20b80"
+  },
+  {
+    "query": "peanut better blo",
+    "kind": "partial",
+    "intent": ["peanut", "better", "blo"],
+    "target": "sha256:19b46fa448270203"
+  },
+  {
+    "query": "creamed greens tar",
+    "kind": "partial",
+    "intent": ["creamed", "greens", "tar"],
+    "target": "sha256:575bbd64d053dbd4"
+  },
+  {
+    "query": "toasted coconut carmel sundaes",
+    "kind": "typo-1",
+    "intent": ["toasted", "coconut", "caramel", "sundaes"],
+    "target": "sha256:276bf5d2abb8972d"
+  },
+  {
+    "query": "snickerdoodel cookies",
+    "kind": "typo-1",
+    "intent": ["snickerdoodle", "cookies"],
+    "target": "sha256:5d5c8adb290689ef"
+  },
+  {
+    "query": "enchilladas divorcidas",
+    "kind": "typo-2",
+    "intent": ["enchiladas", "divorciadas"],
+    "target": "sha256:25cea62993c9beb3"
+  },
+  {
+    "query": "panell",
+    "kind": "partial",
+    "intent": ["panell"],
+    "target": "sha256:f78fba8a31be903e"
+  },
+  {
+    "query": "pork asparagus stir fry",
+    "kind": "exact",
+    "intent": ["pork", "asparagus", "stir", "fry"],
+    "target": "sha256:e96a9090a85b9146"
+  },
+  {
+    "query": "cardamon waffles",
+    "kind": "typo-1",
+    "intent": ["cardamom", "waffles"],
+    "target": "sha256:479334b2a466ee70"
+  },
+  {
+    "query": "samon canelloni",
+    "kind": "typo-2",
+    "intent": ["salmon", "cannelloni"],
+    "target": "sha256:75a2b04b2096858c"
+  },
+  {
+    "query": "crustless quiche",
+    "kind": "exact",
+    "intent": ["crustless", "quiche"],
+    "target": "sha256:8beae510c8804c51"
+  },
+  {
+    "query": "egg sandwiches grilled cheese",
+    "kind": "multi-word",
+    "intent": ["egg", "sandwiches", "grilled", "cheese"],
+    "target": "sha256:b38b7743c675b28d"
+  },
+  {
+    "query": "mexican pasta surprise",
+    "kind": "exact",
+    "intent": ["mexican", "pasta", "surprise"],
+    "target": "sha256:6f16e79c2e2e7c81"
+  },
+  {
+    "query": "farro chicken corn salad",
+    "kind": "multi-word",
+    "intent": ["farro", "chicken", "corn", "salad"],
+    "target": "sha256:13afa68d22248a77"
+  },
+  {
+    "query": "indian tomato soup crabmet",
+    "kind": "typo-1",
+    "intent": ["indian", "tomato", "soup", "crabmeat"],
+    "target": "sha256:370955f9a733bfb8"
+  },
+  {
+    "query": "garotxa serano penne",
+    "kind": "typo-2",
+    "intent": ["garrotxa", "serrano", "penne"],
+    "target": "sha256:cba2eac6a2d8f55b"
+  },
+  {
+    "query": "tarragon lobster rol",
+    "kind": "typo-1",
+    "intent": ["tarragon", "lobster", "roll"],
+    "target": "sha256:edb8ad0ece44dcdd"
+  },
+  {
+    "query": "mortad",
+    "kind": "partial",
+    "intent": ["mortad"],
+    "target": "sha256:01ace610bf3618cc"
+  },
+  {
+    "query": "white choc pumpkin mou",
+    "kind": "partial",
+    "intent": ["white", "choc", "pumpkin", "mou"],
+    "target": "sha256:a925147e6c32e1c7"
+  },
+  {
+    "query": "asparagus spring oni",
+    "kind": "partial",
+    "intent": ["asparagus", "spring", "oni"],
+    "target": "sha256:7f1faafac21bec0d"
+  },
+  {
+    "query": "crispy fish sticks",
+    "kind": "exact",
+    "intent": ["crispy", "fish", "sticks"],
+    "target": "sha256:0fc80da0956e5885"
+  },
+  {
+    "query": "coconut lime mussles",
+    "kind": "typo-1",
+    "intent": ["coconut", "lime", "mussels"],
+    "target": "sha256:498620c02d77f1f7"
+  },
+  {
+    "query": "overnite porige",
+    "kind": "typo-2",
+    "intent": ["overnight", "porridge"],
+    "target": "sha256:554f98827246b7ad"
+  },
+  {
+    "query": "jeanes glutin free flour",
+    "kind": "typo-2",
+    "intent": ["jeannes", "gluten", "free", "flour"],
+    "target": "sha256:0719e66a4c87753a"
+  },
+  {
+    "query": "tex mex las",
+    "kind": "partial",
+    "intent": ["tex", "mex", "las"],
+    "target": "sha256:8bfa25d9ffba4226"
+  },
+  {
+    "query": "no churn labne lime icecream",
+    "kind": "typo-2",
+    "intent": ["churn", "labneh", "lime", "ice", "cream"],
+    "target": "sha256:99eb737d1afa88ac"
+  },
+  {
+    "query": "raspberry lemon heart",
+    "kind": "partial",
+    "intent": ["raspberry", "lemon", "heart"],
+    "target": "sha256:d507db75780be99f"
+  },
+  {
+    "query": "chocolate rice crispies",
+    "kind": "typo-1",
+    "intent": ["chocolate", "rice", "krispies"],
+    "target": "sha256:bfc730966e6601af"
+  },
+  { "query": "mhann", "kind": "partial", "intent": ["mhann"], "target": "sha256:c963a40e4c98cea3" },
+  {
+    "query": "puerto rican pinapple rum cak",
+    "kind": "typo-2",
+    "intent": ["puerto", "rican", "pineapple", "rum", "cake"],
+    "target": "sha256:07e09a8037deadd5"
+  },
+  {
+    "query": "double decker choc",
+    "kind": "partial",
+    "intent": ["double", "decker", "choc"],
+    "target": "sha256:df25503c1b559008"
+  },
+  {
+    "query": "oatmeal raisen cookies",
+    "kind": "typo-1",
+    "intent": ["oatmeal", "raisin", "cookies"],
+    "target": "sha256:255a3cc9e02a59cb"
+  },
+  {
+    "query": "garlic cheese crostini",
+    "kind": "exact",
+    "intent": ["garlic", "cheese", "crostini"],
+    "target": "sha256:d592e8f8b8d996a7"
+  },
+  {
+    "query": "brandyed hot choclate",
+    "kind": "typo-2",
+    "intent": ["brandied", "hot", "chocolate"],
+    "target": "sha256:f9d639cdc82da31f"
+  },
+  {
+    "query": "apple bok choi salad",
+    "kind": "typo-1",
+    "intent": ["apple", "bok", "choy", "salad"],
+    "target": "sha256:031fec298442fd87"
+  },
+  {
+    "query": "cranberry cobb",
+    "kind": "partial",
+    "intent": ["cranberry", "cobb"],
+    "target": "sha256:73c633aee39cc7b2"
+  },
+  {
+    "query": "morrocan squash stew",
+    "kind": "typo-1",
+    "intent": ["moroccan", "squash", "stew"],
+    "target": "sha256:63163c59ce5d1e6b"
+  },
+  {
+    "query": "beet tart",
+    "kind": "partial",
+    "intent": ["beet", "tart"],
+    "target": "sha256:5fa6115250a08355"
+  },
+  {
+    "query": "gras fed meatlof bacon",
+    "kind": "typo-2",
+    "intent": ["grass", "fed", "meatloaf", "bacon"],
+    "target": "sha256:ad4d04f3435f5f71"
+  },
+  {
+    "query": "mango bred pudding",
+    "kind": "typo-1",
+    "intent": ["mango", "bread", "pudding"],
+    "target": "sha256:332c08f308fae104"
+  },
+  {
+    "query": "avocado cups pom",
+    "kind": "partial",
+    "intent": ["avocado", "cups", "pom"],
+    "target": "sha256:af9dffe7546033c6"
+  },
+  {
+    "query": "plum kutchen",
+    "kind": "typo-1",
+    "intent": ["plum", "kuchen"],
+    "target": "sha256:ab250e7c3dcbc290"
+  },
+  {
+    "query": "homemade buttermilk",
+    "kind": "exact",
+    "intent": ["homemade", "buttermilk"],
+    "target": "sha256:a50bab9eb48548e2"
+  },
+  {
+    "query": "delecata squash brussel sprouts",
+    "kind": "typo-2",
+    "intent": ["delicata", "squash", "brussels", "sprouts"],
+    "target": "sha256:69d5fa30404835e2"
+  },
+  {
+    "query": "maple pear she",
+    "kind": "partial",
+    "intent": ["maple", "pear", "she"],
+    "target": "sha256:2147bb2466781d95"
+  },
+  {
+    "query": "quinoa with corn",
+    "kind": "exact",
+    "intent": ["quinoa", "with", "corn"],
+    "target": "sha256:5dfab860833c8683"
+  },
+  {
+    "query": "dog biscuits",
+    "kind": "exact",
+    "intent": ["dog", "biscuits"],
+    "target": "sha256:2b7757842ccbc749"
+  },
+  {
+    "query": "nora ephron cookies",
+    "kind": "multi-word",
+    "intent": ["nora", "ephron", "cookies"],
+    "target": "sha256:d7ccfa0068b07267"
+  },
+  {
+    "query": "blt avocado spread",
+    "kind": "exact",
+    "intent": ["blt", "avocado", "spread"],
+    "target": "sha256:d96c869228d2cac6"
+  },
+  {
+    "query": "white trufle chips",
+    "kind": "typo-1",
+    "intent": ["white", "truffle", "chips"],
+    "target": "sha256:4dc12566e7e1be99"
+  },
+  {
+    "query": "radish fennel barley",
+    "kind": "multi-word",
+    "intent": ["radish", "fennel", "barley"],
+    "target": "sha256:19f91950d73c618a"
+  },
+  {
+    "query": "baked oatmeal",
+    "kind": "exact",
+    "intent": ["baked", "oatmeal"],
+    "target": "sha256:cb27581be56a319f"
+  },
+  {
+    "query": "steak lemongras pepercorn",
+    "kind": "typo-2",
+    "intent": ["steak", "lemongrass", "peppercorn"],
+    "target": "sha256:5101d1b7a1f73a25"
+  },
+  {
+    "query": "lemongrass chicken red quinoa",
+    "kind": "multi-word",
+    "intent": ["lemongrass", "chicken", "red", "quinoa"],
+    "target": "sha256:197877e256b18698"
+  },
+  {
+    "query": "lamb shank rag",
+    "kind": "partial",
+    "intent": ["lamb", "shank", "rag"],
+    "target": "sha256:7baee995ef157f33"
+  },
+  {
+    "query": "coconut peach lay",
+    "kind": "partial",
+    "intent": ["coconut", "peach", "lay"],
+    "target": "sha256:8764aff26b425e68"
+  },
+  {
+    "query": "rosted beats grapefruit",
+    "kind": "typo-2",
+    "intent": ["roasted", "beets", "grapefruit"],
+    "target": "sha256:e532c445a38d57b9"
+  },
+  { "query": "pad woon sen", "kind": "absent", "intent": ["pad", "woon", "sen"], "target": null },
+  {
+    "query": "chicken tikki burger",
+    "kind": "absent",
+    "intent": ["chicken", "tikki", "burger"],
+    "target": null
+  },
+  {
+    "query": "beef bulgogi burrito",
+    "kind": "absent",
+    "intent": ["beef", "bulgogi", "burrito"],
+    "target": null
+  },
+  { "query": "onigirazu", "kind": "absent", "intent": ["onigirazu"], "target": null },
+  { "query": "cevapchichi", "kind": "absent", "intent": ["cevapcici"], "target": null },
+  { "query": "nato soybeans", "kind": "absent", "intent": ["natto", "soybeans"], "target": null },
+  { "query": "takoyaki", "kind": "absent", "intent": ["takoyaki"], "target": null },
+  { "query": "khachapuri", "kind": "absent", "intent": ["khachapuri"], "target": null },
+  { "query": "okonomiyaki", "kind": "absent", "intent": ["okonomiyaki"], "target": null },
+  {
+    "query": "mole poblano ramen",
+    "kind": "absent",
+    "intent": ["mole", "poblano", "ramen"],
+    "target": null
+  },
+  { "query": "goulash", "kind": "absent", "intent": ["goulash"], "target": null },
+  { "query": "bobotie", "kind": "absent", "intent": ["bobotie"], "target": null },
+  { "query": "kouign amann", "kind": "absent", "intent": ["kouign", "amann"], "target": null },
+  {
+    "query": "feijao tropeiro",
+    "kind": "absent",
+    "intent": ["feijao", "tropeiro"],
+    "target": null
+  },
+  {
+    "query": "ceviche tostones",
+    "kind": "absent",
+    "intent": ["ceviche", "tostones"],
+    "target": null
+  },
+  { "query": "sauerbraten", "kind": "absent", "intent": ["sauerbraten"], "target": null },
+  { "query": "egg foo young", "kind": "absent", "intent": ["egg", "foo", "young"], "target": null },
+  {
+    "query": "kimchi quesadilla",
+    "kind": "absent",
+    "intent": ["kimchi", "quesadilla"],
+    "target": null
+  },
+  { "query": "palak tofu", "kind": "absent", "intent": ["palak", "tofu"], "target": null },
+  {
+    "query": "katsu curry udon",
+    "kind": "absent",
+    "intent": ["katsu", "curry", "udon"],
+    "target": null
+  },
+  { "query": "lobster bisque", "kind": "absent", "intent": ["lobster", "bisque"], "target": null },
+  { "query": "chicha morada", "kind": "absent", "intent": ["chicha", "morada"], "target": null },
+  {
+    "query": "pistachio kulfi",
+    "kind": "absent",
+    "intent": ["pistachio", "kulfi"],
+    "target": null
+  },
+  {
+    "query": "duck confit pizza",
+    "kind": "absent",
+    "intent": ["duck", "confit", "pizza"],
+    "target": null
+  },
+  { "query": "matcha latte", "kind": "absent", "intent": ["matcha", "latte"], "target": null },
+  {
+    "query": "beef wellington",
+    "kind": "absent",
+    "intent": ["beef", "wellington"],
+    "target": null
+  },
+  { "query": "hagis neeps", "kind": "absent", "intent": ["haggis", "neeps"], "target": null },
+  { "query": "fish amok", "kind": "absent", "intent": ["fish", "amok"], "target": null },
+  { "query": "conch fritters", "kind": "absent", "intent": ["conch", "fritters"], "target": null },
+  { "query": "banoffee pie", "kind": "absent", "intent": ["banoffee", "pie"], "target": null },
+  { "query": "areppas", "kind": "absent", "intent": ["arepas"], "target": null },
+  { "query": "xiao long bao", "kind": "absent", "intent": ["xiao", "long", "bao"], "target": null },
+  { "query": "laksa lemak", "kind": "absent", "intent": ["laksa", "lemak"], "target": null },
+  { "query": "venison stew", "kind": "absent", "intent": ["venison", "stew"], "target": null },
+  {
+    "query": "rhubarb lemonade",
+    "kind": "absent",
+    "intent": ["rhubarb", "lemonade"],
+    "target": null
+  },
+  {
+    "query": "chocolate babka",
+    "kind": "absent",
+    "intent": ["chocolate", "babka"],
+    "target": null
+  },
+  { "query": "coq vin", "kind": "absent", "intent": ["coq", "vin"], "target": null },
+  { "query": "biryani", "kind": "absent", "intent": ["biryani"], "target": null },
+  { "query": "gumbo okra", "kind": "absent", "intent": ["gumbo", "okra"], "target": null },
+  {
+    "query": "ratatoulle crepes",
+    "kind": "absent",
+    "intent": ["ratatouille", "crepes"],
+    "target": null
+  },
+  {
+    "query": "tandori lobster",
+    "kind": "absent",
+    "intent": ["tandoori", "lobster"],
+    "target": null
+  },
+  {
+    "query": "spagetti bolonese",
+    "kind": "absent",
+    "intent": ["spaghetti", "bolognese"],
+    "target": null
+  },
+  { "query": "chiken kiev", "kind": "absent", "intent": ["chicken", "kiev"], "target": null },
+  { "query": "pupussas", "kind": "absent", "intent": ["pupusas"], "target": null },
+  {
+    "query": "key lime macarrons",
+    "kind": "absent",
+    "intent": ["key", "lime", "macarons"],
+    "target": null
+  },
+  {
+    "query": "pinapple sorbet tacos",
+    "kind": "absent",
+    "intent": ["pineapple", "sorbet", "tacos"],
+    "target": null
+  },
+  {
+    "query": "frech onion dip pizza",
+    "kind": "absent",
+    "intent": ["french", "onion", "dip", "pizza"],
+    "target": null
+  },
+  { "query": "massaman cury", "kind": "absent", "intent": ["massaman", "curry"], "target": null },
+  { "query": "chimichanga", "kind": "absent", "intent": ["chimichanga"], "target": null },
+  {
+    "query": "lamb vindalo calzone",
+    "kind": "absent",
+    "intent": ["lamb", "vindaloo", "calzone"],
+    "target": null
+  },
+  { "query": "tom yam goong", "kind": "absent", "intent": ["tom", "yum", "goong"], "target": null },
+  { "query": "shakshouka", "kind": "absent", "intent": ["shakshuka"], "target": null },
+  { "query": "stroopwafle", "kind": "absent", "intent": ["stroopwafel"], "target": null },
+  {
+    "query": "brocoli cheddar soup",
+    "kind": "absent",
+    "intent": ["broccoli", "cheddar", "soup"],
+    "target": null
+  },
+  { "query": "teriaki salmon", "kind": "absent", "intent": ["teriyaki", "salmon"], "target": null },
+  { "query": "currywurst", "kind": "absent", "intent": ["currywurst"], "target": null },
+  {
+    "query": "enchilada verdes suizas",
+    "kind": "absent",
+    "intent": ["enchilada", "verdes", "suizas"],
+    "target": null
+  },
+  {
+    "query": "strawbery daifuku",
+    "kind": "absent",
+    "intent": ["strawberry", "daifuku"],
+    "target": null
+  },
+  {
+    "query": "cinamon pretzels",
+    "kind": "absent",
+    "intent": ["cinnamon", "pretzels"],
+    "target": null
+  },
+  {
+    "query": "swedish meetballs",
+    "kind": "absent",
+    "intent": ["swedish", "meetballs"],
+    "target": null
+  },
+  { "query": "asdfgh", "kind": "nonsense", "intent": ["asdfgh"], "target": null },
+  { "query": "qwertyu", "kind": "nonsense", "intent": ["qwertyu"], "target": null },
+  { "query": "zzzzz", "kind": "nonsense", "intent": ["zzzzz"], "target": null },
+  { "query": "hjkl", "kind": "nonsense", "intent": ["hjkl"], "target": null },
+  { "query": "xkcdq", "kind": "nonsense", "intent": ["xkcdq"], "target": null },
+  { "query": "blorptang", "kind": "nonsense", "intent": ["blorptang"], "target": null },
+  { "query": "fnord", "kind": "nonsense", "intent": ["fnord"], "target": null },
+  { "query": "ggggg", "kind": "nonsense", "intent": ["ggggg"], "target": null },
+  { "query": "vexquil", "kind": "nonsense", "intent": ["vexquil"], "target": null },
+  { "query": "poiuy", "kind": "nonsense", "intent": ["poiuy"], "target": null },
+  { "query": "lkjhg", "kind": "nonsense", "intent": ["lkjhg"], "target": null },
+  { "query": "wibble wob", "kind": "nonsense", "intent": ["wibble", "wob"], "target": null },
+  { "query": "qqq", "kind": "nonsense", "intent": ["qqq"], "target": null },
+  { "query": "zxcvbn", "kind": "nonsense", "intent": ["zxcvbn"], "target": null },
+  { "query": "snurfle", "kind": "nonsense", "intent": ["snurfle"], "target": null },
+  { "query": "jkjkjk", "kind": "nonsense", "intent": ["jkjkjk"], "target": null },
+  { "query": "mxyzptlk", "kind": "nonsense", "intent": ["mxyzptlk"], "target": null },
+  { "query": "dsfsdf", "kind": "nonsense", "intent": ["dsfsdf"], "target": null },
+  { "query": "trelvik", "kind": "nonsense", "intent": ["trelvik"], "target": null },
+  { "query": "ooooo", "kind": "nonsense", "intent": ["ooooo"], "target": null }
+]

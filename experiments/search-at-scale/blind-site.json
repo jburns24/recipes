@@ -1,0 +1,1227 @@
+[
+  {
+    "query": "sco",
+    "kind": "partial",
+    "best": ["breakfast/chocolate-chip-scones"],
+    "expected": ["breakfast/chocolate-chip-scones"]
+  },
+  {
+    "query": "sourd",
+    "kind": "partial",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "panca",
+    "kind": "partial",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "play d",
+    "kind": "partial",
+    "best": ["crafts/play-dough"],
+    "expected": ["crafts/play-dough"]
+  },
+  {
+    "query": "frost",
+    "kind": "partial",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "banana br",
+    "kind": "partial",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "gin",
+    "kind": "partial",
+    "best": ["desserts/ginger-snaps"],
+    "expected": ["desserts/ginger-snaps"]
+  },
+  {
+    "query": "snap",
+    "kind": "partial",
+    "best": ["desserts/ginger-snaps"],
+    "expected": ["desserts/ginger-snaps"]
+  },
+  {
+    "query": "truf",
+    "kind": "partial",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "no ba",
+    "kind": "partial",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "gug",
+    "kind": "partial",
+    "best": ["dinner/bbq/rubs/guga-rub"],
+    "expected": ["dinner/bbq/rubs/guga-rub"]
+  },
+  {
+    "query": "dill",
+    "kind": "partial",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "brocc",
+    "kind": "partial",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "korea",
+    "kind": "partial",
+    "best": ["dinner/quick/korean-pot-roast"],
+    "expected": ["dinner/quick/korean-pot-roast"]
+  },
+  {
+    "query": "lemon gar",
+    "kind": "partial",
+    "best": ["dinner/quick/lemon-garlic-butter-thighs"],
+    "expected": ["dinner/quick/lemon-garlic-butter-thighs"]
+  },
+  {
+    "query": "sym",
+    "kind": "partial",
+    "best": ["dinner/quick/meatloaf"],
+    "expected": ["dinner/quick/meatloaf"]
+  },
+  {
+    "query": "sheet p",
+    "kind": "partial",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "dijon",
+    "kind": "partial",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "healthy",
+    "kind": "partial",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": ["dinner/quick/single-pan-chicken-vegetables"]
+  },
+  {
+    "query": "low car",
+    "kind": "partial",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": ["dinner/quick/single-pan-chicken-vegetables"]
+  },
+  {
+    "query": "kha",
+    "kind": "partial",
+    "best": ["dinner/quick/tom-kha-gai"],
+    "expected": ["dinner/quick/tom-kha-gai"]
+  },
+  {
+    "query": "elot",
+    "kind": "partial",
+    "best": ["dinner/salad/elote-salad"],
+    "expected": ["dinner/salad/elote-salad"]
+  },
+  {
+    "query": "medit",
+    "kind": "partial",
+    "best": ["dinner/salad/mediterranean-salad"],
+    "expected": ["dinner/salad/mediterranean-salad"]
+  },
+  {
+    "query": "hois",
+    "kind": "partial",
+    "best": ["sauces/hoisin-style-sauce"],
+    "expected": ["sauces/hoisin-style-sauce"]
+  },
+  {
+    "query": "casser",
+    "kind": "partial",
+    "best": ["sides/rice-and-meat-casserole"],
+    "expected": ["sides/rice-and-meat-casserole"]
+  },
+  {
+    "query": "jerk",
+    "kind": "partial",
+    "best": ["snacks/dehydrator/beef-jerky"],
+    "expected": ["snacks/dehydrator/beef-jerky"]
+  },
+  {
+    "query": "cantal",
+    "kind": "partial",
+    "best": ["snacks/dehydrator/cantaloupe-chips"],
+    "expected": ["snacks/dehydrator/cantaloupe-chips"]
+  },
+  {
+    "query": "unic",
+    "kind": "partial",
+    "best": ["snacks/dehydrator/marshmallows"],
+    "expected": ["snacks/dehydrator/marshmallows"]
+  },
+  {
+    "query": "gait",
+    "kind": "partial",
+    "best": ["snacks/the-gaither-family-log"],
+    "expected": ["snacks/the-gaither-family-log"]
+  },
+  {
+    "query": "pretz",
+    "kind": "partial",
+    "best": ["thanksgiving/pretzle-stuffing"],
+    "expected": ["thanksgiving/pretzle-stuffing"]
+  },
+  {
+    "query": "scones choc chip",
+    "kind": "multi-word",
+    "best": ["breakfast/chocolate-chip-scones"],
+    "expected": ["breakfast/chocolate-chip-scones"]
+  },
+  {
+    "query": "pancake sourdough",
+    "kind": "multi-word",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "playdough recipe",
+    "kind": "multi-word",
+    "best": ["crafts/play-dough"],
+    "expected": ["crafts/play-dough"]
+  },
+  {
+    "query": "banana bars brown butter",
+    "kind": "multi-word",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "snaps ginger",
+    "kind": "multi-word",
+    "best": ["desserts/ginger-snaps"],
+    "expected": ["desserts/ginger-snaps"]
+  },
+  {
+    "query": "chocolate pie",
+    "kind": "multi-word",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "rub guga",
+    "kind": "multi-word",
+    "best": ["dinner/bbq/rubs/guga-rub"],
+    "expected": ["dinner/bbq/rubs/guga-rub"]
+  },
+  {
+    "query": "broccoli chicken",
+    "kind": "multi-word",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": [
+      "dinner/quick/chicken-and-broccoli-with-dill-sauce",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ]
+  },
+  {
+    "query": "pot roast korean",
+    "kind": "multi-word",
+    "best": ["dinner/quick/korean-pot-roast"],
+    "expected": ["dinner/quick/korean-pot-roast"]
+  },
+  {
+    "query": "chicken green bean",
+    "kind": "multi-word",
+    "best": ["dinner/quick/lemon-garlic-butter-thighs"],
+    "expected": [
+      "dinner/quick/lemon-garlic-butter-thighs",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ]
+  },
+  {
+    "query": "skillet chicken",
+    "kind": "multi-word",
+    "best": [
+      "dinner/quick/lemon-garlic-butter-thighs",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ],
+    "expected": [
+      "dinner/quick/lemon-garlic-butter-thighs",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ]
+  },
+  {
+    "query": "sausage maple",
+    "kind": "multi-word",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "fall vegetables sheetpan",
+    "kind": "multi-word",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "onepot chicken",
+    "kind": "multi-word",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": ["dinner/quick/single-pan-chicken-vegetables"]
+  },
+  {
+    "query": "thai tom kha",
+    "kind": "multi-word",
+    "best": ["dinner/quick/tom-kha-gai"],
+    "expected": ["dinner/quick/tom-kha-gai"]
+  },
+  {
+    "query": "salads elote",
+    "kind": "multi-word",
+    "best": ["dinner/salad/elote-salad"],
+    "expected": ["dinner/salad/elote-salad"]
+  },
+  {
+    "query": "butter beer",
+    "kind": "multi-word",
+    "best": ["drinks/butter-beer"],
+    "expected": ["drinks/butter-beer", "snacks/beer-cheese"]
+  },
+  {
+    "query": "sauce hoisin",
+    "kind": "multi-word",
+    "best": ["sauces/hoisin-style-sauce"],
+    "expected": ["sauces/hoisin-style-sauce"]
+  },
+  {
+    "query": "meat rice",
+    "kind": "multi-word",
+    "best": ["sides/rice-and-meat-casserole"],
+    "expected": ["sides/rice-and-meat-casserole"]
+  },
+  {
+    "query": "beer dip cheese",
+    "kind": "multi-word",
+    "best": ["snacks/beer-cheese"],
+    "expected": ["snacks/beer-cheese"]
+  },
+  {
+    "query": "homemade jerkey beef",
+    "kind": "multi-word",
+    "best": ["snacks/dehydrator/beef-jerky"],
+    "expected": ["snacks/dehydrator/beef-jerky"]
+  },
+  {
+    "query": "chip cantaloupes",
+    "kind": "multi-word",
+    "best": ["snacks/dehydrator/cantaloupe-chips"],
+    "expected": ["snacks/dehydrator/cantaloupe-chips"]
+  },
+  {
+    "query": "pickle chip dehydrated",
+    "kind": "multi-word",
+    "best": ["snacks/dehydrator/pickle-chips"],
+    "expected": ["snacks/dehydrator/pickle-chips"]
+  },
+  {
+    "query": "cheese log beef",
+    "kind": "multi-word",
+    "best": ["snacks/dried-beef-cream-cheese-log"],
+    "expected": ["snacks/dried-beef-cream-cheese-log"]
+  },
+  {
+    "query": "bacon sprouts",
+    "kind": "multi-word",
+    "best": ["thanksgiving/maple-bacon-brussels-sprouts"],
+    "expected": ["thanksgiving/maple-bacon-brussels-sprouts"]
+  },
+  {
+    "query": "xcones",
+    "kind": "typo-1",
+    "best": ["breakfast/chocolate-chip-scones"],
+    "expected": ["breakfast/chocolate-chip-scones"]
+  },
+  {
+    "query": "sourdoh",
+    "kind": "typo-1",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "oancakes",
+    "kind": "typo-1",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "play dogh",
+    "kind": "typo-1",
+    "best": ["crafts/play-dough"],
+    "expected": ["crafts/play-dough"]
+  },
+  {
+    "query": "bananna",
+    "kind": "typo-1",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "frostd banana",
+    "kind": "typo-1",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "ginher",
+    "kind": "typo-1",
+    "best": ["desserts/ginger-snaps"],
+    "expected": ["desserts/ginger-snaps"]
+  },
+  {
+    "query": "trufle",
+    "kind": "typo-1",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "chocolste pie",
+    "kind": "typo-1",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "goga rub",
+    "kind": "typo-1",
+    "best": ["dinner/bbq/rubs/guga-rub"],
+    "expected": ["dinner/bbq/rubs/guga-rub"]
+  },
+  {
+    "query": "dill sauec",
+    "kind": "typo-1",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "brocolli",
+    "kind": "typo-1",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "korena",
+    "kind": "typo-1",
+    "best": ["dinner/quick/korean-pot-roast"],
+    "expected": ["dinner/quick/korean-pot-roast"]
+  },
+  {
+    "query": "pot roats",
+    "kind": "typo-1",
+    "best": ["dinner/quick/korean-pot-roast"],
+    "expected": ["dinner/quick/korean-pot-roast"]
+  },
+  {
+    "query": "lemin",
+    "kind": "typo-1",
+    "best": ["dinner/quick/lemon-garlic-butter-thighs"],
+    "expected": ["dinner/quick/lemon-garlic-butter-thighs"]
+  },
+  {
+    "query": "garlci butter",
+    "kind": "typo-1",
+    "best": ["dinner/quick/lemon-garlic-butter-thighs"],
+    "expected": ["dinner/quick/lemon-garlic-butter-thighs"]
+  },
+  {
+    "query": "syms meatlof",
+    "kind": "typo-1",
+    "best": ["dinner/quick/meatloaf"],
+    "expected": ["dinner/quick/meatloaf"]
+  },
+  {
+    "query": "mealoaf",
+    "kind": "typo-1",
+    "best": ["dinner/quick/meatloaf"],
+    "expected": ["dinner/quick/meatloaf"]
+  },
+  {
+    "query": "sausge",
+    "kind": "typo-1",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "dijion",
+    "kind": "typo-1",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "skilet",
+    "kind": "typo-1",
+    "best": [
+      "dinner/quick/lemon-garlic-butter-thighs",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ],
+    "expected": [
+      "dinner/quick/lemon-garlic-butter-thighs",
+      "dinner/quick/single-pan-chicken-vegetables"
+    ]
+  },
+  {
+    "query": "vegtables",
+    "kind": "typo-1",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": [
+      "dinner/quick/single-pan-chicken-vegetables",
+      "dinner/quick/sheet-pan-sausage-veggies"
+    ]
+  },
+  {
+    "query": "tom ka gai",
+    "kind": "typo-1",
+    "best": ["dinner/quick/tom-kha-gai"],
+    "expected": ["dinner/quick/tom-kha-gai"]
+  },
+  {
+    "query": "autentic",
+    "kind": "typo-1",
+    "best": ["dinner/quick/tom-kha-gai"],
+    "expected": ["dinner/quick/tom-kha-gai"]
+  },
+  {
+    "query": "eloet",
+    "kind": "typo-1",
+    "best": ["dinner/salad/elote-salad"],
+    "expected": ["dinner/salad/elote-salad"]
+  },
+  {
+    "query": "mediterranian",
+    "kind": "typo-1",
+    "best": ["dinner/salad/mediterranean-salad"],
+    "expected": ["dinner/salad/mediterranean-salad"]
+  },
+  {
+    "query": "meditera",
+    "kind": "typo-1",
+    "best": ["dinner/salad/mediterranean-salad"],
+    "expected": ["dinner/salad/mediterranean-salad"]
+  },
+  {
+    "query": "buterbeer",
+    "kind": "typo-1",
+    "best": ["drinks/butter-beer"],
+    "expected": ["drinks/butter-beer"]
+  },
+  {
+    "query": "hoison",
+    "kind": "typo-1",
+    "best": ["sauces/hoisin-style-sauce"],
+    "expected": ["sauces/hoisin-style-sauce"]
+  },
+  {
+    "query": "caserole",
+    "kind": "typo-1",
+    "best": ["sides/rice-and-meat-casserole"],
+    "expected": ["sides/rice-and-meat-casserole"]
+  },
+  {
+    "query": "ber cheese",
+    "kind": "typo-1",
+    "best": ["snacks/beer-cheese"],
+    "expected": ["snacks/beer-cheese"]
+  },
+  {
+    "query": "beef jerkt",
+    "kind": "typo-1",
+    "best": ["snacks/dehydrator/beef-jerky"],
+    "expected": ["snacks/dehydrator/beef-jerky"]
+  },
+  {
+    "query": "canteloupe",
+    "kind": "typo-1",
+    "best": ["snacks/dehydrator/cantaloupe-chips"],
+    "expected": ["snacks/dehydrator/cantaloupe-chips"]
+  },
+  {
+    "query": "mashmallows",
+    "kind": "typo-1",
+    "best": ["snacks/dehydrator/marshmallows"],
+    "expected": ["snacks/dehydrator/marshmallows"]
+  },
+  {
+    "query": "dehidrated marsh",
+    "kind": "typo-1",
+    "best": ["snacks/dehydrator/marshmallows"],
+    "expected": ["snacks/dehydrator/marshmallows"]
+  },
+  {
+    "query": "pikle chips",
+    "kind": "typo-1",
+    "best": ["snacks/dehydrator/pickle-chips"],
+    "expected": ["snacks/dehydrator/pickle-chips"]
+  },
+  {
+    "query": "gaithr",
+    "kind": "typo-1",
+    "best": ["snacks/the-gaither-family-log"],
+    "expected": ["snacks/the-gaither-family-log"]
+  },
+  {
+    "query": "brussel sprots",
+    "kind": "typo-1",
+    "best": ["thanksgiving/maple-bacon-brussels-sprouts"],
+    "expected": ["thanksgiving/maple-bacon-brussels-sprouts"]
+  },
+  {
+    "query": "stuffibg",
+    "kind": "typo-1",
+    "best": ["thanksgiving/pretzle-stuffing"],
+    "expected": ["thanksgiving/pretzle-stuffing"]
+  },
+  {
+    "query": "choclate scoens",
+    "kind": "typo-2",
+    "best": ["breakfast/chocolate-chip-scones"],
+    "expected": ["breakfast/chocolate-chip-scones"]
+  },
+  {
+    "query": "sowerdough pancaks",
+    "kind": "typo-2",
+    "best": ["breakfast/sourdough-pancakes"],
+    "expected": ["breakfast/sourdough-pancakes"]
+  },
+  {
+    "query": "plai doh",
+    "kind": "typo-2",
+    "best": ["crafts/play-dough"],
+    "expected": ["crafts/play-dough"]
+  },
+  {
+    "query": "bannana bred",
+    "kind": "typo-2",
+    "best": ["desserts/brown-butter-frosted-banana-bread-bars"],
+    "expected": ["desserts/brown-butter-frosted-banana-bread-bars"]
+  },
+  {
+    "query": "jinger snapps",
+    "kind": "typo-2",
+    "best": ["desserts/ginger-snaps"],
+    "expected": ["desserts/ginger-snaps"]
+  },
+  {
+    "query": "trufel pye",
+    "kind": "typo-2",
+    "best": ["desserts/no-bake-chocolate-truffle-pie"],
+    "expected": ["desserts/no-bake-chocolate-truffle-pie"]
+  },
+  {
+    "query": "gooba rub",
+    "kind": "typo-2",
+    "best": ["dinner/bbq/rubs/guga-rub"],
+    "expected": ["dinner/bbq/rubs/guga-rub"]
+  },
+  {
+    "query": "chikn dil",
+    "kind": "typo-2",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "brocoly sause",
+    "kind": "typo-2",
+    "best": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"],
+    "expected": ["dinner/quick/chicken-and-broccoli-with-dill-sauce"]
+  },
+  {
+    "query": "koreon pot rost",
+    "kind": "typo-2",
+    "best": ["dinner/quick/korean-pot-roast"],
+    "expected": ["dinner/quick/korean-pot-roast"]
+  },
+  {
+    "query": "lemmon garlick",
+    "kind": "typo-2",
+    "best": ["dinner/quick/lemon-garlic-butter-thighs"],
+    "expected": ["dinner/quick/lemon-garlic-butter-thighs"]
+  },
+  {
+    "query": "simms meetloaf",
+    "kind": "typo-2",
+    "best": ["dinner/quick/meatloaf"],
+    "expected": ["dinner/quick/meatloaf"]
+  },
+  {
+    "query": "sheat pan sasuage",
+    "kind": "typo-2",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "maple dijahn",
+    "kind": "typo-2",
+    "best": ["dinner/quick/sheet-pan-sausage-veggies"],
+    "expected": ["dinner/quick/sheet-pan-sausage-veggies"]
+  },
+  {
+    "query": "chickin vegtable",
+    "kind": "typo-2",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": [
+      "dinner/quick/single-pan-chicken-vegetables",
+      "dinner/quick/chicken-and-broccoli-with-dill-sauce",
+      "dinner/quick/lemon-garlic-butter-thighs"
+    ]
+  },
+  {
+    "query": "helthy low crab",
+    "kind": "typo-2",
+    "best": ["dinner/quick/single-pan-chicken-vegetables"],
+    "expected": ["dinner/quick/single-pan-chicken-vegetables"]
+  },
+  {
+    "query": "tom kah guy",
+    "kind": "typo-2",
+    "best": ["dinner/quick/tom-kha-gai"],
+    "expected": ["dinner/quick/tom-kha-gai"]
+  },
+  {
+    "query": "ellote salid",
+    "kind": "typo-2",
+    "best": ["dinner/salad/elote-salad"],
+    "expected": ["dinner/salad/elote-salad"]
+  },
+  {
+    "query": "meditarranean sald",
+    "kind": "typo-2",
+    "best": ["dinner/salad/mediterranean-salad"],
+    "expected": ["dinner/salad/mediterranean-salad"]
+  },
+  {
+    "query": "buttr bear",
+    "kind": "typo-2",
+    "best": ["drinks/butter-beer"],
+    "expected": ["drinks/butter-beer"]
+  },
+  {
+    "query": "hoy sin sauce",
+    "kind": "typo-2",
+    "best": ["sauces/hoisin-style-sauce"],
+    "expected": ["sauces/hoisin-style-sauce"]
+  },
+  {
+    "query": "rise and meet",
+    "kind": "typo-2",
+    "best": ["sides/rice-and-meat-casserole"],
+    "expected": ["sides/rice-and-meat-casserole"]
+  },
+  {
+    "query": "casseroll",
+    "kind": "typo-2",
+    "best": ["sides/rice-and-meat-casserole"],
+    "expected": ["sides/rice-and-meat-casserole"]
+  },
+  {
+    "query": "bear chese",
+    "kind": "typo-2",
+    "best": ["snacks/beer-cheese"],
+    "expected": ["snacks/beer-cheese"]
+  },
+  {
+    "query": "beaf jerkey",
+    "kind": "typo-2",
+    "best": ["snacks/dehydrator/beef-jerky"],
+    "expected": ["snacks/dehydrator/beef-jerky"]
+  },
+  {
+    "query": "cantelope chps",
+    "kind": "typo-2",
+    "best": ["snacks/dehydrator/cantaloupe-chips"],
+    "expected": ["snacks/dehydrator/cantaloupe-chips"]
+  },
+  {
+    "query": "marshmellows unicron",
+    "kind": "typo-2",
+    "best": ["snacks/dehydrator/marshmallows"],
+    "expected": ["snacks/dehydrator/marshmallows"]
+  },
+  {
+    "query": "dehydrted pikles",
+    "kind": "typo-2",
+    "best": ["snacks/dehydrator/pickle-chips"],
+    "expected": ["snacks/dehydrator/pickle-chips"]
+  },
+  {
+    "query": "dryed beef log",
+    "kind": "typo-2",
+    "best": ["snacks/dried-beef-cream-cheese-log"],
+    "expected": ["snacks/dried-beef-cream-cheese-log"]
+  },
+  {
+    "query": "creem chese",
+    "kind": "typo-2",
+    "best": ["snacks/dried-beef-cream-cheese-log"],
+    "expected": ["snacks/dried-beef-cream-cheese-log"]
+  },
+  {
+    "query": "gather famly",
+    "kind": "typo-2",
+    "best": ["snacks/the-gaither-family-log"],
+    "expected": ["snacks/the-gaither-family-log"]
+  },
+  {
+    "query": "brusel sprout bakon",
+    "kind": "typo-2",
+    "best": ["thanksgiving/maple-bacon-brussels-sprouts"],
+    "expected": ["thanksgiving/maple-bacon-brussels-sprouts"]
+  },
+  {
+    "query": "pretsel stufing",
+    "kind": "typo-2",
+    "best": ["thanksgiving/pretzle-stuffing"],
+    "expected": ["thanksgiving/pretzle-stuffing"]
+  },
+  {
+    "query": "thanksgving stufin",
+    "kind": "typo-2",
+    "best": ["thanksgiving/pretzle-stuffing"],
+    "expected": ["thanksgiving/pretzle-stuffing"]
+  },
+  {
+    "query": "pritzel",
+    "kind": "typo-2",
+    "best": ["thanksgiving/pretzle-stuffing"],
+    "expected": ["thanksgiving/pretzle-stuffing"]
+  },
+  {
+    "query": "hosin",
+    "kind": "typo-1",
+    "best": ["sauces/hoisin-style-sauce"],
+    "expected": ["sauces/hoisin-style-sauce"]
+  },
+  {
+    "query": "pad thai",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "carbonara",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "guacamole",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "hummus",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "falafel",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "pho",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "bibimbap",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "gnocchi",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "paella",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "risotto",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "enchiladas",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "quiche",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "tiramisu",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "baklava",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "churros",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "margarita",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "mojito",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "eggnog",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "kombucha",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "lemonade",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "chai latte",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "borscht",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "pierogi",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "samosa",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "butter paneer",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "tikka masala",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "clam chowder",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "french toast",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "waffles",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "cinnamon rolls",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "oatmeal cookies",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "peach cobbler",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "apple crisp",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "salmon",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "shrimp scampi",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "lamb chops",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "tofu",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "kimchi",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "ceviche",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "gazpacho",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "creme brulee",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "horchata",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "sangria",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "cornbread",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "goulash",
+    "kind": "absent-food",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "pumpkin bread",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "potato salad",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "corn chowder",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "chocolate mousse",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "root beer",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "apple chips",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "turkey meatballs",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "fish sauce",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "fried rice",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "carrot cake",
+    "kind": "absent-mixed",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "asdf",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "qwerty",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "zzzz",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "hjkl",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "xqvpt",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "blorf",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "snizzle wump",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "jjjjj",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "vrok tand",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "mmmnnn",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "plimbo",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "dfgdfg",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "quozzle",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "yyyaaa",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  },
+  {
+    "query": "wxkzj",
+    "kind": "nonsense",
+    "best": [],
+    "expected": []
+  }
+]
