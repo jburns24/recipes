@@ -12,24 +12,31 @@ export interface TreeNode {
 /** Build the category tree; sibling order follows first appearance in `recipes`. */
 export function buildTree(recipes: RecipeDto[]): TreeNode[] {
   const root: TreeNode = { name: '.', path: '', children: [], leaf: false };
-  for (const r of recipes) {
-    let node = root;
-    const segs = [...r.category];
-    segs.forEach((seg, i) => {
-      const path = segs.slice(0, i + 1).join('/');
-      let child = node.children.find((c) => !c.leaf && c.name === seg);
-      if (!child) {
-        child = { name: seg, path, children: [], leaf: false };
-        node.children.push(child);
-      }
-      node = child;
-    });
-    node.children.push({ name: r.slug, path: r.path, children: [], leaf: true });
+  const folders = new Map([['', root]]);
+
+  function folder(path: string): TreeNode {
+    let node = folders.get(path);
+    if (!node) {
+      const slash = path.lastIndexOf('/');
+      node = { name: path.slice(slash + 1), path, children: [], leaf: false };
+      folders.set(path, node);
+      folder(path.slice(0, Math.max(slash, 0))).children.push(node);
+    }
+    return node;
+  }
+
+  // `path` is always category + slug, and one string is much cheaper to read than the array.
+  for (const { path } of recipes) {
+    const slash = path.lastIndexOf('/');
+    const leaf = { name: path.slice(slash + 1), path, children: [], leaf: true };
+    folder(path.slice(0, slash)).children.push(leaf);
   }
   return root.children;
 }
 
 export interface TreeLine {
+  /** Unique in the tree. Folders end in "/", so a recipe and a folder never share a key. */
+  key: string;
   /** Indent + branch characters, e.g. "│   ├── ". */
   prefix: string;
   name: string;
@@ -38,15 +45,15 @@ export interface TreeLine {
 }
 
 /** Flatten like `tree`: ├── │   └── with 4-char indents. */
-export function treeLines(nodes: TreeNode[], indent = ''): TreeLine[] {
-  const out: TreeLine[] = [];
+export function treeLines(nodes: TreeNode[], indent = '', out: TreeLine[] = []): TreeLine[] {
   nodes.forEach((n, i) => {
     const last = i === nodes.length - 1;
     const prefix = indent + (last ? '└── ' : '├── ');
-    if (n.leaf) out.push({ prefix, name: `${n.name}.html`, href: `/routes/${n.path}` });
-    else {
-      out.push({ prefix, name: n.name });
-      out.push(...treeLines(n.children, indent + (last ? '    ' : '│   ')));
+    if (n.leaf) {
+      out.push({ key: n.path, prefix, name: `${n.name}.html`, href: `/routes/${n.path}` });
+    } else {
+      out.push({ key: `${n.path}/`, prefix, name: n.name });
+      treeLines(n.children, indent + (last ? '    ' : '│   '), out);
     }
   });
   return out;

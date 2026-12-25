@@ -28,6 +28,21 @@ describe('RecipeIndex', () => {
     expect(links()).toHaveLength(recipes.length);
   });
 
+  it('filters down to folders that share a name in different categories', async () => {
+    // Only the filtered tree puts both "quick" folders last in their category.
+    const pies = [
+      ['dinner/quick', 'beef-pie', 'Beef Pie'],
+      ['dinner/slow', 'stew', 'Stew'],
+      ['lunch/quick', 'ham-pie', 'Ham Pie'],
+      ['snacks', 'nut-pie', 'Nut Pie'],
+    ].map(([category = '', slug = '', title = '']) =>
+      recipe({ path: `${category}/${slug}`, slug, category: category.split('/'), title }),
+    );
+    render(RecipeIndex, { recipes: pies });
+    await userEvent.type(screen.getByTestId('search-input'), 'pie');
+    expect(links()).toEqual(['beef-pie.html', 'ham-pie.html', 'nut-pie.html']);
+  });
+
   it('leaves the tree alone below three letters', async () => {
     render(RecipeIndex, { recipes });
     await userEvent.type(screen.getByTestId('search-input'), 'me');

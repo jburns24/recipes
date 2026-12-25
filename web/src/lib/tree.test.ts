@@ -44,4 +44,23 @@ describe('treeLines', () => {
       '        └── jerky.html',
     ]);
   });
+
+  it('gives every line its own key, also when names repeat', () => {
+    const lines = treeLines(
+      buildTree([
+        recipe({ category: ['a'], slug: 'quick', path: 'a/quick' }),
+        recipe({ category: ['a', 'quick'], slug: 'x', path: 'a/quick/x' }),
+        recipe({ category: ['b', 'quick'], slug: 'x', path: 'b/quick/x' }),
+      ]),
+    );
+    expect(lines.map((l) => l.key)).toEqual([
+      'a/',
+      'a/quick',
+      'a/quick/',
+      'a/quick/x',
+      'b/',
+      'b/quick/',
+      'b/quick/x',
+    ]);
+  });
 });

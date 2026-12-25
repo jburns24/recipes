@@ -15,7 +15,7 @@
     | { state: 'missing' }
     | { state: 'error'; message: string };
 
-  let recipes = $state<Load<RecipeDto[]>>({ state: 'loading' });
+  let recipes = $state.raw<Load<RecipeDto[]>>({ state: 'loading' });
   let recipe = $state<Load<RecipeDto>>({ state: 'loading' });
 
   onMount(() => {
