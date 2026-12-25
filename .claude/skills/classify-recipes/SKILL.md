@@ -32,7 +32,7 @@ Needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Without the `task` CLI, ru
   knowing its title. Reuse a tag in use when it means the same.
 - Cover what applies: course (`dinner`, `side-dish`, `appetizer` with `starter`), kind of dish
   (`soup`, `salad`), cuisine (`thai` with `asian`), occasion or season (`thanksgiving`, `fall` with
-  `autumn`), main ingredients, method (`slow-cooker`, `no-cook`), and `quick` if ready in about 30
+  `autumn`), main ingredients, method (`slow-cooker`, `no-cook`), and `quick` if ready in 40
   minutes.
 - Judge from the recipe itself, not its folder. Leave out guesses.
 - Never add allergy or medical claims (`gluten-free`, `nut-free`). `vegetarian` only when no ingredient

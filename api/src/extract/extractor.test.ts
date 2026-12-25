@@ -11,7 +11,6 @@ import {
   StubExtractor,
   normalizeExtractedInput,
   recipeToolInputSchema,
-  recipeToolStrictBlockers,
 } from './extractor.js';
 import { PNG } from '../testing.js';
 
@@ -74,7 +73,7 @@ describe('AnthropicExtractor', () => {
     expect(params.model).toBe(EXTRACTOR_MODEL);
     expect(params.tool_choice).toEqual({ type: 'auto' });
     expect(params.tools?.[0]).toMatchObject({ name: RECIPE_TOOL_NAME });
-    expect(params.tools?.[0]).not.toHaveProperty('strict');
+    expect(params.tools?.[0]).toMatchObject({ strict: true });
     expect(params.system).toBe(SYSTEM_PROMPT);
     expect(params.system).toContain('do NOT call any tool');
     expect(params.system).toContain('½ ¼ ¾ ⅓ ⅔ ⅛');
@@ -151,6 +150,15 @@ describe('AnthropicExtractor', () => {
       status: 401,
     });
     await expect(failed).rejects.not.toThrow(/sk-ant-secret/);
+  });
+
+  it('rejects a recipe that was cut off, even if what arrived looks complete', async () => {
+    const create = vi
+      .fn()
+      .mockResolvedValue(message({ content: [toolUse(recipe)], stop_reason: 'max_tokens' }));
+    const failed = new AnthropicExtractor({ messages: { create } }).extract(input);
+    await expect(failed).rejects.toBeInstanceOf(ExtractionError);
+    await expect(failed).rejects.toThrow('cut off');
   });
 
   it('throws NotARecipeError when the model ends the turn without a tool', async () => {
@@ -285,6 +293,23 @@ describe('normalizeExtractedInput', () => {
     });
   });
 
+  it('treats null and blank fields as absent, and drops an unusable web address', () => {
+    const out = normalizeExtractedInput({
+      ...recipe,
+      subtitle: null,
+      serves: ' ',
+      cookTime: '1 hour',
+      ingredients: [{ group: null, items: ['apples', ''] }],
+      instructions: [{ lead: null, text: 'Bake.' }],
+      tips: [''],
+      source_url: 'example.com/pie',
+    });
+    expect(out).toEqual({ ...recipe, cookTime: '1 hour' });
+    expect(ExtractedRecipeSchema.safeParse(out).success).toBe(true);
+    const source_url = 'https://example.com/pie';
+    expect(normalizeExtractedInput({ source_url })).toEqual({ source_url });
+  });
+
   it('drops empty category segments and leaves non-objects alone', () => {
     expect(normalizeExtractedInput({ category: [' / ', ''] })).toEqual({ category: [] });
     expect(normalizeExtractedInput('nope')).toBe('nope');
@@ -301,7 +326,29 @@ describe('recipeToolInputSchema', () => {
       expect.arrayContaining(['slug', 'category', 'title', 'ingredients', 'instructions', 'tips']),
     );
     expect(s.properties).not.toHaveProperty('image');
-    expect(recipeToolStrictBlockers(s)).toEqual(['pattern', 'minLength', 'additionalProperties']);
+  });
+
+  it('stays inside what strict tool use on Haiku 5.5 supports, and requires every field', () => {
+    const schema = recipeToolInputSchema();
+    let nullable = 0;
+    const walk = (node: Record<string, unknown>): void => {
+      expect(Object.keys(node)).not.toContain('minLength');
+      expect(Object.keys(node)).not.toContain('format');
+      expect(String(node.pattern ?? '')).not.toContain('(?');
+      expect(node.minItems ?? 1).toBe(1);
+      if (Array.isArray(node.type)) nullable++;
+      if (node.items) walk(node.items as Record<string, unknown>);
+      if (!node.properties) return;
+      expect(node.additionalProperties).toBe(false);
+      expect(node.required).toEqual(Object.keys(node.properties));
+      for (const child of Object.values(node.properties)) walk(child as Record<string, unknown>);
+    };
+    walk(schema);
+    expect(nullable).toBe(8); // the API allows 16
+    expect(schema.properties).toMatchObject({
+      cookTime: { type: ['string', 'null'] },
+      tags: { type: 'array', minItems: 1 },
+    });
   });
 });
 

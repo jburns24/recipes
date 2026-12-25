@@ -66,9 +66,9 @@ Transcription rules:
 - Write a preparation note after a comma ("2 onions, diced"). Write a handwritten plus sign or ampersand between two items as "&" ("oil & vinegar"), never "+".
 - Fractions: always use the single Unicode characters ½ ¼ ¾ ⅓ ⅔ ⅛, never "1/2" style. Put a space between the fraction and the unit ("¾ cup").
 - Keep units as written ("c", "tbsp", "tsp").
-- Only fill subtitle, prepTime, cookTime, totalTime, serves when the image states them.
-- Use a single ingredient group without a "group" heading unless the source has headings. "items" is a flat array of plain strings, one per ingredient line, never nested arrays.
-- "lead" only when a step starts with a bold or underlined phrase in the source.
+- Send every field. Use null for subtitle, prepTime, cookTime, totalTime, serves and source_url unless the image states them. "source_url" is a full web address printed in the image.
+- Use a single ingredient group with "group": null unless the source has headings. "items" is a flat array of plain strings, one per ingredient line, never nested arrays.
+- "lead": null unless a step starts with a bold or underlined phrase in the source.
 - "tips": notes or variations from the source; otherwise [].
 - "title": the corrected dish name in Title Case. "slug": the title in lowercase kebab-case (letters, digits, hyphens).
 - "category": an array of lowercase kebab-case segments, one segment per array element, never a string containing "/". Split a path on "/" to get the array: "a/b" → ["a","b"]. Choose it with the category rules below.
@@ -87,37 +87,7 @@ Tag rules:
 - Only use a tag that clearly fits; leave out guesses. Use "vegetarian" only when no ingredient contains meat, fish or gelatin. Never add allergy or medical claims such as "gluten-free", "nut-free" or "diabetic".
 
 Shape of a ${RECIPE_TOOL_NAME} call (placeholder values):
-{"slug":"example-dish","category":["example-category"],"title":"Example Dish","ingredients":[{"items":["1 cup flour","¼ tsp salt","oil & vinegar"]}],"instructions":[{"text":"Mix everything together."}],"tips":[],"tags":["example-tag"]}`;
-
-/**
- * Keywords that keep this schema out of Anthropic strict tool use.
- * `minItems: 1` is allowed. A `pattern` is not, when it uses a non-capturing
- * group (`(?:...)`), which the strict regex subset does not list. `minLength`
- * is rejected outright, and every object must set `additionalProperties: false`.
- */
-export function recipeToolStrictBlockers(schema: unknown = recipeToolInputSchema()): string[] {
-  const order = ['pattern', 'minLength', 'maxLength', 'minItems', 'additionalProperties'] as const;
-  const found = new Set<string>();
-  const walk = (value: unknown): void => {
-    if (!value || typeof value !== 'object') return;
-    if (Array.isArray(value)) {
-      for (const item of value) walk(item);
-      return;
-    }
-    const record = value as Record<string, unknown>;
-    for (const [key, child] of Object.entries(record)) {
-      if (key === 'pattern' && typeof child === 'string' && child.includes('(?:')) found.add(key);
-      if (key === 'minLength' || key === 'maxLength') found.add(key);
-      if (key === 'minItems' && typeof child === 'number' && child > 1) found.add(key);
-      walk(child);
-    }
-    if (record.type === 'object' && record.additionalProperties !== false) {
-      found.add('additionalProperties');
-    }
-  };
-  walk(schema);
-  return order.filter((key) => found.has(key));
-}
+{"slug":"example-dish","category":["example-category"],"title":"Example Dish","subtitle":null,"prepTime":null,"cookTime":null,"totalTime":"45 minutes","serves":null,"ingredients":[{"group":null,"items":["1 cup flour","¼ tsp salt","oil & vinegar"]}],"instructions":[{"lead":null,"text":"Mix everything together."}],"tips":[],"tags":["example-tag"],"source_url":null}`;
 
 const flattenList = (value: unknown): unknown => {
   if (!Array.isArray(value)) return value;
@@ -167,25 +137,71 @@ const normalizeIngredients = (ingredients: unknown): unknown => {
   });
 };
 
+/** Drop nulls and blank strings: that is how the model says that the image does not have a field. */
+const dropEmpty = (value: unknown): unknown => {
+  const kept = (v: unknown) => v !== null && !(typeof v === 'string' && v.trim() === '');
+  if (Array.isArray(value)) return value.filter(kept).map(dropEmpty);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([k, v]) => (kept(v) ? [[k, dropEmpty(v)]] : [])),
+  );
+};
+
+/** A web address that was misread must not fail the recipe. */
+const isSourceUrl = (url: unknown): boolean =>
+  ExtractedRecipeSchema.shape.source_url.safeParse(url).success;
+
 /**
- * Clean up the tags, and repair the two shapes Haiku actually returns: a category path stuffed into one
+ * Clean up empty fields and tags, and repair the two shapes Haiku actually returns: a category path stuffed into one
  * segment (`["dinner/quick"]`) and ingredient lines nested in arrays.
  */
 export function normalizeExtractedInput(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
-  const record = raw as Record<string, unknown>;
+  const { source_url, ...record } = dropEmpty(raw) as Record<string, unknown>;
   return {
     ...record,
+    ...(source_url !== undefined && isSourceUrl(source_url) ? { source_url } : {}),
     ...('category' in record ? { category: normalizeCategory(record.category) } : {}),
     ...('ingredients' in record ? { ingredients: normalizeIngredients(record.ingredients) } : {}),
     ...('tags' in record ? { tags: normalizeTags(record.tags) } : {}),
   };
 }
 
+type JsonSchema = Record<string, unknown>;
+
+/**
+ * Rewrite a zod JSON Schema for strict tool use, where the API holds the model to the schema.
+ * Optional fields become required but nullable: Haiku 5.5 can silently skip an optional field that is
+ * listed before a required one. Regex groups must be plain, and lengths and URLs are left to zod.
+ */
+function strictSchema(schema: JsonSchema): JsonSchema {
+  const { minLength: _length, format: _format, ...rest } = schema;
+  if (typeof rest.pattern === 'string') rest.pattern = rest.pattern.replaceAll('(?:', '(');
+  if (rest.items) rest.items = strictSchema(rest.items as JsonSchema);
+  if (rest.properties) {
+    const required = (rest.required ?? []) as string[];
+    const properties = Object.entries(rest.properties as Record<string, JsonSchema>);
+    rest.properties = Object.fromEntries(
+      properties.map(([key, value]) => {
+        const strict = strictSchema(value);
+        return [key, required.includes(key) ? strict : { ...strict, type: [strict.type, 'null'] }];
+      }),
+    );
+    rest.required = properties.map(([key]) => key);
+    rest.additionalProperties = false;
+  }
+  return rest;
+}
+
+/** The model must always send tags, although recipes stored before there were tags have none. */
+const ToolInputSchema = ExtractedRecipeSchema.extend({
+  tags: ExtractedRecipeSchema.shape.tags.unwrap().min(1),
+});
+
 /** JSON Schema for the tool, derived from the shared zod schema (single source of truth). */
 export function recipeToolInputSchema(): Anthropic.Tool.InputSchema {
-  const { $schema: _ignored, ...schema } = z.toJSONSchema(ExtractedRecipeSchema, { io: 'input' });
-  return { ...schema, type: 'object' };
+  const { $schema: _ignored, ...schema } = z.toJSONSchema(ToolInputSchema, { io: 'input' });
+  return { ...strictSchema(schema), type: 'object' };
 }
 
 /** The slice of the SDK client we use; lets tests inject a mock. */
@@ -227,10 +243,6 @@ export class AnthropicExtractor implements Extractor {
     const tags = input.existingTags.length
       ? `\n\nExisting tags: ${input.existingTags.join(', ')}`
       : '';
-    const inputSchema = recipeToolInputSchema();
-    // strict: true is omitted while the zod schema is outside the strict subset
-    // (non-capturing `pattern`, `minLength`, objects without additionalProperties: false).
-    const strictBlockers = recipeToolStrictBlockers(inputSchema);
 
     try {
       // Haiku 5.5 accepts image input and tool use. `auto` lets the model skip
@@ -245,8 +257,9 @@ export class AnthropicExtractor implements Extractor {
           {
             name: RECIPE_TOOL_NAME,
             description: 'Save the recipe transcribed from the image.',
-            input_schema: inputSchema,
-            ...(strictBlockers.length === 0 ? { strict: true } : {}),
+            // The API holds the input to the schema: always JSON, with every field and the right types.
+            strict: true,
+            input_schema: recipeToolInputSchema(),
           },
         ],
         tool_choice: { type: 'auto' },
@@ -283,6 +296,9 @@ export class AnthropicExtractor implements Extractor {
 
 function toolInput(response: Anthropic.Message): unknown {
   if (response.stop_reason === 'refusal') throw new ExtractionError('Model declined the request');
+  // A reply cut off by the token limit can hold a partial recipe that looks complete.
+  if (response.stop_reason === 'max_tokens')
+    throw new ExtractionError('Model did not return a recipe: reply cut off');
   const block = response.content.find(
     (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use' && b.name === RECIPE_TOOL_NAME,
   );
