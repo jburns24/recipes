@@ -3,6 +3,8 @@ import type { Recipe } from '@recipes/shared';
 export interface Override {
   /** Fields merged over whatever the parser produced. */
   patch?: Partial<Omit<Recipe, 'slug' | 'category' | 'image'>>;
+  /** Folder the recipe has moved to since the legacy site. */
+  category?: Recipe['category'];
   /** Substring identifying the hero <img> (matched against its non-src attributes). */
   imageMatch?: string;
   /** File under api/seed-assets/ used when the snapshot has no inline image. */
@@ -10,7 +12,7 @@ export interface Override {
 }
 
 /**
- * Hand fixes keyed by "category/path/slug", for snapshots whose page has no
+ * Hand fixes keyed by the legacy "category/path/slug", for recipes that have moved, and for snapshots whose page has no
  * schema.org Recipe JSON-LD (prose-only blog posts) or where the JSON-LD title
  * is not the dish name.
  */
@@ -19,6 +21,7 @@ export const overrides: Record<string, Override> = {
     // Snapshot has no inline image; the og:image (tasteofhome.com) was downloaded once.
     imageFile: 'chicken-and-broccoli-with-dill-sauce.jpg',
   },
+  'dinner/quick/korean-pot-roast': { category: ['dinner'] }, // it takes 8 hours
   'drinks/butter-beer': {
     patch: { title: 'Butterbeer' }, // JSON-LD name is "Print Butterbeer Recipe #5"
     imageMatch: 'wp-image-6270',

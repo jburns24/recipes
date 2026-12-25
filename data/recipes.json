@@ -87,6 +87,50 @@
     ]
   },
   {
+    "slug": "korean-pot-roast",
+    "category": [
+      "dinner"
+    ],
+    "title": "Korean Pot Roast",
+    "ingredients": [
+      {
+        "items": [
+          "3-4 lbs chuck roast",
+          "1 medium onion, diced",
+          "~½ cup honey",
+          "⅓ cup soy sauce",
+          "10 cloves garlic",
+          "1 jalapeno (optional)",
+          "1\" ginger, grated",
+          "2 tbsp rice vinegar",
+          "1 tbsp sesame oil",
+          "1 tbsp white pepper"
+        ]
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Combine all ingredients in a slow cooker."
+      },
+      {
+        "text": "Cook on high for 8 hours or low for 10 hours."
+      }
+    ],
+    "tips": [],
+    "image": "dinner/korean-pot-roast.jpg",
+    "tags": [
+      "dinner",
+      "main-course",
+      "korean",
+      "asian",
+      "beef",
+      "meat",
+      "slow-cooker",
+      "crockpot",
+      "comfort-food"
+    ]
+  },
+  {
     "slug": "chicken-and-broccoli-with-dill-sauce",
     "category": [
       "dinner",
@@ -137,51 +181,6 @@
       "vegetable",
       "one-pan",
       "american"
-    ]
-  },
-  {
-    "slug": "korean-pot-roast",
-    "category": [
-      "dinner",
-      "quick"
-    ],
-    "title": "Korean Pot Roast",
-    "ingredients": [
-      {
-        "items": [
-          "3-4 lbs chuck roast",
-          "1 medium onion, diced",
-          "~½ cup honey",
-          "⅓ cup soy sauce",
-          "10 cloves garlic",
-          "1 jalapeno (optional)",
-          "1\" ginger, grated",
-          "2 tbsp rice vinegar",
-          "1 tbsp sesame oil",
-          "1 tbsp white pepper"
-        ]
-      }
-    ],
-    "instructions": [
-      {
-        "text": "Combine all ingredients in a slow cooker."
-      },
-      {
-        "text": "Cook on high for 8 hours or low for 10 hours."
-      }
-    ],
-    "tips": [],
-    "image": "dinner/quick/korean-pot-roast.jpg",
-    "tags": [
-      "dinner",
-      "main-course",
-      "korean",
-      "asian",
-      "beef",
-      "meat",
-      "slow-cooker",
-      "crockpot",
-      "comfort-food"
     ]
   },
   {

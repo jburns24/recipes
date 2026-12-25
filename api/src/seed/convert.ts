@@ -45,9 +45,8 @@ function applyOverride(base: Partial<Recipe>, o: Override | undefined): Partial<
 export async function convertFile(file: string, rel: string): Promise<ConvertedRecipe> {
   const parts = rel.replace(/\.html$/, '').split(path.sep);
   const slug = parts.pop() as string;
-  const category = parts;
-  const id = [...category, slug].join('/');
-  const override = overrides[id];
+  const override = overrides[[...parts, slug].join('/')];
+  const category = override?.category ?? parts;
   const html = await fs.readFile(file, 'utf8');
   const isSnapshot =
     html.length > SNAPSHOT_THRESHOLD || html.includes('Page saved with SingleFile');
