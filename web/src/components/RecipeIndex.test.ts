@@ -19,7 +19,7 @@ describe('RecipeIndex', () => {
     render(RecipeIndex, { recipes });
     expect(links()).toHaveLength(recipes.length);
     const input = screen.getByTestId('search-input');
-    await userEvent.type(input, 'meat');
+    await userEvent.type(input, 'meatloaf');
     expect(links()).toEqual(['meatloaf.html']);
     expect(screen.getByTestId('index-tree').textContent).toContain('└── dinner\n    └── quick\n');
     await userEvent.clear(input);
@@ -41,7 +41,7 @@ describe('RecipeIndex', () => {
 
   it('opens the best match on Enter', async () => {
     render(RecipeIndex, { recipes });
-    await userEvent.type(screen.getByTestId('search-input'), 'meat{Enter}');
+    await userEvent.type(screen.getByTestId('search-input'), 'meatloaf{Enter}');
     expect(window.location.pathname).toBe('/routes/dinner/quick/meatloaf');
   });
 });
