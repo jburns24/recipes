@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-25-57530ac1",
+  "takenAt": "2026-12-25T04:07:53.538Z",
+  "source": "file",
+  "sha256": "57530ac10e4601f55355031f19aa3a6dbcad8dc0b72f7fe7e61363533eef5d29",
+  "recipes": [
+    {
+      "path": "breakfast/sourdough-pancakes",
+      "title": "Sourdough Pancakes"
+    },
+    {
+      "path": "dinner/bbq/rubs/guga-rub",
+      "title": "Guga Rub"
+    },
+    {
+      "path": "dinner/quick/chicken-and-broccoli-with-dill-sauce",
+      "title": "Chicken and Broccoli with Dill Sauce"
+    },
+    {
+      "path": "dinner/quick/korean-pot-roast",
+      "title": "Korean Pot Roast"
+    },
+    {
+      "path": "dinner/quick/lemon-garlic-butter-thighs",
+      "title": "Lemon Garlic Butter Chicken and Green Beans Skillet"
+    },
+    {
+      "path": "dinner/quick/meatloaf",
+      "title": "Sym's Meatloaf"
+    },
+    {
+      "path": "dinner/quick/sheet-pan-sausage-veggies",
+      "title": "Sheet-Pan Maple-Dijon Sausage and Fall Veggies"
+    },
+    {
+      "path": "dinner/quick/single-pan-chicken-vegetables",
+      "title": "One Pot Chicken and Vegetables Skillet (Healthy & Low Carb)"
+    },
+    {
+      "path": "dinner/quick/tom-kha-gai",
+      "title": "Authentic Tom Kha Gai"
+    },
+    {
+      "path": "dinner/salad/elote-salad",
+      "title": "Elote Salad"
+    },
+    {
+      "path": "dinner/salad/mediterranean-salad",
+      "title": "Mediterranean Salad"
+    },
+    {
+      "path": "drinks/butter-beer",
+      "title": "Butterbeer"
+    },
+    {
+      "path": "snacks/beer-cheese",
+      "title": "Beer Cheese Dip"
+    },
+    {
+      "path": "snacks/dehydrator/beef-jerky",
+      "title": "Simple Homemade Beef Jerky"
+    },
+    {
+      "path": "snacks/dehydrator/cantaloupe-chips",
+      "title": "Cantaloupe Chips"
+    },
+    {
+      "path": "snacks/dehydrator/marshmallows",
+      "title": "Dehydrated Marshmallows (AKA Unicorn Poop)"
+    },
+    {
+      "path": "snacks/dehydrator/pickle-chips",
+      "title": "Dehydrated Pickle Chips"
+    },
+    {
+      "path": "thanksgiving/maple-bacon-brussels-sprouts",
+      "title": "Maple Bacon Brussels Sprouts"
+    },
+    {
+      "path": "thanksgiving/pretzle-stuffing",
+      "title": "Pretzel Stuffing"
+    }
+  ]
+}

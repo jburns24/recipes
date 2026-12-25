@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Layout from './components/Layout.svelte';
-  import IndexTree from './components/IndexTree.svelte';
+  import RecipeIndex from './components/RecipeIndex.svelte';
   import RecipePage from './components/RecipePage.svelte';
   import StatusMessage from './components/StatusMessage.svelte';
   import { ApiError, fetchRecipe, fetchRecipes } from './lib/api';
@@ -66,7 +66,7 @@
   {#if route.name === 'index'}
     <h1 class="text-center">JB's Kitchen</h1>
     {#if recipes.state === 'ok'}
-      <IndexTree recipes={recipes.data} />
+      <RecipeIndex recipes={recipes.data} />
     {:else if recipes.state === 'error'}
       <StatusMessage kind="error" message={recipes.message} />
     {:else}

@@ -66,6 +66,33 @@ tasks:
         msg: Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
     cmds: [npm run seed:supabase -w api]
 
+  search:snapshot:
+    desc: Record the current recipe names for the search model (STORE=supabase by default, or STORE=file)
+    deps: [install]
+    env:
+      # Lets Node's fetch use HTTPS_PROXY where one is set (cloud sessions).
+      NODE_USE_ENV_PROXY: '1'
+    cmds: [npx tsx web/scripts/search/snapshot.ts]
+
+  search:train:
+    desc: Hill climb the smallest search model for the recorded names
+    deps: [install]
+    cmds:
+      - npx tsx web/scripts/search/train.ts
+      - npx prettier --write web/src/lib/search/model.json
+
+  search:validate:
+    desc: Score the search model; fails if a required query is wrong
+    deps: [install]
+    cmds: [npx tsx web/scripts/search/validate.ts]
+
+  search:refresh:
+    desc: Snapshot, train and validate in one go (after adding recipes)
+    cmds:
+      - task: search:snapshot
+      - task: search:train
+      - task: search:validate
+
   docker:
     desc: Build and run the site in Docker (web http://localhost:8080, api http://localhost:3000)
     cmds: [docker compose up --build]

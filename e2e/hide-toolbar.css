@@ -1,3 +1,7 @@
 [data-testid='toolbar'] {
   visibility: hidden !important;
 }
+/* The old site had no search; remove it so the tree sits where the baselines expect it. */
+[data-testid='recipe-search'] {
+  display: none !important;
+}
