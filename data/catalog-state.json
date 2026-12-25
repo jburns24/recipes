@@ -1,0 +1,117 @@
+{
+  "lastCompletedAt": "2026-12-25T21:47:11.211Z",
+  "recipes": {
+    "breakfast/chocolate-chip-scones": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "fc61aa3c95169202"
+    },
+    "breakfast/sourdough-pancakes": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "2719019366dd3d0a"
+    },
+    "crafts/play-dough": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "2c88e0a61f358f4b"
+    },
+    "desserts/brown-butter-frosted-banana-bread-bars": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "b837a1d0e4dc5b57"
+    },
+    "desserts/ginger-snaps": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "a81b79767b3f5645"
+    },
+    "desserts/no-bake-chocolate-truffle-pie": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "9461af57948e4497"
+    },
+    "dinner/bbq/rubs/guga-rub": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "cf0a8dfb354df1cd"
+    },
+    "dinner/korean-pot-roast": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "34ae8631a59f4bc7"
+    },
+    "dinner/quick/chicken-and-broccoli-with-dill-sauce": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "11b8989f50b86624"
+    },
+    "dinner/quick/lemon-garlic-butter-thighs": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "d638f3789dd8126d"
+    },
+    "dinner/quick/meatloaf": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "328ff5c3c68c63aa"
+    },
+    "dinner/quick/sheet-pan-sausage-veggies": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "1c5a5790facc9c8f"
+    },
+    "dinner/quick/single-pan-chicken-vegetables": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "f95fb1bb75e2ef0d"
+    },
+    "dinner/quick/tom-kha-gai": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "ad6a5dbe7fea730b"
+    },
+    "dinner/salad/elote-salad": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "45195a03773fca96"
+    },
+    "dinner/salad/mediterranean-salad": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "98a9651e33caf572"
+    },
+    "drinks/butter-beer": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "ff65201d0aea5ecc"
+    },
+    "sauces/hoisin-style-sauce": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "147553874b960161"
+    },
+    "sides/rice-and-meat-casserole": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "3eefa8323ccf46ee"
+    },
+    "snacks/beer-cheese": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "765608990e7424c2"
+    },
+    "snacks/dehydrator/beef-jerky": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "ecb2cdf7dfd084e3"
+    },
+    "snacks/dehydrator/cantaloupe-chips": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "3a9d66af9c3d5b21"
+    },
+    "snacks/dehydrator/marshmallows": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "239c4d963e552be4"
+    },
+    "snacks/dehydrator/pickle-chips": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "daa978373bd6f9f7"
+    },
+    "snacks/dried-beef-cream-cheese-log": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "8199dba4699957d1"
+    },
+    "snacks/the-gaither-family-log": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "5e3f69f0d73465ff"
+    },
+    "thanksgiving/maple-bacon-brussels-sprouts": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "207098a254565eb3"
+    },
+    "thanksgiving/pretzle-stuffing": {
+      "reviewedAt": "2026-12-25T21:47:11.211Z",
+      "fingerprint": "c6346fed808bc979"
+    }
+  }
+}

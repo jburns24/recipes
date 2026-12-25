@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests",
     "seed": "tsx scripts/seed.ts",
     "seed:supabase": "tsx scripts/seed-supabase.ts",
+    "catalog": "tsx scripts/catalog.ts",
     "tags:supabase": "tsx scripts/tag-supabase.ts",
     "bundle": "esbuild src/server.ts --bundle --platform=node --target=node22 --format=esm --banner:js=\"import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\" --outfile=bundle/server.mjs"
   },

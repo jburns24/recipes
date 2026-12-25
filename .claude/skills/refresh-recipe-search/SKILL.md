@@ -7,8 +7,8 @@ description: Check or retrain the in-browser recipe search. Use when search miss
 
 Adding, renaming or removing recipes needs nothing: the page indexes the titles and tags it loads. If a
 new recipe is not found, check that `GET /api/recipes` returns it, with `tags`, before looking at the
-search. If a recipe is missing for a kind of dish ("soup") or shows up wrongly, fix its tags in
-`data/tags.json` and run `task seed` and `task tags:supabase`; that needs no retraining.
+search. If a recipe is missing for a kind of dish ("soup") or shows up wrongly, fix its tags
+with the `classify-recipes` skill; that needs no retraining.
 
 `web/src/lib/search/weights.json` holds what is learned: how costly each kind of misspelling is, and
 how costly a match may be. Retrain only after changing `web/src/lib/search/model.ts` or the training

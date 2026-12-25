@@ -36,6 +36,7 @@ Recipes are not mine; see the disclaimer in README.md.
 
 - `RecipeStore` (`api/src/store/`): `FileStore` (STORE=file, default, `data/`) and `SupabaseStore` (STORE=supabase). `createStore(env)` picks one.
 - `Recipe.tags` (optional) is what search finds besides the title: course, cuisine, occasion, main ingredients. The extractor writes them for uploads. For the recipes that existed before, `data/tags.json` holds them by path: `task seed` puts them in `recipes.json`, `task tags:supabase -- --write` in Supabase (`body` jsonb, no migration). Never tag allergy claims such as `gluten-free`.
+- `data/catalog-state.json` records which production recipes were read and tagged, and when; `task catalog -- status` lists what is new or edited since. To tag, organize or move recipes, follow the `classify-recipes` skill.
 - `Recipe.image` is a storage key like `dinner/quick/meatloaf.jpg`; resolve with `store.imageUrl(key)`.
 - Migration hand fixes live in `api/src/seed/overrides.ts`.
 
