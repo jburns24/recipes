@@ -29,6 +29,7 @@ Recipes are not mine; see the disclaimer in README.md.
 - `task lint` - eslint, prettier --check, typecheck. Run before declaring any task done; never use `any`/`@ts-ignore` to silence errors.
 - `task seed` - archive/ -> data/recipes.json + data/images/ (idempotent)
 - `task seed:supabase` - push data/ into Supabase (needs SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+- `task extract:try` - send a photo to the real upload model and print the recipe; saves nothing (needs ANTHROPIC_API_KEY in `.env`). Run after changing the prompt or the tool schema
 - `task search:train` - relearn the search weights (hill climb on real titles, fetched to a gitignored folder and never committed). `task search:validate` - accuracy table on held-out titles
 - `task docker` - `docker compose up --build` (web :8080, api :3000; local dev auth only; the prod frontend has no dev sign-in, use curl with `Bearer dev-token`). `task docker:build` builds both images
 

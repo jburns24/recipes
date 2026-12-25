@@ -66,6 +66,11 @@ tasks:
         msg: Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
     cmds: [npm run seed:supabase -w api]
 
+  extract:try:
+    desc: Send one photo to the real upload model and print the recipe, saving nothing (-- path/to/photo.jpg)
+    deps: [install]
+    cmds: ['npm run extract:try -w api -- {{.CLI_ARGS}}']
+
   tags:supabase:
     desc: Compare data/tags.json with the tags in Supabase (-- --write to save them there)
     deps: [install]
