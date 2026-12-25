@@ -18,33 +18,33 @@
       }
     },
     "v2": {
-      "bytes": { "raw": 3139, "gzip": 1776 },
+      "bytes": { "raw": 3631, "gzip": 2012 },
       "sizes": {
         "28": {
-          "buildMs": { "median": 1.1, "max": 1.185 },
-          "queryMs": { "median": 0.04509, "p95": 0.1182, "max": 0.1841 },
-          "heapBytes": { "index": 32904, "afterQueries": 161136 },
+          "buildMs": { "median": 1.275, "max": 1.745 },
+          "queryMs": { "median": 0.04564, "p95": 0.1204, "max": 0.1921 },
+          "heapBytes": { "index": 32888, "afterQueries": 184880 },
           "queries": 388,
           "rounds": 200
         },
         "1000": {
-          "buildMs": { "median": 6.955, "max": 9.11 },
-          "queryMs": { "median": 0.22, "p95": 0.7856, "max": 1.258 },
-          "heapBytes": { "index": 302934, "afterQueries": 420150 },
+          "buildMs": { "median": 8.82, "max": 9.84 },
+          "queryMs": { "median": 0.245, "p95": 0.8724, "max": 1.42 },
+          "heapBytes": { "index": 302918, "afterQueries": 440006 },
           "queries": 460,
-          "rounds": 68
+          "rounds": 58
         },
         "13305": {
-          "buildMs": { "median": 32.31, "max": 32.5 },
-          "queryMs": { "median": 0.4733, "p95": 1.936, "max": 2.798 },
-          "heapBytes": { "index": 2259700, "afterQueries": 2376752 },
+          "buildMs": { "median": 34.96, "max": 36.48 },
+          "queryMs": { "median": 0.5477, "p95": 2.006, "max": 2.9 },
+          "heapBytes": { "index": 2260340, "afterQueries": 2398496 },
           "queries": 285,
-          "rounds": 49
+          "rounds": 48
         },
         "100000": {
-          "buildMs": { "median": 172, "max": 185.1 },
-          "queryMs": { "median": 1.017, "p95": 3.758, "max": 6.187 },
-          "heapBytes": { "index": 14131576, "afterQueries": 14244812 },
+          "buildMs": { "median": 166.5, "max": 181.7 },
+          "queryMs": { "median": 1.066, "p95": 3.652, "max": 6.097 },
+          "heapBytes": { "index": 14131560, "afterQueries": 14269572 },
           "queries": 303,
           "rounds": 25
         }
