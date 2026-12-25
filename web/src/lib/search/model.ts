@@ -219,7 +219,7 @@ export function createSearch(
    * `perfect`, a query has the very words of a title or its tags.
    */
   function read(typed: string, limit: number, perfect: number): Costs {
-    const { first, half, known, slip, rare, crowd, odd, split, tag } = weights;
+    const { first, half, known, slip, rare, crowd, odd, split, tag, near, other } = weights;
     const costs: Costs = new Map();
     const n = typed.length;
 
@@ -232,12 +232,15 @@ export function createSearch(
       slip +
       (exact ? known : 0) -
       odd * triples(typed).filter((triple) => !knownTriples.has(triple)).length;
-    // Variants differ by a detail inside the word. Short words with one are mostly other words.
-    const detail = exact ? 5 * (n - 2) - 1 : 0;
+    // Variants differ by a detail inside the word. In six letters even one close letter mostly makes
+    // another word ("batter", "butter"), so it takes longer ones.
+    const detail = exact ? near - 1 + 8 * (n - 6) : 0;
 
     compare(typed, Math.max(half, detail, limit - correction), (word, slips) => {
       const isCorrected = !word.startsWith(typed);
       const add = (list: number[], isTag: boolean): void => {
+        // Kinds of dish get mixed up: "mexican" is not "american" with a wrong start and another slip.
+        if (isTag && word[0] !== typed[0] && slips > other + half) return;
         let cost = slips + (isTag ? 1 : 0);
         if (isCorrected) {
           // clz32 is a whole-number logarithm: common words are likelier to be meant.
