@@ -1,5 +1,5 @@
-import { tokenize } from '../../src/lib/search/model.js';
-import type { Case, HabitKind } from './cases.js';
+import { tokenize, tokenizeTags } from '../../src/lib/search/model.js';
+import { has, type Case, type HabitKind } from './cases.js';
 import type { Catalogue } from './catalogues.js';
 import { pick, random, shuffle, type Random } from './random.js';
 import { byEar, slip } from './typos.js';
@@ -18,14 +18,15 @@ const EXTRAS = ['# recipe', '# recipes', 'easy #', 'best #', 'homemade #', '# fo
  */
 export function buildHabits(catalogues: Catalogue[], seed: number): Catalogue[] {
   const r = random(seed);
-  return catalogues.map(({ size, titles, cases }) => {
+  return catalogues.map(({ size, titles, tags, cases }) => {
     const missing = cases.filter((c) => c.kind === 'other food').map((c) => c.query);
     const odd = misspellings(r, titles);
     const all = [...titles, ...odd.map(({ typed }) => `${typed} Surprise`)];
     const words = all.map(tokenize);
-    const having = (meant: string[]): number[] =>
+    const tagWords = all.map((_, t) => tokenizeTags(tags[t] ?? []));
+    const having = (meant: string[], withTags = true): number[] =>
       words.flatMap((title, t) =>
-        meant.every((m) => title.some((w) => w.startsWith(m))) ? [t] : [],
+        meant.every((m) => has(title, withTags ? tagWords[t]! : [], m)) ? [t] : [],
       );
     const source = words.slice(0, Math.min(titles.length, 1500)).filter((w) => w.length > 1);
     const wordsOf = (): string[] => shuffle(r, pick(r, source)).slice(0, r() < 0.5 ? 1 : 2);
@@ -43,13 +44,13 @@ export function buildHabits(catalogues: Catalogue[], seed: number): Catalogue[] 
       add('next word', `${next.join(' ')} ${pick(r, ['w', 'wi', 'wit', 'an'])}`, having(next));
     }
     for (const { typed, meant } of odd) {
-      const expected = [...new Set([...having([typed]), ...having([meant])])];
+      const expected = [...new Set([...having([typed], false), ...having([meant], false)])];
       add('misspelled title', typed, expected);
     }
     for (const c of habits.values()) {
       if (c.kind === 'next word' || c.kind === 'misspelled title') c.listed = c.expected;
     }
-    return { size, titles: all, cases: [...habits.values()] };
+    return { size, titles: all, tags, cases: [...habits.values()] };
   });
 }
 

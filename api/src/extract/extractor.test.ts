@@ -20,6 +20,7 @@ const input = {
   mediaType: 'image/png' as const,
   filename: 'Grandma Pie.PNG',
   existingCategories: ['dinner/quick', 'dessert'],
+  existingTags: ['chicken', 'side-dish'],
 };
 
 const recipe = {
@@ -270,6 +271,17 @@ describe('normalizeExtractedInput', () => {
     ).toEqual({
       category: ['dinner', 'quick', 'snacks', 3],
       ingredients: [{ group: 'Sauce', items: ['1 cucumber'] }],
+    });
+  });
+
+  it('repairs tags, and never lets them fail the recipe', () => {
+    const tags = (value: unknown) => normalizeExtractedInput({ tags: value });
+    expect(tags(['Side Dish', 'side-dish', ' Thai ', 3, '!!'])).toEqual({
+      tags: ['side-dish', 'thai'],
+    });
+    expect(tags('soup')).toEqual({ tags: [] });
+    expect(tags(Array.from({ length: 50 }, (_, i) => `t${i}`))).toMatchObject({
+      tags: { length: 20 },
     });
   });
 

@@ -13,6 +13,8 @@ export interface ExtractInput {
   filename: string;
   /** Existing category paths ("dinner/quick") the model should prefer. */
   existingCategories: string[];
+  /** Tags already in use, which the model should prefer to new words for the same thing. */
+  existingTags: string[];
 }
 
 export interface Extractor {
@@ -50,6 +52,7 @@ export class NotARecipeError extends Error {
  */
 export const EXTRACTOR_MODEL = 'claude-haiku-5-5';
 export const RECIPE_TOOL_NAME = 'save_recipe';
+const MAX_TAGS = 20;
 
 export const SYSTEM_PROMPT = `You transcribe handwritten or printed recipes from photos or screenshots into structured data for a personal recipe site.
 
@@ -77,8 +80,14 @@ Category rules:
 - If no existing path truly fits, do NOT pick the closest one. Create a new short, broad, plural category named for that kind of dish instead, e.g. "sauces", "desserts", "soups". Prefer one segment; nest it under an existing parent only when that parent clearly fits.
 - The example below uses placeholder values. Never copy its category.
 
+Tag rules:
+- "tags" is how people find the dish without knowing its title. It is the one field you infer from the whole recipe instead of transcribing. Always fill it with 5 to 12 tags.
+- Cover what applies: course ("dinner", "main-course", "side-dish", "appetizer", "snack", "dessert"), kind of dish ("soup", "salad"), cuisine ("thai", "mexican"), occasion or season ("thanksgiving", "summer"), main ingredients ("chicken"), method ("slow-cooker", "no-cook"), and "quick" only when it takes 40 minutes or less in total.
+- Write lowercase kebab-case singular words. Reuse an existing tag when it means the same.
+- Only use a tag that clearly fits; leave out guesses. Use "vegetarian" only when no ingredient contains meat, fish or gelatin. Never add allergy or medical claims such as "gluten-free", "nut-free" or "diabetic".
+
 Shape of a ${RECIPE_TOOL_NAME} call (placeholder values):
-{"slug":"example-dish","category":["example-category"],"title":"Example Dish","ingredients":[{"items":["1 cup flour","¼ tsp salt","oil & vinegar"]}],"instructions":[{"text":"Mix everything together."}],"tips":[]}`;
+{"slug":"example-dish","category":["example-category"],"title":"Example Dish","ingredients":[{"items":["1 cup flour","¼ tsp salt","oil & vinegar"]}],"instructions":[{"text":"Mix everything together."}],"tips":[],"tags":["example-tag"]}`;
 
 /**
  * Keywords that keep this schema out of Anthropic strict tool use.
@@ -140,6 +149,14 @@ const normalizeCategory = (category: unknown): unknown => {
   return segments;
 };
 
+/** Tags only help search, so a badly written one is repaired or dropped and never fails the recipe. */
+const normalizeTags = (tags: unknown): string[] =>
+  Array.isArray(tags)
+    ? [...new Set(tags.flatMap((tag) => (typeof tag === 'string' ? [kebab(tag)] : [])))]
+        .filter(Boolean)
+        .slice(0, MAX_TAGS)
+    : [];
+
 const normalizeIngredients = (ingredients: unknown): unknown => {
   if (!Array.isArray(ingredients)) return ingredients;
   return ingredients.map((group) => {
@@ -151,7 +168,7 @@ const normalizeIngredients = (ingredients: unknown): unknown => {
 };
 
 /**
- * Repair the two shapes Haiku actually returns: a category path stuffed into one
+ * Clean up the tags, and repair the two shapes Haiku actually returns: a category path stuffed into one
  * segment (`["dinner/quick"]`) and ingredient lines nested in arrays.
  */
 export function normalizeExtractedInput(raw: unknown): unknown {
@@ -161,6 +178,7 @@ export function normalizeExtractedInput(raw: unknown): unknown {
     ...record,
     ...('category' in record ? { category: normalizeCategory(record.category) } : {}),
     ...('ingredients' in record ? { ingredients: normalizeIngredients(record.ingredients) } : {}),
+    ...('tags' in record ? { tags: normalizeTags(record.tags) } : {}),
   };
 }
 
@@ -206,6 +224,9 @@ export class AnthropicExtractor implements Extractor {
     const categories = input.existingCategories.length
       ? `Existing categories:\n${input.existingCategories.map((c) => `- ${c}`).join('\n')}`
       : 'There are no existing categories yet.';
+    const tags = input.existingTags.length
+      ? `\n\nExisting tags: ${input.existingTags.join(', ')}`
+      : '';
     const inputSchema = recipeToolInputSchema();
     // strict: true is omitted while the zod schema is outside the strict subset
     // (non-capturing `pattern`, `minLength`, objects without additionalProperties: false).
@@ -243,7 +264,7 @@ export class AnthropicExtractor implements Extractor {
               },
               {
                 type: 'text',
-                text: `${categories}\n\nIf this image shows a recipe, transcribe it by calling ${RECIPE_TOOL_NAME}; otherwise reply without calling any tool.`,
+                text: `${categories}${tags}\n\nIf this image shows a recipe, transcribe it by calling ${RECIPE_TOOL_NAME}; otherwise reply without calling any tool.`,
               },
             ],
           },
@@ -295,6 +316,7 @@ export class StubExtractor implements Extractor {
       ingredients: [{ items: ['1 cup stub', '2 tbsp placeholder'] }],
       instructions: [{ lead: 'Mix', text: 'Combine the stub with the placeholder.' }],
       tips: ['This recipe came from CLAUDE_STUB.'],
+      tags: ['dinner', 'placeholder'],
     };
   }
 }

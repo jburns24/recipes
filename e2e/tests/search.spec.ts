@@ -8,7 +8,10 @@ test('search filters the tree and opens the best match', async ({ page }) => {
 
   await page.getByTestId('search-input').fill('chic');
   await expect(page.getByTestId('search-best')).toHaveText('Chicken and Broccoli with Dill Sauce');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4); // three by title, Tom Kha Gai by tag
+
+  await page.getByTestId('search-input').fill('thai soups');
+  await expect(links).toHaveText(['tom-kha-gai.html']);
 
   await page.getByTestId('search-input').fill('');
   await expect(links).toHaveCount(all);

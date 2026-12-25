@@ -23,6 +23,7 @@ describe('RecipeSchema', () => {
       cookTime: '0',
       totalTime: '10 min',
       serves: '4',
+      tags: ['salad', 'side-dish'],
       image: 'mediterranean-salad.jpg',
       source_url: 'https://example.com/r',
     };
@@ -33,6 +34,7 @@ describe('RecipeSchema', () => {
     ['bad slug', { slug: 'Not A Slug' }],
     ['empty category', { category: [] }],
     ['string category', { category: 'dinner/salad' }],
+    ['tag that is not a slug', { tags: ['Side dish'] }],
     ['empty title', { title: '' }],
     ['empty ingredient group', { ingredients: [{ items: [] }] }],
     ['instruction without text', { instructions: [{ lead: 'x' }] }],

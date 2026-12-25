@@ -1,4 +1,4 @@
-import { EXTRA_WORDS, tokenize } from '../../src/lib/search/model.js';
+import { EXTRA_WORDS, singulars, tokenize, tokenizeTags } from '../../src/lib/search/model.js';
 import { pick, random, shuffle, type Random } from './random.js';
 import { byEar, slip } from './typos.js';
 
@@ -13,11 +13,15 @@ export const PRESENT = [
   'two slips',
   'words, slips',
   'by ear',
+  'tag',
+  'tag, slip',
+  'tags and words',
 ] as const;
 /** Queries for recipes that do not. */
 export const ABSENT = [
   'other food',
   'other food, slip',
+  'other tag',
   'not together',
   'everyday word',
   'nonsense',
@@ -36,7 +40,7 @@ export type Kind = TrainedKind | HabitKind;
 export interface Case {
   query: string;
   kind: Kind;
-  /** Titles where every word meant starts one of the words. Empty for the ABSENT kinds. */
+  /** Titles that have every word meant in the title or a tag. Empty for the ABSENT kinds. */
   expected: number[];
   /** Titles that all have to be listed for the answer to be right, not only a good first one. */
   listed?: number[];
@@ -59,20 +63,29 @@ export interface CaseOptions {
   count: number;
   /** Titles outside the catalogue, to take missing foods from. */
   others: string[];
+  /** Tags of each title, and tags to take missing ones from. */
+  tags: string[][];
+  allTags: string[];
   /** Ask only for the first so many titles of the catalogue. */
   askable?: number;
   /** Which everyday words to use, so that the held-out set has its own. */
   heldOut: boolean;
 }
 
+/** Whether the title or a tag has a word starting with `typed`, or a tag is its singular. */
+export const has = (title: string[], tags: string[], typed: string): boolean =>
+  [...title, ...tags].some((word) => word.startsWith(typed)) ||
+  singulars(typed).some((word) => tags.includes(word));
+
 const cut = (r: Random, word: string): string =>
   word.slice(0, 3 + Math.floor(r() * Math.max(1, word.length - 3)));
 
 export function buildCases(titles: string[], options: CaseOptions): Case[] {
-  const { seed, count, others, askable = titles.length, heldOut } = options;
+  const { seed, count, others, tags, allTags, askable = titles.length, heldOut } = options;
   const r = random(seed);
   const words = titles.map(tokenize);
-  const vocabulary = [...new Set(words.flat())];
+  const tagWords = tags.map(tokenizeTags);
+  const vocabulary = [...new Set([...words, ...tagWords].flat())];
   const everyWord = [...new Set([...vocabulary, ...others.flatMap(tokenize)])];
   const isReal = (typed: string): boolean => everyWord.some((w) => w.startsWith(typed));
   const source = words.slice(0, askable).filter((title) => title.length);
@@ -118,6 +131,8 @@ export function buildCases(titles: string[], options: CaseOptions): Case[] {
 
   type Query = [typed: string, meant: string[]];
   const typo = (word: string, slips?: number): Query => [mistype(word, slips), [word]];
+  const tagOf = (): string => pick(r, pick(r, tagWords));
+  const plural = (word: string): string => (r() < 0.4 && !word.endsWith('s') ? `${word}s` : word);
   const make: Record<TrainedKind, () => Query | undefined> = {
     word: () => {
       const word = wordOf(3);
@@ -165,11 +180,31 @@ export function buildCases(titles: string[], options: CaseOptions): Case[] {
       const typed = meant.map(mishear);
       return typed.length > 1 || !isReal(typed[0]!) ? [typed.join(' '), meant] : undefined;
     },
+    tag: () => {
+      const word = r() < 0.3 ? cut(r, tagOf()) : plural(tagOf());
+      return [word, [word]];
+    },
+    'tag, slip': () => {
+      const word = tagOf();
+      return word.length > 3 ? typo(word) : undefined;
+    },
+    'tags and words': () => {
+      const t = Math.floor(r() * source.length);
+      const other = r() < 0.6 ? pick(r, source[t]!) : pick(r, tagWords[t]!);
+      const meant = shuffle(r, [plural(pick(r, tagWords[t]!)), other]);
+      if (meant.some((word) => EXTRA_WORDS.includes(` ${word} `))) return undefined;
+      return [meant.join(' '), meant];
+    },
     'other food': () => {
       const word = pick(r, missing);
       return [word, [word]];
     },
     'other food, slip': () => typo(pick(r, missing)),
+    // "mexican" where the only cuisine is American
+    'other tag': () => {
+      const word = pick(r, tokenizeTags(allTags));
+      return EXTRA_WORDS.includes(` ${word} `) ? undefined : [word, [word]];
+    },
     'not together': () => {
       const meant = shuffle(r, [wordOf(3), r() < 0.5 ? pick(r, missing) : wordOf(4)]);
       // "easy casserole" may find any casserole.
@@ -198,7 +233,7 @@ export function buildCases(titles: string[], options: CaseOptions): Case[] {
       if (query.replaceAll(' ', '').length < 3 || cases.has(query)) continue;
       if (isTypo(kind) && query === meant.join(' ')) continue;
       const expected = words.flatMap((title, t) =>
-        meant.every((m) => title.some((w) => w.startsWith(m))) ? [t] : [],
+        meant.every((m) => has(title, tagWords[t]!, m)) ? [t] : [],
       );
       if (isPresent !== expected.length > 0) continue;
       cases.set(query, { query, kind, expected });

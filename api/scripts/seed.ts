@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { convertAll, writeData } from '../src/seed/convert.js';
+import { readTags, withTags } from '../src/seed/tags.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // After phase 2 the legacy site lives in archive/; before that it is src/.
@@ -12,7 +13,11 @@ const dataDir = process.env['DATA_DIR'] ?? path.join(root, 'data');
 
 if (!routesDir) throw new Error('No legacy routes directory found (archive/routes or src/routes)');
 
-const converted = await convertAll(routesDir);
+const tags = await readTags();
+const converted = (await convertAll(routesDir)).map((c) => ({
+  ...c,
+  recipe: withTags(c.recipe, tags),
+}));
 await writeData(converted, dataDir);
 
 for (const c of converted) {

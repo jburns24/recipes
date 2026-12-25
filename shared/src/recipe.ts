@@ -32,6 +32,11 @@ export const RecipeSchema = z.object({
   ingredients: z.array(IngredientGroupSchema),
   instructions: z.array(InstructionSchema),
   tips: z.array(z.string().min(1)),
+  /**
+   * What the dish is, for search: course, cuisine, occasion, main ingredients ("side-dish", "thai").
+   * Recipes saved before there were tags have none.
+   */
+  tags: z.array(z.string().regex(slugPattern)).optional(),
   image: z.string().optional(),
   // http(s) only: the URL is rendered as a link, so `javascript:` etc. must never validate.
   source_url: z

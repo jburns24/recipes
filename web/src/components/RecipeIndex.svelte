@@ -7,7 +7,14 @@
   let { recipes }: { recipes: RecipeDto[] } = $props();
 
   // Rebuilt when the recipes change, not on every key.
-  const search = $derived(createSearch(recipes.map((r) => r.title)));
+  // Recipes without tags are at least found by their folders.
+  const search = $derived(
+    createSearch(
+      recipes.map((r) => r.title),
+      undefined,
+      recipes.map((r) => (r.tags?.length ? r.tags : r.category)),
+    ),
+  );
   let query = $state('');
 
   const active = $derived(isSearchable(query));
@@ -27,7 +34,7 @@
   <input
     type="search"
     class="form-control"
-    placeholder="Search recipes"
+    placeholder="Search recipes, or try soup or Thai"
     aria-label="Search recipes"
     autocomplete="off"
     spellcheck="false"

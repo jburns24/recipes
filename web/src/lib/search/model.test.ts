@@ -145,6 +145,53 @@ describe('createSearch', () => {
   });
 });
 
+describe('tags', () => {
+  const MENU: [string, string[]][] = [
+    ['Tom Kha Gai', ['thai', 'soup', 'chicken', 'dinner', 'quick']],
+    ["Sym's Meatloaf", ['beef', 'dinner', 'comfort-food', 'american']],
+    ['Chicken and Broccoli', ['dinner', 'quick', 'american']],
+    ['Pretzel Stuffing', ['thanksgiving', 'side-dish', 'american']],
+    ['Chocolate Chip Scones', ['breakfast']],
+    ['Tomato Pie', []],
+  ];
+  const byTag = createSearch(
+    MENU.map(([title]) => title),
+    undefined,
+    MENU.map(([, tags]) => tags),
+  );
+  const listed = (query: string) => byTag(query).hits;
+
+  it.each([
+    ['soup', [0]],
+    ['soups', [0]],
+    ['dinners', [0, 1, 2]],
+    ['thai soup', [0]],
+    ['thai food', [0]],
+    ['side dishes', [3]],
+    ['thanksgiving recipes', [3]],
+    ['easy dinner', [0, 1, 2]],
+    ['quick dinner', [0, 2]],
+    ['american food', [1, 2, 3]],
+    ['comfort food', [1]],
+    ['thanksgivng', [3]],
+    ['diner', [0, 1, 2]],
+    ['mexican', []],
+    ['thai stuffing', []],
+  ])('"%s" finds %j', (query, expected) => {
+    expect([...listed(query)].sort()).toEqual(expected);
+  });
+
+  it('puts words in a title before the same words in a tag', () => {
+    expect(listed('chicken')).toEqual([2, 0]);
+  });
+
+  it('lists titles with the singular only when nothing has the plural', () => {
+    expect(listed('pies')).toEqual([5]);
+    const chips = createSearch(['Chocolate Chip Scones', 'Pickle Chips']);
+    expect(chips('chips').hits).toEqual([1]);
+  });
+});
+
 describe('helpers', () => {
   it('tokenizes titles', () => {
     expect(tokenize("Sym's Jalapeño & Sheet-Pan (AKA the Best) No. 2")).toEqual([

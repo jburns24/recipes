@@ -18,8 +18,8 @@ const emptyScore = (): Score => ({ total: 0, right: 0, exact: 0, guesses: 0, rig
 
 export function evaluate(catalogues: Catalogue[], weights?: Weights): Report {
   const report: Report = {};
-  for (const { size, titles, cases } of catalogues) {
-    const search = createSearch(titles, weights);
+  for (const { size, titles, tags, cases } of catalogues) {
+    const search = createSearch(titles, weights, tags);
     const scores = (report[size] ??= {});
     for (const { query, kind, expected, listed } of cases) {
       const { hits, guess } = search(query);

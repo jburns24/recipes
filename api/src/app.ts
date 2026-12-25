@@ -199,6 +199,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
 
       const existing = await store.list();
       const existingCategories = [...new Set(existing.map((r) => categoryToPath(r.category)))];
+      const existingTags = [...new Set(existing.flatMap((r) => r.tags ?? []))].sort();
 
       let raw: unknown;
       try {
@@ -207,6 +208,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
           mediaType: declared,
           filename: file.name,
           existingCategories,
+          existingTags,
         });
       } catch (err) {
         const failure = extractionFailure(err);

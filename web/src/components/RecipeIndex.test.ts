@@ -43,6 +43,17 @@ describe('RecipeIndex', () => {
     expect(links()).toEqual(['beef-pie.html', 'ham-pie.html', 'nut-pie.html']);
   });
 
+  it('finds recipes by tag, and by folder when they have no tags', async () => {
+    const tagged = recipe({ path: 'dinner/tom-kha', slug: 'tom-kha', title: 'Tom Kha Gai' });
+    render(RecipeIndex, { recipes: [...recipes, { ...tagged, tags: ['thai', 'soup'] }] });
+    const input = screen.getByTestId('search-input');
+    await userEvent.type(input, 'soups');
+    expect(links()).toEqual(['tom-kha.html']);
+    await userEvent.clear(input);
+    await userEvent.type(input, 'crafts');
+    expect(links()).toEqual(['play-dough.html']);
+  });
+
   it('leaves the tree alone below three letters', async () => {
     render(RecipeIndex, { recipes });
     await userEvent.type(screen.getByTestId('search-input'), 'me');

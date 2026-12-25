@@ -8,7 +8,7 @@ const report = evaluate([...catalogues, ...buildHabits(catalogues, 777)]);
 console.log(formatReport(report));
 console.log(`Fitness ${fitness(report).toFixed(4)}`);
 const failed = Object.values(report).some((scores) =>
-  (['word', 'half word', 'words'] as const).some((kind) => {
+  (['word', 'half word', 'words', 'tag', 'tags and words'] as const).some((kind) => {
     const score = scores[kind];
     return !score || score.right < score.total || score.exact < score.total;
   }),

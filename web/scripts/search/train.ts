@@ -40,6 +40,8 @@ const START: Weights = {
   /** One word typed for two ("playdough"), and two typed for one ("meat loaf"). */
   split: 20,
   joined: 25,
+  /** Correcting a word into one that only a tag has. */
+  tag: 10,
   /** Highest cost of a word of six letters, more per further letter, and more next to other words. */
   base: 50,
   perLetter: 8,

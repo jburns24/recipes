@@ -66,6 +66,14 @@ tasks:
         msg: Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
     cmds: [npm run seed:supabase -w api]
 
+  tags:supabase:
+    desc: Compare data/tags.json with the tags in Supabase (-- --write to save them there)
+    deps: [install]
+    preconditions:
+      - sh: test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_ROLE_KEY"
+        msg: Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
+    cmds: ['npm run tags:supabase -w api -- {{.CLI_ARGS}}']
+
   search:corpus:
     desc: Fetch the recipe titles that the search weights are trained on (unlicensed; never commit them)
     cmds: [node experiments/search-at-scale/corpus.mjs]

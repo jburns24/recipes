@@ -30,7 +30,15 @@
       }
     ],
     "tips": [],
-    "image": "breakfast/sourdough-pancakes.jpg"
+    "image": "breakfast/sourdough-pancakes.jpg",
+    "tags": [
+      "breakfast",
+      "brunch",
+      "sourdough",
+      "sweet",
+      "american",
+      "vegetarian"
+    ]
   },
   {
     "slug": "guga-rub",
@@ -66,7 +74,17 @@
       }
     ],
     "tips": [],
-    "image": "dinner/bbq/rubs/guga-rub.jpg"
+    "image": "dinner/bbq/rubs/guga-rub.jpg",
+    "tags": [
+      "rub",
+      "seasoning",
+      "spice",
+      "bbq",
+      "barbecue",
+      "grilling",
+      "summer",
+      "american"
+    ]
   },
   {
     "slug": "chicken-and-broccoli-with-dill-sauce",
@@ -108,7 +126,18 @@
     ],
     "tips": [],
     "image": "dinner/quick/chicken-and-broccoli-with-dill-sauce.jpg",
-    "source_url": "https://www.tasteofhome.com/recipes/chicken-and-broccoli-with-dill-sauce/"
+    "source_url": "https://www.tasteofhome.com/recipes/chicken-and-broccoli-with-dill-sauce/",
+    "tags": [
+      "dinner",
+      "main-course",
+      "quick",
+      "weeknight",
+      "chicken",
+      "poultry",
+      "vegetable",
+      "one-pan",
+      "american"
+    ]
   },
   {
     "slug": "korean-pot-roast",
@@ -142,7 +171,18 @@
       }
     ],
     "tips": [],
-    "image": "dinner/quick/korean-pot-roast.jpg"
+    "image": "dinner/quick/korean-pot-roast.jpg",
+    "tags": [
+      "dinner",
+      "main-course",
+      "korean",
+      "asian",
+      "beef",
+      "meat",
+      "slow-cooker",
+      "crockpot",
+      "comfort-food"
+    ]
   },
   {
     "slug": "lemon-garlic-butter-thighs",
@@ -204,7 +244,19 @@
     ],
     "tips": [],
     "image": "dinner/quick/lemon-garlic-butter-thighs.jpg",
-    "source_url": "https://www.eatwell101.com/lemon-garlic-butter-thighs-and-green-beans-skillet"
+    "source_url": "https://www.eatwell101.com/lemon-garlic-butter-thighs-and-green-beans-skillet",
+    "tags": [
+      "dinner",
+      "main-course",
+      "quick",
+      "weeknight",
+      "chicken",
+      "poultry",
+      "vegetable",
+      "one-pan",
+      "low-carb",
+      "spicy"
+    ]
   },
   {
     "slug": "meatloaf",
@@ -265,7 +317,19 @@
       "Letting the meatloaf rest before slicing helps it hold together.",
       "Leftovers make great sandwiches!"
     ],
-    "image": "dinner/quick/meatloaf.jpg"
+    "image": "dinner/quick/meatloaf.jpg",
+    "tags": [
+      "dinner",
+      "main-course",
+      "beef",
+      "pork",
+      "meat",
+      "baked",
+      "comfort-food",
+      "american",
+      "classic",
+      "leftovers"
+    ]
   },
   {
     "slug": "sheet-pan-sausage-veggies",
@@ -315,7 +379,21 @@
     ],
     "tips": [],
     "image": "dinner/quick/sheet-pan-sausage-veggies.jpg",
-    "source_url": "https://www.eatwell101.com/sheet-pan-sausage-veggies-recipe"
+    "source_url": "https://www.eatwell101.com/sheet-pan-sausage-veggies-recipe",
+    "tags": [
+      "dinner",
+      "main-course",
+      "quick",
+      "weeknight",
+      "turkey",
+      "vegetable",
+      "sweet-potato",
+      "brussels-sprouts",
+      "one-pan",
+      "roasted",
+      "fall",
+      "autumn"
+    ]
   },
   {
     "slug": "single-pan-chicken-vegetables",
@@ -361,7 +439,21 @@
     ],
     "tips": [],
     "image": "dinner/quick/single-pan-chicken-vegetables.jpg",
-    "source_url": "https://www.eatwell101.com/healthy-chicken-vegetable-recipe"
+    "source_url": "https://www.eatwell101.com/healthy-chicken-vegetable-recipe",
+    "tags": [
+      "dinner",
+      "main-course",
+      "quick",
+      "weeknight",
+      "chicken",
+      "poultry",
+      "vegetable",
+      "cajun",
+      "one-pan",
+      "healthy",
+      "low-carb",
+      "meal-prep"
+    ]
   },
   {
     "slug": "tom-kha-gai",
@@ -403,7 +495,20 @@
       }
     ],
     "tips": [],
-    "image": "dinner/quick/tom-kha-gai.jpg"
+    "image": "dinner/quick/tom-kha-gai.jpg",
+    "tags": [
+      "dinner",
+      "main-course",
+      "quick",
+      "soup",
+      "thai",
+      "asian",
+      "chicken",
+      "coconut",
+      "mushroom",
+      "spicy",
+      "lemongrass"
+    ]
   },
   {
     "slug": "elote-salad",
@@ -469,7 +574,20 @@
       "The Hot Cheeto topping adds a fun crunch and spice - crush them just before serving",
       "Adjust the amount of jalapeño based on your heat preference"
     ],
-    "image": "dinner/salad/elote-salad.jpg"
+    "image": "dinner/salad/elote-salad.jpg",
+    "tags": [
+      "dinner",
+      "side-dish",
+      "salad",
+      "mexican",
+      "corn",
+      "vegetable",
+      "summer",
+      "cookout",
+      "potluck",
+      "spicy",
+      "vegetarian"
+    ]
   },
   {
     "slug": "mediterranean-salad",
@@ -516,7 +634,21 @@
       }
     ],
     "tips": [],
-    "image": "dinner/salad/mediterranean-salad.jpg"
+    "image": "dinner/salad/mediterranean-salad.jpg",
+    "tags": [
+      "dinner",
+      "lunch",
+      "side-dish",
+      "salad",
+      "greek",
+      "cucumber",
+      "tomato",
+      "feta",
+      "bacon",
+      "vegetable",
+      "summer",
+      "no-cook"
+    ]
   },
   {
     "slug": "butter-beer",
@@ -552,7 +684,21 @@
     ],
     "tips": [],
     "image": "drinks/butter-beer.webp",
-    "source_url": "https://wizardingworldpark.com/butterbeer-recipes/"
+    "source_url": "https://wizardingworldpark.com/butterbeer-recipes/",
+    "tags": [
+      "drink",
+      "beverage",
+      "dessert",
+      "sweet",
+      "ice-cream",
+      "butterscotch",
+      "kids",
+      "party",
+      "halloween",
+      "harry-potter",
+      "non-alcoholic",
+      "no-cook"
+    ]
   },
   {
     "slug": "beer-cheese",
@@ -598,7 +744,17 @@
     ],
     "tips": [],
     "image": "snacks/beer-cheese.jpg",
-    "source_url": "https://www.spendwithpennies.com/beer-cheese-dip/"
+    "source_url": "https://www.spendwithpennies.com/beer-cheese-dip/",
+    "tags": [
+      "snack",
+      "appetizer",
+      "starter",
+      "party",
+      "game-day",
+      "quick",
+      "cheddar",
+      "american"
+    ]
   },
   {
     "slug": "beef-jerky",
@@ -655,7 +811,17 @@
     ],
     "tips": [],
     "image": "snacks/dehydrator/beef-jerky.jpg",
-    "source_url": "https://www.paleoscaleo.com/simple-homemade-beef-jerky/"
+    "source_url": "https://www.paleoscaleo.com/simple-homemade-beef-jerky/",
+    "tags": [
+      "snack",
+      "dehydrator",
+      "dried",
+      "meat",
+      "high-protein",
+      "road-trip",
+      "make-ahead",
+      "whole30"
+    ]
   },
   {
     "slug": "cantaloupe-chips",
@@ -697,7 +863,17 @@
       "Measure the first few slices to get a feel for 1/2 inch."
     ],
     "image": "snacks/dehydrator/cantaloupe-chips.jpg",
-    "source_url": "https://brooklynfarmgirl.com/how-to-dehydrate-cantaloupe/"
+    "source_url": "https://brooklynfarmgirl.com/how-to-dehydrate-cantaloupe/",
+    "tags": [
+      "snack",
+      "dehydrator",
+      "dried",
+      "fruit",
+      "melon",
+      "healthy",
+      "sweet",
+      "vegetarian"
+    ]
   },
   {
     "slug": "marshmallows",
@@ -738,7 +914,17 @@
     ],
     "tips": [],
     "image": "snacks/dehydrator/marshmallows.jpg",
-    "source_url": "https://ourlittlehomestead.org/recipes/dehydrated-marshmallows/"
+    "source_url": "https://ourlittlehomestead.org/recipes/dehydrated-marshmallows/",
+    "tags": [
+      "snack",
+      "dehydrator",
+      "dried",
+      "candy",
+      "sweet",
+      "treat",
+      "kids",
+      "holiday"
+    ]
   },
   {
     "slug": "pickle-chips",
@@ -786,7 +972,15 @@
       "Quite salty; a large pickle makes about 10 slices, so they are easy to overeat."
     ],
     "image": "snacks/dehydrator/pickle-chips.jpg",
-    "source_url": "https://rockinwhomestead.com/dehydrated-pickles/"
+    "source_url": "https://rockinwhomestead.com/dehydrated-pickles/",
+    "tags": [
+      "snack",
+      "dehydrator",
+      "dried",
+      "salty",
+      "vegetable",
+      "vegetarian"
+    ]
   },
   {
     "slug": "maple-bacon-brussels-sprouts",
@@ -832,7 +1026,18 @@
     "tips": [
       "Here's the deal—these sprouts are irresistibly crispy on the outside, tender inside, with a perfect balance of sweet and smoky. They're perfect for your next pizza night."
     ],
-    "image": "thanksgiving/maple-bacon-brussels-sprouts.webp"
+    "image": "thanksgiving/maple-bacon-brussels-sprouts.webp",
+    "tags": [
+      "thanksgiving",
+      "side-dish",
+      "holiday",
+      "christmas",
+      "fall",
+      "autumn",
+      "vegetable",
+      "roasted",
+      "american"
+    ]
   },
   {
     "slug": "pretzle-stuffing",
@@ -877,6 +1082,19 @@
     ],
     "tips": [],
     "image": "thanksgiving/pretzle-stuffing.jpg",
-    "source_url": "https://www.foodnetwork.com/recipes/pretzel-stuffing-5497102"
+    "source_url": "https://www.foodnetwork.com/recipes/pretzel-stuffing-5497102",
+    "tags": [
+      "thanksgiving",
+      "side-dish",
+      "holiday",
+      "christmas",
+      "fall",
+      "autumn",
+      "bread",
+      "bacon",
+      "baked",
+      "casserole",
+      "american"
+    ]
   }
 ]

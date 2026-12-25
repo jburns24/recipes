@@ -209,6 +209,17 @@ describe('POST /api/extract', () => {
     expect(extractFn.mock.calls[0]?.[0].existingCategories).toEqual(['dinner/quick']);
   });
 
+  it('passes the tags in use to the extractor, and serves the tags it returns', async () => {
+    await store.create({ ...soup, tags: ['soup', 'dinner'] });
+    await store.create({ ...soup, slug: 'other-soup', tags: ['soup', 'thai'] });
+    extractFn.mockResolvedValueOnce({ ...soup, slug: 'new-soup', tags: ['soup', 'winter'] });
+    const created = (await (await upload()).json()) as { path: string };
+    expect(extractFn.mock.calls[0]?.[0].existingTags).toEqual(['dinner', 'soup', 'thai']);
+    expect(await (await app.request(`/api/recipes/${created.path}`)).json()).toMatchObject({
+      tags: ['soup', 'winter'],
+    });
+  });
+
   it('suffixes the slug on conflict instead of failing', async () => {
     expect(((await (await upload()).json()) as { slug: string }).slug).toBe('pie');
     expect(((await (await upload()).json()) as { slug: string }).slug).toBe('pie-2');
