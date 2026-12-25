@@ -5,7 +5,7 @@
  */
 import Fuse, { type Expression, type IFuseOptions } from 'fuse.js';
 import MiniSearch, { type SearchOptions } from 'minisearch';
-import { tokenize } from '../../web/src/lib/search/model.js';
+import { tokenize } from './frozen/src/lib/search/model.js';
 
 /** Recipe index and library score, best first. */
 export type Scored = [index: number, score: number][];

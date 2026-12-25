@@ -5,7 +5,7 @@
  */
 import Fuse, { type Expression } from 'fuse.js';
 import MiniSearch from 'minisearch';
-import modelJson from '../../web/src/lib/search/model.json';
+import modelJson from './frozen/src/lib/search/model.json';
 import {
   createSearch,
   isSearchable,
@@ -13,8 +13,8 @@ import {
   tokenize,
   type SearchModel,
   type SearchResult,
-} from '../../web/src/lib/search/model.js';
-import type { RecipeDto } from '../../web/src/lib/types.js';
+} from './frozen/src/lib/search/model.js';
+import type { RecipeDto } from './frozen/src/lib/types.js';
 import type { Recipe } from './data.js';
 
 export type Search = (query: string) => SearchResult;

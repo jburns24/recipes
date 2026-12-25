@@ -1,0 +1,252 @@
+{
+  "machine": { "cores": 4, "cpu": "Intel(R) Xeon(R) Processor", "chromium": "159.0.8154.112" },
+  "method": {
+    "note": "Bytes are on top of an empty module. Query times are per keystroke of queries typed letter by letter, and each is a mean over the rounds. Heap is after garbage collection, typed arrays included, titles excluded.",
+    "titlesAt13305": "training titles plus recombined ones"
+  },
+  "contenders": {
+    "v1": {
+      "bytes": { "raw": 3451, "gzip": 2095 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 0.54, "max": 0.65 },
+          "queryMs": { "median": 0.006025, "p95": 0.007475, "max": 0.01178 },
+          "heapBytes": { "index": 9524, "afterQueries": 109556 },
+          "queries": 388,
+          "rounds": 200
+        }
+      }
+    },
+    "v2": {
+      "bytes": { "raw": 3139, "gzip": 1776 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 1.18, "max": 1.565 },
+          "queryMs": { "median": 0.04651, "p95": 0.117, "max": 0.1834 },
+          "heapBytes": { "index": 32904, "afterQueries": 161136 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 9.29, "max": 14.55 },
+          "queryMs": { "median": 0.2345, "p95": 0.8553, "max": 1.382 },
+          "heapBytes": { "index": 302934, "afterQueries": 419858 },
+          "queries": 460,
+          "rounds": 60
+        },
+        "13305": {
+          "buildMs": { "median": 38.9, "max": 46.84 },
+          "queryMs": { "median": 0.4877, "p95": 1.858, "max": 2.716 },
+          "heapBytes": { "index": 2160262, "afterQueries": 2277258 },
+          "queries": 308,
+          "rounds": 47
+        },
+        "100000": {
+          "buildMs": { "median": 175.1, "max": 177.7 },
+          "queryMs": { "median": 1.216, "p95": 4.438, "max": 7.209 },
+          "heapBytes": { "index": 13985406, "afterQueries": 14097898 },
+          "queries": 287,
+          "rounds": 22
+        }
+      }
+    },
+    "mini-default": {
+      "bytes": { "raw": 18802, "gzip": 6244 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 1.23, "max": 1.525 },
+          "queryMs": { "median": 0.007375, "p95": 0.01739, "max": 0.02787 },
+          "heapBytes": { "index": 71244, "afterQueries": 280192 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 9.605, "max": 10.88 },
+          "queryMs": { "median": 0.03755, "p95": 0.2308, "max": 0.6113 },
+          "heapBytes": { "index": 698248, "afterQueries": 901324 },
+          "queries": 460,
+          "rounds": 200
+        },
+        "13305": {
+          "buildMs": { "median": 65.66, "max": 74.87 },
+          "queryMs": { "median": 0.2079, "p95": 2.985, "max": 10.54 },
+          "heapBytes": { "index": 4301836, "afterQueries": 4489712 },
+          "queries": 308,
+          "rounds": 39
+        },
+        "100000": {
+          "buildMs": { "median": 542.4, "max": 609.5 },
+          "queryMs": { "median": 1.884, "p95": 45.24, "max": 130.6 },
+          "heapBytes": { "index": 25937724, "afterQueries": 26123872 },
+          "queries": 287,
+          "rounds": 4
+        }
+      }
+    },
+    "mini-tuned-1": {
+      "bytes": { "raw": 19229, "gzip": 6405 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 1.705, "max": 2.145 },
+          "queryMs": { "median": 0.01024, "p95": 0.03628, "max": 0.05787 },
+          "heapBytes": { "index": 140732, "afterQueries": 305660 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 20.48, "max": 23.57 },
+          "queryMs": { "median": 0.04597, "p95": 0.2785, "max": 0.515 },
+          "heapBytes": { "index": 1867296, "afterQueries": 2028004 },
+          "queries": 460,
+          "rounds": 165
+        },
+        "13305": {
+          "buildMs": { "median": 227.7, "max": 230.4 },
+          "queryMs": { "median": 0.2028, "p95": 1.394, "max": 2.565 },
+          "heapBytes": { "index": 10605176, "afterQueries": 10763124 },
+          "queries": 308,
+          "rounds": 79
+        },
+        "100000": {
+          "buildMs": { "median": 2168, "max": 2235 },
+          "queryMs": { "median": 1.72, "p95": 23.34, "max": 41.71 },
+          "heapBytes": { "index": 61514176, "afterQueries": 61669596 },
+          "queries": 287,
+          "rounds": 7
+        }
+      }
+    },
+    "mini-retuned": {
+      "bytes": { "raw": 19978, "gzip": 6714 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 3.5, "max": 4.82 },
+          "queryMs": { "median": 0.01641, "p95": 0.1169, "max": 0.3404 },
+          "heapBytes": { "index": 279216, "afterQueries": 485048 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 50.51, "max": 58.17 },
+          "queryMs": { "median": 0.04278, "p95": 0.6683, "max": 2.262 },
+          "heapBytes": { "index": 6800252, "afterQueries": 7007996 },
+          "queries": 460,
+          "rounds": 123
+        },
+        "13305": {
+          "buildMs": { "median": 705.4, "max": 737 },
+          "queryMs": { "median": 0.217, "p95": 1.262, "max": 10.47 },
+          "heapBytes": { "index": 46405764, "afterQueries": 46590552 },
+          "queries": 308,
+          "rounds": 42
+        },
+        "100000": {
+          "buildMs": { "median": 5982, "max": 6005 },
+          "queryMs": { "median": 2.237, "p95": 12.14, "max": 62.74 },
+          "heapBytes": { "index": 222928064, "afterQueries": 223108460 },
+          "queries": 287,
+          "rounds": 9
+        }
+      }
+    },
+    "fuse-default": {
+      "bytes": { "raw": 26794, "gzip": 9732 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 0.525, "max": 0.775 },
+          "queryMs": { "median": 0.07564, "p95": 0.1696, "max": 0.2753 },
+          "heapBytes": { "index": 15256, "afterQueries": 166596 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 1.365, "max": 1.67 },
+          "queryMs": { "median": 3.139, "p95": 8.516, "max": 12.39 },
+          "heapBytes": { "index": 62052, "afterQueries": 198528 },
+          "queries": 460,
+          "rounds": 5
+        },
+        "13305": {
+          "buildMs": { "median": 4.945, "max": 5.195 },
+          "queryMs": { "median": 40.49, "p95": 103.2, "max": 163.2 },
+          "heapBytes": { "index": 555400, "afterQueries": 670792 },
+          "queries": 86,
+          "rounds": 3
+        },
+        "100000": {
+          "buildMs": { "median": 19.38, "max": 20.3 },
+          "queryMs": { "median": 306.6, "p95": 844.2, "max": 1145 },
+          "heapBytes": { "index": 4028660, "afterQueries": 4145096 },
+          "queries": 60,
+          "rounds": 3
+        }
+      }
+    },
+    "fuse-tuned-1": {
+      "bytes": { "raw": 27238, "gzip": 9885 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 1.255, "max": 1.675 },
+          "queryMs": { "median": 0.08705, "p95": 0.2552, "max": 0.4015 },
+          "heapBytes": { "index": 50688, "afterQueries": 218416 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 5.145, "max": 6.22 },
+          "queryMs": { "median": 2.109, "p95": 9.244, "max": 18.14 },
+          "heapBytes": { "index": 531232, "afterQueries": 700232 },
+          "queries": 460,
+          "rounds": 7
+        },
+        "13305": {
+          "buildMs": { "median": 27.88, "max": 29.19 },
+          "queryMs": { "median": 27.24, "p95": 100.8, "max": 204.9 },
+          "heapBytes": { "index": 6239248, "afterQueries": 6404100 },
+          "queries": 121,
+          "rounds": 3
+        },
+        "100000": {
+          "buildMs": { "median": 205, "max": 207.8 },
+          "queryMs": { "median": 180.9, "p95": 726.8, "max": 1083 },
+          "heapBytes": { "index": 46113312, "afterQueries": 46254292 },
+          "queries": 60,
+          "rounds": 3
+        }
+      }
+    },
+    "fuse-retuned": {
+      "bytes": { "raw": 27384, "gzip": 9977 },
+      "sizes": {
+        "28": {
+          "buildMs": { "median": 2.125, "max": 3 },
+          "queryMs": { "median": 0.07375, "p95": 0.2047, "max": 0.2956 },
+          "heapBytes": { "index": 77252, "afterQueries": 315616 },
+          "queries": 388,
+          "rounds": 200
+        },
+        "1000": {
+          "buildMs": { "median": 10.97, "max": 13.51 },
+          "queryMs": { "median": 1.67, "p95": 6.672, "max": 9.076 },
+          "heapBytes": { "index": 942772, "afterQueries": 1184608 },
+          "queries": 460,
+          "rounds": 8
+        },
+        "13305": {
+          "buildMs": { "median": 64.84, "max": 71.25 },
+          "queryMs": { "median": 22.63, "p95": 60.77, "max": 94.33 },
+          "heapBytes": { "index": 10800492, "afterQueries": 11014316 },
+          "queries": 152,
+          "rounds": 3
+        },
+        "100000": {
+          "buildMs": { "median": 376.8, "max": 376.8 },
+          "queryMs": { "median": 153.1, "p95": 545.3, "max": 653.8 },
+          "heapBytes": { "index": 79677592, "afterQueries": 79859676 },
+          "queries": 60,
+          "rounds": 3
+        }
+      }
+    }
+  }
+}

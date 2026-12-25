@@ -1,0 +1,120 @@
+{
+  "id": "2026-12-25-ceb039b9",
+  "takenAt": "2026-12-25T04:23:39.914Z",
+  "source": "supabase",
+  "sha256": "ceb039b9927c2a18b26d13331006b5dbc821ef38b6f68cbdad8b2b9ebdf429aa",
+  "recipes": [
+    {
+      "path": "breakfast/chocolate-chip-scones",
+      "title": "Chocolate Chip Scones"
+    },
+    {
+      "path": "breakfast/sourdough-pancakes",
+      "title": "Sourdough Pancakes"
+    },
+    {
+      "path": "crafts/play-dough",
+      "title": "Play Dough"
+    },
+    {
+      "path": "desserts/brown-butter-frosted-banana-bread-bars",
+      "title": "Brown Butter Frosted Banana Bread Bars"
+    },
+    {
+      "path": "desserts/ginger-snaps",
+      "title": "Ginger Snaps"
+    },
+    {
+      "path": "desserts/no-bake-chocolate-truffle-pie",
+      "title": "No-Bake Chocolate Truffle Pie"
+    },
+    {
+      "path": "dinner/bbq/rubs/guga-rub",
+      "title": "Guga Rub"
+    },
+    {
+      "path": "dinner/quick/chicken-and-broccoli-with-dill-sauce",
+      "title": "Chicken and Broccoli with Dill Sauce"
+    },
+    {
+      "path": "dinner/quick/korean-pot-roast",
+      "title": "Korean Pot Roast"
+    },
+    {
+      "path": "dinner/quick/lemon-garlic-butter-thighs",
+      "title": "Lemon Garlic Butter Chicken and Green Beans Skillet"
+    },
+    {
+      "path": "dinner/quick/meatloaf",
+      "title": "Sym's Meatloaf"
+    },
+    {
+      "path": "dinner/quick/sheet-pan-sausage-veggies",
+      "title": "Sheet-Pan Maple-Dijon Sausage and Fall Veggies"
+    },
+    {
+      "path": "dinner/quick/single-pan-chicken-vegetables",
+      "title": "One Pot Chicken and Vegetables Skillet (Healthy & Low Carb)"
+    },
+    {
+      "path": "dinner/quick/tom-kha-gai",
+      "title": "Authentic Tom Kha Gai"
+    },
+    {
+      "path": "dinner/salad/elote-salad",
+      "title": "Elote Salad"
+    },
+    {
+      "path": "dinner/salad/mediterranean-salad",
+      "title": "Mediterranean Salad"
+    },
+    {
+      "path": "drinks/butter-beer",
+      "title": "Butterbeer"
+    },
+    {
+      "path": "sauces/hoisin-style-sauce",
+      "title": "Hoisin-Style Sauce"
+    },
+    {
+      "path": "sides/rice-and-meat-casserole",
+      "title": "Rice and Meat Casserole"
+    },
+    {
+      "path": "snacks/beer-cheese",
+      "title": "Beer Cheese Dip"
+    },
+    {
+      "path": "snacks/dehydrator/beef-jerky",
+      "title": "Simple Homemade Beef Jerky"
+    },
+    {
+      "path": "snacks/dehydrator/cantaloupe-chips",
+      "title": "Cantaloupe Chips"
+    },
+    {
+      "path": "snacks/dehydrator/marshmallows",
+      "title": "Dehydrated Marshmallows (AKA Unicorn Poop)"
+    },
+    {
+      "path": "snacks/dehydrator/pickle-chips",
+      "title": "Dehydrated Pickle Chips"
+    },
+    {
+      "path": "snacks/dried-beef-cream-cheese-log",
+      "title": "Dried Beef Cream Cheese Log"
+    },
+    {
+      "path": "snacks/the-gaither-family-log",
+      "title": "The Gaither Family Log"
+    },
+    {
+      "path": "thanksgiving/maple-bacon-brussels-sprouts",
+      "title": "Maple Bacon Brussels Sprouts"
+    },
+    {
+      "path": "thanksgiving/pretzle-stuffing",
+      "title": "Pretzel Stuffing"
+    }
+  ]
+}

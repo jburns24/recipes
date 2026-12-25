@@ -11,7 +11,7 @@ import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { format } from 'prettier';
-import { isSearchable } from '../../web/src/lib/search/model.js';
+import { isSearchable } from './frozen/src/lib/search/model.js';
 import type { Create } from './contenders.js';
 import { here, homeCases, recipes, type Recipe } from './data.js';
 import { quantile } from './stats.js';
@@ -162,23 +162,23 @@ const latency = (page: Page, input: PageInput) =>
 
 /** One full run of the shipped trainer on a copy, so the committed model.json stays as it is. */
 async function retrain() {
-  const root = here('../..');
+  const root = here('./frozen');
   const copy = mkdtempSync(join(tmpdir(), 'search-retrain-'));
   try {
     writeFileSync(join(copy, 'package.json'), '{ "type": "module" }');
-    symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'));
-    for (const dir of ['web/scripts/search', 'web/src/lib/search']) {
+    symlinkSync(here('../../node_modules'), join(copy, 'node_modules'));
+    for (const dir of ['scripts/search', 'src/lib/search']) {
       cpSync(join(root, dir), join(copy, dir), { recursive: true });
     }
     const start = performance.now();
     await promisify(execFile)(
       process.execPath,
-      ['--import', import.meta.resolve('tsx'), join(copy, 'web/scripts/search/train.ts')],
+      ['--import', import.meta.resolve('tsx'), join(copy, 'scripts/search/train.ts')],
       { cwd: copy, maxBuffer: 1 << 26 },
     );
     const seconds = (performance.now() - start) / 1000;
     const read = (dir: string): string =>
-      JSON.stringify(JSON.parse(readFileSync(join(dir, 'web/src/lib/search/model.json'), 'utf8')));
+      JSON.stringify(JSON.parse(readFileSync(join(dir, 'src/lib/search/model.json'), 'utf8')));
     return { seconds, sameModelAsCommitted: read(copy) === read(root) };
   } finally {
     rmSync(copy, { recursive: true });

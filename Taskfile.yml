@@ -66,32 +66,23 @@ tasks:
         msg: Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
     cmds: [npm run seed:supabase -w api]
 
-  search:snapshot:
-    desc: Record the current recipe names for the search model (STORE=supabase by default, or STORE=file)
-    deps: [install]
-    env:
-      # Lets Node's fetch use HTTPS_PROXY where one is set (cloud sessions).
-      NODE_USE_ENV_PROXY: '1'
-    cmds: [npx tsx web/scripts/search/snapshot.ts]
+  search:corpus:
+    desc: Fetch the recipe titles that the search weights are trained on (unlicensed; never commit them)
+    cmds: [node experiments/search-at-scale/corpus.mjs]
+    status: [test -f experiments/search-at-scale/.corpus/train.json]
 
   search:train:
-    desc: Hill climb the smallest search model for the recorded names
-    deps: [install]
+    desc: Relearn the search weights (~15 min; not needed when recipes change)
+    deps: [install, search:corpus]
     cmds:
       - npx tsx web/scripts/search/train.ts
-      - npx prettier --write web/src/lib/search/model.json
+      - npx prettier --write web/src/lib/search/weights.json
+      - task: search:validate
 
   search:validate:
-    desc: Score the search model; fails if a required query is wrong
-    deps: [install]
+    desc: Score the search on held-out titles; fails if correctly typed words miss a title
+    deps: [install, search:corpus]
     cmds: [npx tsx web/scripts/search/validate.ts]
-
-  search:refresh:
-    desc: Snapshot, train and validate in one go (after adding recipes)
-    cmds:
-      - task: search:snapshot
-      - task: search:train
-      - task: search:validate
 
   experiment:search:
     desc: Compare the search model with library search (score by default; -- cost, tune, test or typecheck)
@@ -99,6 +90,15 @@ tasks:
     dir: experiments/search-vs-library
     cmds:
       - npm ci --no-audit --no-fund
+      - npm run {{.CLI_ARGS | default "score"}}
+
+  experiment:search-scale:
+    desc: Compare search on up to 100,000 titles (score by default; -- corpus, tune, cost, robustness, test or typecheck)
+    deps: [install]
+    dir: experiments/search-at-scale
+    cmds:
+      - npm ci --no-audit --no-fund
+      - test -f .corpus/test.json || npm run corpus
       - npm run {{.CLI_ARGS | default "score"}}
 
   docker:

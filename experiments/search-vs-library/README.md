@@ -13,7 +13,9 @@ task experiment:search -- typecheck
 ```
 
 - `contenders.ts` holds the six contenders. The tuned ones are written out by hand from `tuned.json`;
-  scoring stops with an error if the two disagree, or if the model differs from `task search:validate`.
+  scoring stops with an error if the two disagree, or if the model differs from its own evaluator (`frozen/scripts/search/evaluate.ts`).
 - The blind set is read from `blind.json` when it exists, only by `run.ts`.
 - `cost` needs Playwright's Chromium (`npx playwright install chromium`). It retrains a copy of the
   model, never the committed one.
+- `frozen/` is the model, its trainer and its test cases as they were in `web/` for this experiment, so
+  later changes to the app do not alter these results.

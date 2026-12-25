@@ -12,8 +12,8 @@ import { writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
-import { isSearchable } from '../../web/src/lib/search/model.js';
-import type { Case } from '../../web/scripts/search/cases.js';
+import { isSearchable } from './frozen/src/lib/search/model.js';
+import type { Case } from './frozen/scripts/search/cases.js';
 import { here, homeCases, recipes } from './data.js';
 import {
   applyFilter,

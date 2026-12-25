@@ -1,0 +1,79 @@
+{
+  "note": "Mean share right on development queries; every catalogue size and query kind counts equally.",
+  "queries": 4811,
+  "mini": {
+    "config": {
+      "index": { "stop": true, "joined": true, "edge": true, "first": false },
+      "ladder": [
+        {
+          "library": "mini",
+          "fuzzy": [[5, 1]],
+          "weights": { "fuzzy": 0.1, "prefix": 0.9 },
+          "combineWith": "OR",
+          "cover": 0.75
+        },
+        {
+          "library": "mini",
+          "fuzzy": 0.25,
+          "weights": { "fuzzy": 0.1, "prefix": 0.9 },
+          "cap": 0.45,
+          "combineWith": "AND"
+        },
+        {
+          "library": "mini",
+          "fuzzy": [
+            [5, 1],
+            [9, 2]
+          ],
+          "weights": { "fuzzy": 0.45, "prefix": 0.375 },
+          "cap": 0.6,
+          "combineWith": "AND"
+        },
+        {
+          "library": "mini",
+          "fuzzy": [
+            [5, 1],
+            [8, 2]
+          ],
+          "weights": { "fuzzy": 0.1, "prefix": 0.9 },
+          "cap": 0.3,
+          "combineWith": "AND"
+        }
+      ]
+    },
+    "rightAtOne": 0.916166,
+    "rightInFive": 0.923095,
+    "tried": { "settings": 1536, "finalists": 96 }
+  },
+  "fuse": {
+    "config": {
+      "index": { "stop": true, "joined": false, "edge": false, "first": false },
+      "ladder": [
+        {
+          "library": "fuse",
+          "mode": "and",
+          "threshold": 0.2,
+          "distance": 5,
+          "minMatchCharLength": 1
+        },
+        {
+          "library": "fuse",
+          "mode": "all",
+          "threshold": 0.2,
+          "distance": 100,
+          "minMatchCharLength": 1
+        },
+        {
+          "library": "fuse",
+          "mode": "and",
+          "threshold": 0.3,
+          "distance": 10,
+          "minMatchCharLength": 1
+        }
+      ]
+    },
+    "rightAtOne": 0.902636,
+    "rightInFive": 0.91168,
+    "tried": { "settings": 92, "finalists": 96 }
+  }
+}

@@ -12,9 +12,9 @@ import {
   isSearchable,
   tokenize,
   type SearchResult,
-} from '../../web/src/lib/search/model.js';
-import { evaluate } from '../../web/scripts/search/evaluate.js';
-import { readModel } from '../../web/scripts/search/files.js';
+} from './frozen/src/lib/search/model.js';
+import { evaluate } from './frozen/scripts/search/evaluate.js';
+import { readModel } from './frozen/scripts/search/files.js';
 import { contenderIds, contenders, type ContenderId, type Search } from './contenders.js';
 import { heldOutCases, here, homeCases, readBlind, recipes, type Recipe } from './data.js';
 import { buildTuned, type TunedFuse, type TunedMini } from './library.js';

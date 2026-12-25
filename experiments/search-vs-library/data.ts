@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildCases, isHeldOut, type Case } from '../../web/scripts/search/cases.js';
-import { readSnapshot } from '../../web/scripts/search/files.js';
+import { buildCases, isHeldOut, type Case } from './frozen/scripts/search/cases.js';
+import { readSnapshot } from './frozen/scripts/search/files.js';
 
 export const here = (file: string): string => fileURLToPath(new URL(file, import.meta.url));
 
