@@ -1,0 +1,741 @@
+{
+  "model": "2026-12-25-ceb039b9",
+  "diagnosticRows": {
+    "model-no-guess": "Not in the protocol: the shipped model with guesses hidden."
+  },
+  "home": {
+    "model": {
+      "overall": { "total": 11115, "best": 8979, "exact": 7916 },
+      "meanOfKinds": { "best": 0.8660274651752574, "exact": 0.8091173568314572 },
+      "exists": { "total": 10967, "best": 8906, "exact": 7843 },
+      "absent": { "total": 148, "best": 73, "exact": 73 },
+      "kinds": {
+        "first word": { "total": 47, "best": 46, "exact": 46 },
+        "any word": { "total": 192, "best": 192, "exact": 192 },
+        "two words": { "total": 136, "best": 136, "exact": 136 },
+        "3 letters": { "total": 62, "best": 57, "exact": 42 },
+        "typo": { "total": 10530, "best": 8475, "exact": 7427 },
+        "other": { "total": 148, "best": 73, "exact": 73 }
+      }
+    },
+    "prefix": {
+      "overall": { "total": 11115, "best": 575, "exact": 584 },
+      "meanOfKinds": { "best": 0.8084802533745138, "exact": 0.8297872340425533 },
+      "exists": { "total": 10967, "best": 427, "exact": 436 },
+      "absent": { "total": 148, "best": 148, "exact": 148 },
+      "kinds": {
+        "first word": { "total": 47, "best": 43, "exact": 46 },
+        "any word": { "total": 192, "best": 189, "exact": 192 },
+        "two words": { "total": 136, "best": 136, "exact": 136 },
+        "3 letters": { "total": 62, "best": 59, "exact": 62 },
+        "typo": { "total": 10530, "best": 0, "exact": 0 },
+        "other": { "total": 148, "best": 148, "exact": 148 }
+      }
+    },
+    "fuse-default": {
+      "overall": { "total": 11115, "best": 9310, "exact": 2517 },
+      "meanOfKinds": { "best": 0.7499085111474771, "exact": 0.1459246330834598 },
+      "exists": { "total": 10967, "best": 9290, "exact": 2497 },
+      "absent": { "total": 148, "best": 20, "exact": 20 },
+      "kinds": {
+        "first word": { "total": 47, "best": 46, "exact": 6 },
+        "any word": { "total": 192, "best": 171, "exact": 23 },
+        "two words": { "total": 136, "best": 119, "exact": 29 },
+        "3 letters": { "total": 62, "best": 48, "exact": 3 },
+        "typo": { "total": 10530, "best": 8906, "exact": 2436 },
+        "other": { "total": 148, "best": 20, "exact": 20 }
+      }
+    },
+    "fuse-tuned": {
+      "overall": { "total": 11115, "best": 10780, "exact": 10739 },
+      "meanOfKinds": { "best": 0.989462962121059, "exact": 0.9879617948212807 },
+      "exists": { "total": 10967, "best": 10632, "exact": 10591 },
+      "absent": { "total": 148, "best": 148, "exact": 148 },
+      "kinds": {
+        "first word": { "total": 47, "best": 46, "exact": 46 },
+        "any word": { "total": 192, "best": 190, "exact": 189 },
+        "two words": { "total": 136, "best": 136, "exact": 136 },
+        "3 letters": { "total": 62, "best": 62, "exact": 62 },
+        "typo": { "total": 10530, "best": 10198, "exact": 10158 },
+        "other": { "total": 148, "best": 148, "exact": 148 }
+      }
+    },
+    "mini-default": {
+      "overall": { "total": 11115, "best": 7654, "exact": 7547 },
+      "meanOfKinds": { "best": 0.9073628595609406, "exact": 0.7714183423437276 },
+      "exists": { "total": 10967, "best": 7509, "exact": 7402 },
+      "absent": { "total": 148, "best": 145, "exact": 145 },
+      "kinds": {
+        "first word": { "total": 47, "best": 44, "exact": 43 },
+        "any word": { "total": 192, "best": 189, "exact": 183 },
+        "two words": { "total": 136, "best": 136, "exact": 41 },
+        "3 letters": { "total": 62, "best": 54, "exact": 50 },
+        "typo": { "total": 10530, "best": 7086, "exact": 7085 },
+        "other": { "total": 148, "best": 145, "exact": 145 }
+      }
+    },
+    "mini-tuned": {
+      "overall": { "total": 11115, "best": 10876, "exact": 10805 },
+      "meanOfKinds": { "best": 0.9926868858310938, "exact": 0.9881542014372983 },
+      "exists": { "total": 10967, "best": 10728, "exact": 10657 },
+      "absent": { "total": 148, "best": 148, "exact": 148 },
+      "kinds": {
+        "first word": { "total": 47, "best": 46, "exact": 46 },
+        "any word": { "total": 192, "best": 192, "exact": 188 },
+        "two words": { "total": 136, "best": 136, "exact": 136 },
+        "3 letters": { "total": 62, "best": 62, "exact": 62 },
+        "typo": { "total": 10530, "best": 10292, "exact": 10225 },
+        "other": { "total": 148, "best": 148, "exact": 148 }
+      }
+    },
+    "model-no-guess": {
+      "overall": { "total": 11115, "best": 5700, "exact": 5095 },
+      "meanOfKinds": { "best": 0.8547574206614854, "exact": 0.8050964417890368 },
+      "exists": { "total": 10967, "best": 5588, "exact": 4983 },
+      "absent": { "total": 148, "best": 112, "exact": 112 },
+      "kinds": {
+        "first word": { "total": 47, "best": 46, "exact": 46 },
+        "any word": { "total": 192, "best": 192, "exact": 192 },
+        "two words": { "total": 136, "best": 136, "exact": 136 },
+        "3 letters": { "total": 62, "best": 56, "exact": 41 },
+        "typo": { "total": 10530, "best": 5158, "exact": 4568 },
+        "other": { "total": 148, "best": 112, "exact": 112 }
+      }
+    }
+  },
+  "heldOut": {
+    "model": {
+      "overall": { "total": 2684, "best": 2132, "exact": 1876 },
+      "meanOfKinds": { "best": 0.6926082130965594, "exact": 0.6443063263041066 },
+      "exists": { "total": 2650, "best": 2112, "exact": 1856 },
+      "absent": { "total": 34, "best": 20, "exact": 20 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 2112, "exact": 1856 },
+        "other*": { "total": 34, "best": 20, "exact": 20 }
+      }
+    },
+    "prefix": {
+      "overall": { "total": 2684, "best": 34, "exact": 34 },
+      "meanOfKinds": { "best": 0.5, "exact": 0.5 },
+      "exists": { "total": 2650, "best": 0, "exact": 0 },
+      "absent": { "total": 34, "best": 34, "exact": 34 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 0, "exact": 0 },
+        "other*": { "total": 34, "best": 34, "exact": 34 }
+      }
+    },
+    "fuse-default": {
+      "overall": { "total": 2684, "best": 2232, "exact": 620 },
+      "meanOfKinds": { "best": 0.47920088790233073, "exact": 0.17504994450610434 },
+      "exists": { "total": 2650, "best": 2228, "exact": 616 },
+      "absent": { "total": 34, "best": 4, "exact": 4 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 2228, "exact": 616 },
+        "other*": { "total": 34, "best": 4, "exact": 4 }
+      }
+    },
+    "fuse-tuned": {
+      "overall": { "total": 2684, "best": 2598, "exact": 2589 },
+      "meanOfKinds": { "best": 0.9837735849056604, "exact": 0.9820754716981133 },
+      "exists": { "total": 2650, "best": 2564, "exact": 2555 },
+      "absent": { "total": 34, "best": 34, "exact": 34 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 2564, "exact": 2555 },
+        "other*": { "total": 34, "best": 34, "exact": 34 }
+      }
+    },
+    "mini-default": {
+      "overall": { "total": 2684, "best": 1816, "exact": 1816 },
+      "meanOfKinds": { "best": 0.8217092119866815, "exact": 0.8217092119866815 },
+      "exists": { "total": 2650, "best": 1783, "exact": 1783 },
+      "absent": { "total": 34, "best": 33, "exact": 33 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 1783, "exact": 1783 },
+        "other*": { "total": 34, "best": 33, "exact": 33 }
+      }
+    },
+    "mini-tuned": {
+      "overall": { "total": 2684, "best": 2620, "exact": 2603 },
+      "meanOfKinds": { "best": 0.9879245283018868, "exact": 0.9847169811320755 },
+      "exists": { "total": 2650, "best": 2586, "exact": 2569 },
+      "absent": { "total": 34, "best": 34, "exact": 34 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 2586, "exact": 2569 },
+        "other*": { "total": 34, "best": 34, "exact": 34 }
+      }
+    },
+    "model-no-guess": {
+      "overall": { "total": 2684, "best": 1324, "exact": 1172 },
+      "meanOfKinds": { "best": 0.6708102108768035, "exact": 0.6421309655937847 },
+      "exists": { "total": 2650, "best": 1295, "exact": 1143 },
+      "absent": { "total": 34, "best": 29, "exact": 29 },
+      "kinds": {
+        "typo*": { "total": 2650, "best": 1295, "exact": 1143 },
+        "other*": { "total": 34, "best": 29, "exact": 29 }
+      }
+    }
+  },
+  "upkeep": {
+    "added": [
+      { "path": "new/shakshuka-with-feta", "title": "Shakshuka with Feta" },
+      { "path": "new/blueberry-muffins", "title": "Blueberry Muffins" },
+      { "path": "new/tonkotsu-ramen", "title": "Tonkotsu Ramen" },
+      { "path": "new/grilled-halloumi-skewers", "title": "Grilled Halloumi Skewers" },
+      { "path": "new/peach-cobbler", "title": "Peach Cobbler" }
+    ],
+    "contenders": {
+      "model": {
+        "of": 5,
+        "foundByFirstWord": 0,
+        "foundByFullTitle": 0,
+        "bestMatchByFirstWord": 0,
+        "bestMatchByFullTitle": 0,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": false,
+            "first": false,
+            "hits": [],
+            "guess": false
+          }
+        ]
+      },
+      "prefix": {
+        "of": 5,
+        "foundByFirstWord": 5,
+        "foundByFullTitle": 5,
+        "bestMatchByFirstWord": 5,
+        "bestMatchByFullTitle": 5,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          }
+        ]
+      },
+      "fuse-default": {
+        "of": 5,
+        "foundByFirstWord": 5,
+        "foundByFullTitle": 5,
+        "bestMatchByFirstWord": 5,
+        "bestMatchByFullTitle": 5,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins", "drinks/butter-beer", "snacks/beer-cheese"],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": [
+              "new/grilled-halloumi-skewers",
+              "desserts/ginger-snaps",
+              "snacks/dried-beef-cream-cheese-log",
+              "sides/rice-and-meat-casserole"
+            ],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": [
+              "new/peach-cobbler",
+              "snacks/dehydrator/cantaloupe-chips",
+              "breakfast/chocolate-chip-scones",
+              "desserts/no-bake-chocolate-truffle-pie",
+              "crafts/play-dough",
+              "snacks/dehydrator/pickle-chips",
+              "snacks/dehydrator/marshmallows",
+              "dinner/quick/chicken-and-broccoli-with-dill-sauce"
+            ],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler", "desserts/no-bake-chocolate-truffle-pie"],
+            "guess": false
+          }
+        ]
+      },
+      "fuse-tuned": {
+        "of": 5,
+        "foundByFirstWord": 5,
+        "foundByFullTitle": 5,
+        "bestMatchByFirstWord": 5,
+        "bestMatchByFullTitle": 5,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          }
+        ]
+      },
+      "mini-default": {
+        "of": 5,
+        "foundByFirstWord": 5,
+        "foundByFullTitle": 5,
+        "bestMatchByFirstWord": 5,
+        "bestMatchByFullTitle": 5,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": [
+              "new/shakshuka-with-feta",
+              "dinner/quick/chicken-and-broccoli-with-dill-sauce"
+            ],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          }
+        ]
+      },
+      "mini-tuned": {
+        "of": 5,
+        "foundByFirstWord": 5,
+        "foundByFullTitle": 5,
+        "bestMatchByFirstWord": 5,
+        "bestMatchByFullTitle": 5,
+        "checks": [
+          {
+            "query": "shakshuka",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "Shakshuka with Feta",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/shakshuka-with-feta"],
+            "guess": false
+          },
+          {
+            "query": "blueberry",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "Blueberry Muffins",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/blueberry-muffins"],
+            "guess": false
+          },
+          {
+            "query": "tonkotsu",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "Tonkotsu Ramen",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/tonkotsu-ramen"],
+            "guess": false
+          },
+          {
+            "query": "grilled",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "Grilled Halloumi Skewers",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/grilled-halloumi-skewers"],
+            "guess": false
+          },
+          {
+            "query": "peach",
+            "by": "first word",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          },
+          {
+            "query": "Peach Cobbler",
+            "by": "full title",
+            "found": true,
+            "first": true,
+            "hits": ["new/peach-cobbler"],
+            "guess": false
+          }
+        ]
+      }
+    }
+  },
+  "blind": null
+}

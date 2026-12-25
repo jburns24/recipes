@@ -1,0 +1,112 @@
+{
+  "machine": {
+    "cores": 4,
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "node": "v22.24.0",
+    "chromium": "159.0.8154.112"
+  },
+  "method": { "queries": 346, "rounds": 400, "freshPages": 40 },
+  "emptyEntryBytes": { "raw": 56, "gzip": 72 },
+  "contenders": {
+    "empty": {
+      "bytes": { "raw": 56, "gzip": 72 },
+      "addedBytes": { "raw": 0, "gzip": 0 },
+      "setUpMs": {
+        "load": { "median": 1.0125000000116415, "p95": 1.138250000006519 },
+        "create": { "median": 0.010000000009313226, "p95": 0.014999999903375283 },
+        "firstQuery": { "median": 0.014999999897554517, "p95": 0.015000000013969839 }
+      },
+      "queryUs": {
+        "median": 0.12499999967985786,
+        "p95": 0.19687499974679668,
+        "blockMean": 0.012210982658555785
+      }
+    },
+    "model": {
+      "bytes": { "raw": 3505, "gzip": 2163 },
+      "addedBytes": { "raw": 3449, "gzip": 2091 },
+      "setUpMs": {
+        "load": { "median": 1.1450000000186265, "p95": 1.322000000067055 },
+        "create": { "median": 0.375, "p95": 0.4005000000237487 },
+        "firstQuery": { "median": 0.3800000000046566, "p95": 0.4052500000281725 }
+      },
+      "queryUs": {
+        "median": 5.487500000017462,
+        "p95": 6.809374999720603,
+        "blockMean": 5.244869942196633
+      }
+    },
+    "prefix": {
+      "bytes": { "raw": 449, "gzip": 356 },
+      "addedBytes": { "raw": 393, "gzip": 284 },
+      "setUpMs": {
+        "load": { "median": 1.0899999999674037, "p95": 1.2102499999629799 },
+        "create": { "median": 0.14000000001396984, "p95": 0.181000000052154 },
+        "firstQuery": { "median": 0.060000000055879354, "p95": 0.08524999996880069 }
+      },
+      "queryUs": {
+        "median": 1.1124999992898665,
+        "p95": 1.7687499996827682,
+        "blockMean": 1.0381502890177112
+      }
+    },
+    "fuse-default": {
+      "bytes": { "raw": 26925, "gzip": 9815 },
+      "addedBytes": { "raw": 26869, "gzip": 9743 },
+      "setUpMs": {
+        "load": { "median": 2.300000000046566, "p95": 2.4412500000558794 },
+        "create": { "median": 0.6125000000465661, "p95": 0.6360000000102445 },
+        "firstQuery": { "median": 0.9900000000488944, "p95": 1.0202499999082648 }
+      },
+      "queryUs": {
+        "median": 58.43124999955762,
+        "p95": 157.06875000381842,
+        "blockMean": 76.12467485549153
+      }
+    },
+    "fuse-tuned": {
+      "bytes": { "raw": 27298, "gzip": 9960 },
+      "addedBytes": { "raw": 27242, "gzip": 9888 },
+      "setUpMs": {
+        "load": { "median": 2.2625000000116415, "p95": 2.4720000000845173 },
+        "create": { "median": 0.9375, "p95": 0.9702499999722931 },
+        "firstQuery": { "median": 1.125, "p95": 1.1552500000223518 }
+      },
+      "queryUs": {
+        "median": 53.556249999383,
+        "p95": 115.87500000088767,
+        "blockMean": 61.07568641618497
+      }
+    },
+    "mini-default": {
+      "bytes": { "raw": 18924, "gzip": 6337 },
+      "addedBytes": { "raw": 18868, "gzip": 6265 },
+      "setUpMs": {
+        "load": { "median": 1.8475000000325963, "p95": 1.9429999999469145 },
+        "create": { "median": 0.7800000000279397, "p95": 0.8055000000516884 },
+        "firstQuery": { "median": 0.8549999999813735, "p95": 0.9002500000235159 }
+      },
+      "queryUs": {
+        "median": 5.2125000006344635,
+        "p95": 14.725000001053559,
+        "blockMean": 6.512319364161379
+      }
+    },
+    "mini-tuned": {
+      "bytes": { "raw": 19287, "gzip": 6477 },
+      "addedBytes": { "raw": 19231, "gzip": 6405 },
+      "setUpMs": {
+        "load": { "median": 1.940000000060536, "p95": 2.056000000052154 },
+        "create": { "median": 1.382500000006985, "p95": 1.4449999999487773 },
+        "firstQuery": { "median": 0.5550000000512227, "p95": 0.5849999999685679 }
+      },
+      "queryUs": {
+        "median": 5.387499999633292,
+        "p95": 14.903124999764259,
+        "blockMean": 6.181900289017846
+      }
+    }
+  },
+  "extraFuseDefaultOnBasicBuild": { "raw": 20782, "gzip": 8086 },
+  "retraining": { "seconds": 67.683400383, "sameModelAsCommitted": true }
+}

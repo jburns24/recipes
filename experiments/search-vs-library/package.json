@@ -1,0 +1,22 @@
+{
+  "name": "search-vs-library",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "fuse.js": "7.5.0",
+    "minisearch": "7.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "score": "tsx run.ts",
+    "tune": "tsx tune.ts",
+    "cost": "tsx cost.ts",
+    "test": "tsx --test stats.test.ts",
+    "typecheck": "tsc -p ."
+  }
+}

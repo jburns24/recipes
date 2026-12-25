@@ -93,6 +93,14 @@ tasks:
       - task: search:train
       - task: search:validate
 
+  experiment:search:
+    desc: Compare the search model with library search (score by default; -- cost, tune, test or typecheck)
+    deps: [install]
+    dir: experiments/search-vs-library
+    cmds:
+      - npm ci --no-audit --no-fund
+      - npm run {{.CLI_ARGS | default "score"}}
+
   docker:
     desc: Build and run the site in Docker (web http://localhost:8080, api http://localhost:3000)
     cmds: [docker compose up --build]

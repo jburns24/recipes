@@ -1,0 +1,68 @@
+{
+  "tuningQueries": { "coarse": 2340, "full": 11115 },
+  "fuse": {
+    "config": {
+      "index": { "unit": "words", "clean": true, "first": true },
+      "pass": {
+        "mode": "and",
+        "threshold": 0.2,
+        "ignoreLocation": false,
+        "distance": 5,
+        "minMatchCharLength": 1,
+        "ignoreFieldNorm": false
+      },
+      "retry": "top",
+      "retryPass": {
+        "mode": "or",
+        "threshold": 0.5,
+        "ignoreLocation": false,
+        "distance": 3,
+        "minMatchCharLength": 2,
+        "ignoreFieldNorm": false,
+        "cap": 0.2
+      }
+    },
+    "meanBest": 0.989462962,
+    "meanExact": 0.987961795,
+    "complexity": 19,
+    "tried": {
+      "librarySettings": 1440,
+      "withScoreCaps": 4080,
+      "combinationsWithRetry": 1541229,
+      "rescoredOnFullSet": 400
+    }
+  },
+  "mini": {
+    "config": {
+      "index": { "clean": true, "first": 3, "edge": true },
+      "pass": {
+        "prefix": false,
+        "fuzzy": [
+          [5, 1],
+          [8, 2]
+        ],
+        "maxFuzzy": 6,
+        "combineWith": "AND",
+        "weights": { "fuzzy": 0.45, "prefix": 0.375 }
+      },
+      "retry": "all",
+      "retryPass": {
+        "prefix": false,
+        "fuzzy": 0.3,
+        "maxFuzzy": 6,
+        "combineWith": "OR",
+        "weights": { "fuzzy": 0.1, "prefix": 0.9 },
+        "cap": 3
+      }
+    },
+    "meanBest": 0.992686886,
+    "meanExact": 0.988154201,
+    "complexity": 18,
+    "tried": {
+      "librarySettings": 2784,
+      "withScoreCaps": 36192,
+      "combinationsWithRetry": 32279774,
+      "rescoredOnFullSet": 400
+    }
+  }
+}
