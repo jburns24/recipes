@@ -1,0 +1,22 @@
+{
+  "near": 20,
+  "other": 31,
+  "miss": 12,
+  "extra": 31,
+  "double": 17,
+  "swap": 18,
+  "first": 6,
+  "half": 3,
+  "known": 20,
+  "slip": 21,
+  "rare": 8,
+  "crowd": 10,
+  "odd": 4,
+  "split": 25,
+  "joined": 24,
+  "base": 55,
+  "perLetter": 7,
+  "loose": 15,
+  "margin": 13,
+  "sure": 80
+}

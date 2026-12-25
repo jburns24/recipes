@@ -1,163 +1,257 @@
-import type { RecipeDto } from '../types';
+import trained from './weights.json';
 
 /**
- * A tiny linear classifier over recipe titles: `buckets` hashed letter-pair features in, one score
- * per recipe out. Each weight is -1, 0, 1 or 2 and takes 2 bits. The weights live in model.json and
- * are produced by `task search:train`; it only knows the recipes in that dated snapshot.
+ * Recipe search. A learned set of costs says how people misspell and shorten words: each word typed is
+ * read as the catalogue words it is cheapest to have meant, and a title matches when every word
+ * typed is found in it cheaply enough. The costs come from `task search:train` and know nothing about
+ * which recipes exist, so any list of titles works as it is.
  */
-export interface SearchModel {
-  snapshot: { id: string; takenAt: string; source: string; sha256: string };
-  /** Recipe path per output, e.g. "dinner/quick/meatloaf". */
-  paths: string[];
-  buckets: number;
-  /** Multipliers and offset of the feature hash. */
-  hash: [number, number, number, number, number];
-  /** Base64 bitmap of the neighbouring letter pairs that occur in the titles. */
-  pairs: string;
-  /** A recipe matches when its score is at least this share of the feature count. */
-  threshold: number;
-  /** With no match, the single best recipe is still offered from this share upwards. */
-  closest: number;
-  /** Base64 of the packed weights, row per bucket, 4 weights per byte. */
-  weights: string;
-}
+export type Weights = Record<keyof typeof trained, number>;
 
 export interface SearchResult {
-  /** Matching output indexes, best first. */
+  /** Indexes into the titles, best first. */
   hits: number[];
-  /** True when nothing passed the threshold and `hits` is only a best guess. */
+  /** True when the hits are only a low-confidence best guess. */
   guess: boolean;
 }
 
 /** Fewer letters than this is too little to search on. */
-export const MIN_LETTERS = 3;
-/** Letters read per word: enough to tell "butter" from "butterbeer". */
-const MAX_WORD = 8;
-const STOP_WORDS = new Set(['and', 'with', 'aka', 'the', 'a', 'of']);
+const MIN_LETTERS = 3;
 
-/** Lowercase a-z words, without accents, apostrophes and filler words. */
-export function tokenize(text: string): string[] {
-  return text
-    .normalize('NFD')
-    .toLowerCase()
-    .replace(/[\u0300-\u036f'’]/g, '')
-    .split(/[^a-z]+/)
-    .filter((w) => w && !STOP_WORDS.has(w));
-}
+// Limits against hostile input. Longer text is cut; real titles and queries stay below them.
+const MAX_TEXT = 300;
+const MAX_WORD = 24;
+const MAX_QUERY_WORDS = 10;
+
+/** More than any limit, and small enough to add up. */
+const NEVER = 1e6;
+
+const STOP_WORDS = ' and with aka the a of ';
+
+/** Lowercase words of letters and digits in any script, without accents and filler words. */
+export const tokenize = (text: string): string[] =>
+  (
+    text
+      .slice(0, MAX_TEXT)
+      .normalize('NFD')
+      .toLowerCase()
+      .replace(/[\u0300-\u036f'’]/g, '')
+      .match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+  )
+    .filter((word) => !STOP_WORDS.includes(` ${word} `))
+    .map((word) => word.slice(0, MAX_WORD));
 
 export const isSearchable = (query: string): boolean =>
   tokenize(query).join('').length >= MIN_LETTERS;
 
-const PAIR_BYTES = Math.ceil((27 * 27) / 8);
-const codesOf = (word: string): number[] =>
-  [...word.slice(0, MAX_WORD)].map((ch) => ch.charCodeAt(0) - 96);
+/** Neighbours in a row are 1 apart, and neighbours in the row below 10 or 11. */
+const KEYBOARD = 'qwertyuiop.asdfghjkl..zxcvbnm';
+const SOUND_ALIKE = 'ck cs sz gj fv td mn kq qc bp gh';
+const isVowel = (letter: string): boolean => 'aeiouy'.includes(letter);
 
-/** Bitmap of every neighbouring letter pair (with word start) in `words`. */
-export function pairBitmap(words: string[]): Uint8Array {
-  const bits = new Uint8Array(PAIR_BYTES);
-  for (const word of words) {
-    let prev = 0;
-    for (const x of codesOf(word)) {
-      const pair = prev * 27 + x;
-      bits[pair >> 3] = (bits[pair >> 3] ?? 0) | (1 << (pair & 7));
-      prev = x;
+/** Cost of typing the letter `a` where `b` was meant. Digits are never slips. */
+function substitute(a: string, b: string, { near, other }: Weights): number {
+  if (a === b) return 0;
+  if (a < 'a' || b < 'a') return NEVER;
+  const gap = Math.abs(KEYBOARD.indexOf(a) - KEYBOARD.indexOf(b));
+  return gap === 1 ||
+    gap === 10 ||
+    gap === 11 ||
+    (isVowel(a) && isVowel(b)) ||
+    SOUND_ALIKE.includes(a + b) ||
+    SOUND_ALIKE.includes(b + a)
+    ? near
+    : other;
+}
+
+/** Every letter with the two before it; the first letter of a word follows a space. */
+const triples = (word: string): string[] =>
+  Array.from(word, (letter, i) => (word[i - 2] ?? '') + (word[i - 1] ?? ' ') + letter);
+
+/** Title index to the cost of reading the words typed so far in that title. */
+type Costs = Map<number, number>;
+
+function offer(costs: Costs, title: number, cost: number): void {
+  if (cost < (costs.get(title) ?? NEVER)) costs.set(title, cost);
+}
+
+export function createSearch(
+  titles: string[],
+  weights: Weights = trained,
+): (query: string) => SearchResult {
+  const words = titles.map(tokenize);
+  const titlesWith = new Map<string, number[]>();
+  words.forEach((title, t) => {
+    for (const word of new Set(title)) {
+      const list = titlesWith.get(word);
+      if (list) list.push(t);
+      else titlesWith.set(word, [t]);
     }
-  }
-  return bits;
-}
+  });
+  // Sorted, so that neighbours share their first letters and with them most of the work in `read`.
+  const vocabulary = [...titlesWith.keys()].sort();
+  const shared = Uint8Array.from(vocabulary, (word, v) => {
+    const last = vocabulary[v - 1] ?? '';
+    let n = 0;
+    while (n < word.length && word[n] === last[n]) n++;
+    return n;
+  });
+  const knownTriples = new Set(vocabulary.flatMap(triples));
 
-export interface Features {
-  /** Buckets switched on, with repeats. */
-  active: number[];
-  /** Feature count including unknown pairs, which add no score but do raise the bar. */
-  size: number;
-}
+  /** Row per letter of a catalogue word, column per letter typed: cheapest way to get there. */
+  const table = new Int32Array((MAX_WORD + 1) ** 2);
+  const row = MAX_WORD + 1;
 
-/** Neighbouring letters (with word start) and letters one apart, hashed into buckets. */
-export function features(
-  words: string[],
-  pairs: Uint8Array,
-  buckets: number,
-  [a, b, c, d, e]: SearchModel['hash'],
-): Features {
-  const active: number[] = [];
-  let size = 0;
-  for (const word of words) {
-    const codes = codesOf(word);
-    let previousKnown = true;
-    codes.forEach((x, i) => {
-      const prev = codes[i - 1] ?? 0;
-      const pair = prev * 27 + x;
-      const known = (((pairs[pair >> 3] ?? 0) >> (pair & 7)) & 1) === 1;
-      size += i > 1 ? 2 : 1;
-      if (known) active.push((prev * a + x * b + prev * x * c) % buckets);
-      if (i > 1 && known && previousKnown) {
-        active.push(((codes[i - 2] ?? 0) * d + x * b + e) % buckets);
+  /** The highest cost at which a word typed on its own still counts as found. */
+  const allowed = (typed: string): number =>
+    Math.max(0, weights.base + weights.perLetter * (typed.length - 6));
+
+  /** Titles with a word that `typed` may stand for, up to a cost of `limit`. */
+  function read(typed: string, limit: number): Costs {
+    const { miss, extra, double, swap, first, half, known, slip, rare, crowd, odd, split } =
+      weights;
+    const costs: Costs = new Map();
+    const n = typed.length;
+
+    // Letters in an order the catalogue never has suggest a slip; a word it does have does not.
+    const correction =
+      slip +
+      (vocabulary.some((word) => word.startsWith(typed)) ? known : 0) -
+      odd * triples(typed).filter((triple) => !knownTriples.has(triple)).length;
+    const bound = Math.max(half, limit - correction);
+    const shortest = n - bound / Math.min(double, extra);
+
+    const extras = Int32Array.from({ length: n }, (_, i) =>
+      typed[i] === typed[i - 1] ? double : extra,
+    );
+    extras.forEach((cost, i) => (table[i + 1] = table[i]! + cost));
+    /** Per catalogue letter: the cost of each typed letter standing for it. */
+    const changes = new Map<string, Int32Array>();
+
+    /** Rows of the table that are right for the current word. */
+    let rows = 0;
+    /** Words sharing this many letters with the one before get no closer than it did. */
+    let dead = row;
+    let slips = NEVER;
+
+    vocabulary.forEach((word, v) => {
+      if (shared[v]! < dead) {
+        rows = Math.min(rows, shared[v]!);
+        dead = row;
+        slips = NEVER;
+        if (word.length < shortest) return;
+        let before = changes.get(word[rows - 1]!);
+        while (rows < word.length) {
+          const letter = word[rows]!;
+          let change = changes.get(letter);
+          if (!change) {
+            change = Int32Array.from({ length: n }, (_, i) =>
+              substitute(typed[i]!, letter, weights),
+            );
+            changes.set(letter, change);
+          }
+          const up = rows * row;
+          const here = up + row;
+          let cost = table[up]! + miss;
+          let least = (table[here] = cost);
+          // Written out without Math.min because nearly all the time goes here.
+          for (let i = 1; i <= n; i++) {
+            cost += extras[i - 1]!;
+            const missed = table[up + i]! + miss;
+            if (missed < cost) cost = missed;
+            const changed = table[up + i - 1]! + change[i - 1]!;
+            if (changed < cost) cost = changed;
+            // A change that costs nothing means the letters are the same.
+            if (before && i > 1 && !before[i - 1] && !change[i - 2]) {
+              cost = Math.min(cost, table[up - row + i - 2]! + swap);
+            }
+            table[here + i] = cost;
+            if (cost < least) least = cost;
+          }
+          if (least > bound) {
+            dead = rows + 1;
+            break;
+          }
+          before = change;
+          rows++;
+        }
+        for (let r = rows; r; r--) {
+          slips = Math.min(slips, table[r * row + n]! + (r < word.length ? half : 0));
+        }
       }
-      previousKnown = known;
+      if (slips > bound) return;
+      const list = titlesWith.get(word)!;
+      let cost = slips;
+      if (!word.startsWith(typed)) {
+        // clz32 is a whole-number logarithm: common words are likelier to be meant.
+        cost += correction + (word[0] === typed[0] ? 0 : first);
+        cost += (rare * (Math.clz32(list.length) - 30)) >> 2;
+        cost -= (crowd * (Math.clz32(titles.length) - 22)) >> 2;
+      }
+      if (cost <= limit) for (const t of list) offer(costs, t, cost);
     });
-  }
-  return { active, size };
-}
 
-export const toBase64 = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes));
-export const fromBase64 = (text: string): Uint8Array =>
-  Uint8Array.from(atob(text), (ch) => ch.charCodeAt(0));
-
-export function packWeights(weights: ArrayLike<number>): string {
-  const bytes = new Uint8Array(Math.ceil(weights.length / 4));
-  for (let i = 0; i < weights.length; i++) {
-    bytes[i >> 2] = (bytes[i >> 2] ?? 0) | (((weights[i] ?? 0) + 1) << ((i & 3) * 2));
-  }
-  return toBase64(bytes);
-}
-
-export function unpackWeights(packed: string, count: number): Int8Array {
-  const bytes = fromBase64(packed);
-  return Int8Array.from(
-    { length: count },
-    (_, i) => (((bytes[i >> 2] ?? 0) >> ((i & 3) * 2)) & 3) - 1,
-  );
-}
-
-/** Turn raw scores into ranked hits. Shared by the app, the trainer and the validator. */
-export function rank(
-  scores: ArrayLike<number>,
-  featureCount: number,
-  { threshold, closest }: Pick<SearchModel, 'threshold' | 'closest'>,
-): SearchResult {
-  const at = (i: number): number => scores[i] ?? 0;
-  const order = Array.from({ length: scores.length }, (_, i) => i).sort((x, y) => at(y) - at(x));
-  const hits = order.filter((i) => featureCount > 0 && at(i) >= threshold * featureCount);
-  if (hits.length) return { hits, guess: false };
-  const best = order[0];
-  const near = best !== undefined && featureCount > 0 && at(best) >= closest * featureCount;
-  return { hits: near ? [best] : [], guess: near };
-}
-
-export function createSearch(model: SearchModel): (query: string) => SearchResult {
-  const n = model.paths.length;
-  const weights = unpackWeights(model.weights, model.buckets * n);
-  const pairs = fromBase64(model.pairs);
-  return (query) => {
-    const { active, size } = features(tokenize(query), pairs, model.buckets, model.hash);
-    const scores = new Int32Array(n);
-    for (const f of active) {
-      for (let i = 0; i < n; i++) scores[i] = (scores[i] ?? 0) + (weights[f * n + i] ?? 0);
+    // "playdough" for "Play Dough"
+    for (let i = 2; i < n - 1; i++) {
+      const head = typed.slice(0, i);
+      const tail = typed.slice(i);
+      for (const t of titlesWith.get(head) ?? []) {
+        if (words[t]!.some((word, at, title) => title[at - 1] === head && word.startsWith(tail))) {
+          offer(costs, t, split);
+        }
+      }
     }
-    return rank(scores, size, model);
-  };
-}
+    return costs;
+  }
 
-/** Map hits onto the recipes the API returned. Recipes gone since the snapshot are dropped. */
-export function searchRecipes(
-  search: (query: string) => SearchResult,
-  paths: string[],
-  recipes: RecipeDto[],
-  query: string,
-): { recipes: RecipeDto[]; guess: boolean } {
-  const byPath = new Map(recipes.map((r) => [r.path, r]));
-  const { hits, guess } = search(query);
-  const found = hits.flatMap((i) => byPath.get(paths[i] ?? '') ?? []);
-  return { recipes: found, guess: guess && found.length > 0 };
+  function find(typed: string[]): SearchResult {
+    const { half, loose, joined, margin, sure } = weights;
+    const nothing: Costs = new Map();
+    let limit = 0;
+    /** Costs up to the last word, and up to the one before it. */
+    let total = nothing;
+    let previous = nothing;
+    typed.forEach((word, i) => {
+      if (i && !total.size && !previous.size) return;
+      const next: Costs = new Map();
+      const add = (soFar: Costs, costs: Costs, isStart: boolean): void => {
+        for (const [t, cost] of costs)
+          offer(next, t, cost + (isStart ? 0 : (soFar.get(t) ?? NEVER)));
+      };
+      // Several words that fit the same title back each other up.
+      add(total, read(word, allowed(word) + (typed.length > 1 ? loose : 0)), i === 0);
+      if (i) {
+        // "meat loaf" for "Meatloaf"
+        const whole = (typed[i - 1]! + word).slice(0, MAX_WORD);
+        add(previous, read(whole, allowed(whole) - joined), i === 1);
+      }
+      limit += allowed(word);
+      previous = total;
+      total = next;
+    });
+
+    let best = limit;
+    for (const cost of total.values()) best = Math.min(best, cost);
+    // Next to titles with the very words typed, corrections are noise.
+    const perfect = half * typed.length;
+    const cutoff = best > perfect ? Math.min(limit, best + margin) : perfect;
+    // By cost, then titles that start with the query, then short titles, then catalogue order.
+    const order = new Map<number, number>();
+    for (const [t, cost] of total) {
+      if (cost > cutoff) continue;
+      const title = words[t]!;
+      const isLeading = title[0]!.startsWith(typed[0]!.slice(0, MIN_LETTERS));
+      order.set(t, cost * 64 + (isLeading ? 0 : 32) + Math.min(title.length, 31));
+    }
+    const hits = [...order.keys()].sort((a, b) => order.get(a)! - order.get(b)! || a - b);
+    return { hits, guess: hits.length > 0 && best * 100 > sure * limit };
+  }
+
+  return (query) => {
+    const typed = tokenize(query).slice(0, MAX_QUERY_WORDS);
+    const result = find(typed);
+    // "chicken wi" is probably on its way to "chicken with".
+    const isFiller = typed.length > 1 && STOP_WORDS.includes(` ${typed.at(-1)}`);
+    return isFiller && !result.hits.length ? find(typed.slice(0, -1)) : result;
+  };
 }

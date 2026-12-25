@@ -10,7 +10,7 @@ Recipes are not mine; see the disclaimer in README.md.
 - `web/` - `@recipes/web`: Svelte 5 SPA (Vite). Bootstrap 5.3.2 stays so the look is unchanged (markup/classes copied from `archive/`).
   - `src/App.svelte` (routes + loading/error/404), `src/lib/` (`router.svelte.ts` history-API router with legacy `.html` redirect, `auth.svelte.ts`, `api.ts`, `tree.ts`), `src/components/` (`Layout`, `IndexTree`, `RecipePage`, `UploadDialog`, `AuthButton`, `StatusMessage`).
   - Auth: `VITE_AUTH_MODE=dev|supabase`. Dev login (token `dev-token`) exists only under `vite dev` (`import.meta.env.DEV`), it is stripped from production builds. Prod uses Supabase Google OAuth (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`). `VITE_SUPABASE_ANON_KEY` is the publishable key (`sb_publishable_…`), not a JWT. Only the upload button is gated.
-  - Search: `src/components/RecipeIndex.svelte` filters the index tree with a tiny linear model (`src/lib/search/model.ts` + generated `model.json`, 2-bit weights plus a letter-pair bitmap). It only knows the names in `scripts/search/snapshot.json` (dated); recipes added later are not searchable until `task search:refresh` (skill: `refresh-recipe-search`). Never edit either JSON by hand.
+  - Search: `src/components/RecipeIndex.svelte` filters the index tree with `src/lib/search/model.ts`, which indexes the titles the API returned and reads typed words with learned misspelling costs (`weights.json`, 20 small numbers). It holds no recipe names, so new recipes are searchable at once. Retrain only when the matching itself changes (skill: `refresh-recipe-search`). Never edit `weights.json` by hand.
   - Hosting must fall back to `index.html` for unknown paths (SPA, URLs are `/routes/<cat>/<slug>`).
 - `e2e/` - Playwright (chromium) tests; config starts API (:3101, temp copy of `data/`, dev auth, stub extractor) + `vite dev` (:5273). `e2e/baselines/` holds PNGs of the OLD site (1280x900 and 390x844) used for visual regression (macOS-only, skipped elsewhere unless `E2E_VISUAL=1`; `index-*-clip.png` = cropped top of the index); the toolbar is hidden via `hide-toolbar.css`. Never regenerate baselines.
 - `docker/` - `backend.Dockerfile` (esbuild bundle, `node server.mjs`), `frontend.Dockerfile` + `nginx.conf` + `security-headers.conf` (SPA fallback, legacy `.html` 301, `/api` proxy, CSP/security headers). `docker-compose.yml` is local-only (file store + dev auth).
@@ -29,7 +29,7 @@ Recipes are not mine; see the disclaimer in README.md.
 - `task lint` - eslint, prettier --check, typecheck. Run before declaring any task done; never use `any`/`@ts-ignore` to silence errors.
 - `task seed` - archive/ -> data/recipes.json + data/images/ (idempotent)
 - `task seed:supabase` - push data/ into Supabase (needs SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-- `task search:refresh` - `search:snapshot` (names from Supabase; `STORE=file` for the seed), `search:train` (hill climb, smallest model that passes), `search:validate` (accuracy table)
+- `task search:train` - relearn the search weights (hill climb on real titles, fetched to a gitignored folder and never committed). `task search:validate` - accuracy table on held-out titles
 - `task docker` - `docker compose up --build` (web :8080, api :3000; local dev auth only; the prod frontend has no dev sign-in, use curl with `Bearer dev-token`). `task docker:build` builds both images
 
 ## Data

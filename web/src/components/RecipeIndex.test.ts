@@ -2,14 +2,16 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { recipe } from '../fixtures';
-import model from '../lib/search/model.json';
 import RecipeIndex from './RecipeIndex.svelte';
 
-const recipes = model.paths.map((path) => {
-  const segments = path.split('/');
-  const slug = segments.pop() ?? '';
-  return recipe({ path, slug, category: segments, title: slug });
-});
+const recipes = [
+  ['breakfast', 'chocolate-chip-scones', 'Chocolate Chip Scones'],
+  ['crafts', 'play-dough', 'Play Dough'],
+  ['dinner/quick', 'chicken-and-broccoli', 'Chicken and Broccoli with Dill Sauce'],
+  ['dinner/quick', 'meatloaf', "Sym's Meatloaf"],
+].map(([category = '', slug = '', title = '']) =>
+  recipe({ path: `${category}/${slug}`, slug, category: category.split('/'), title }),
+);
 const links = () => screen.queryAllByTestId('index-link').map((a) => a.textContent);
 
 describe('RecipeIndex', () => {
@@ -37,6 +39,16 @@ describe('RecipeIndex', () => {
     await userEvent.type(screen.getByTestId('search-input'), 'zzzzzz');
     expect(screen.getByTestId('search-status')).toHaveTextContent('No recipes match “zzzzzz”');
     expect(screen.queryByTestId('index-tree')).toBeNull();
+  });
+
+  it('finds a recipe added after the page loaded', async () => {
+    const { rerender } = render(RecipeIndex, { recipes });
+    const input = screen.getByTestId('search-input');
+    await userEvent.type(input, 'zucchini');
+    expect(links()).toEqual([]);
+    const added = recipe({ path: 'sides/zucchini', slug: 'zucchini', title: 'Fried Zucchini' });
+    await rerender({ recipes: [...recipes, added] });
+    expect(screen.getByTestId('search-best')).toHaveTextContent('Fried Zucchini');
   });
 
   it('opens the best match on Enter', async () => {

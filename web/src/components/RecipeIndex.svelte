@@ -1,27 +1,21 @@
 <script lang="ts">
   import IndexTree from './IndexTree.svelte';
-  import model from '../lib/search/model.json';
-  import {
-    createSearch,
-    isSearchable,
-    searchRecipes,
-    type SearchModel,
-  } from '../lib/search/model';
+  import { createSearch, isSearchable } from '../lib/search/model';
   import { navigate } from '../lib/router.svelte';
   import type { RecipeDto } from '../lib/types';
 
   let { recipes }: { recipes: RecipeDto[] } = $props();
 
-  const search = createSearch(model as SearchModel);
+  // Rebuilt when the recipes change, not on every key.
+  const search = $derived(createSearch(recipes.map((r) => r.title)));
   let query = $state('');
 
   const active = $derived(isSearchable(query));
-  const result = $derived(
-    active ? searchRecipes(search, model.paths, recipes, query) : { recipes: [], guess: false },
-  );
-  const best = $derived(result.recipes[0]);
+  const result = $derived(active ? search(query) : { hits: [], guess: false });
+  const best = $derived(recipes[result.hits[0] ?? -1]);
   // Filter the API's list instead of using the ranked one, so the tree keeps its usual order.
-  const shown = $derived(active ? recipes.filter((r) => result.recipes.includes(r)) : recipes);
+  const matches = $derived(new Set(result.hits));
+  const shown = $derived(active ? recipes.filter((_, i) => matches.has(i)) : recipes);
 
   function openBest(event: SubmitEvent) {
     event.preventDefault();
@@ -44,7 +38,7 @@
     {#if best}
       {result.guess ? 'Closest match:' : 'Best match:'}
       <a href={`/routes/${best.path}`} data-testid="search-best">{best.title}</a>
-      {#if result.recipes.length > 1}(+{result.recipes.length - 1} more){/if}
+      {#if shown.length > 1}(+{shown.length - 1} more){/if}
     {:else if active}
       No recipes match “{query.trim()}”
     {/if}

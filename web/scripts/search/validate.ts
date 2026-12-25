@@ -1,18 +1,17 @@
-/** Score the committed model against its snapshot. Exits 1 when a required query is wrong. */
-import { createSearch } from '../../src/lib/search/model.js';
-import { buildCases } from './cases.js';
-import { evaluate, formatReport } from './evaluate.js';
-import { readModel, readSnapshot } from './files.js';
+/** Score the committed weights on held-out titles. Exits 1 when correctly typed words fail. */
+import { buildCatalogues } from './catalogues.js';
+import { evaluate, fitness, formatReport } from './evaluate.js';
 
-const model = readModel();
-const snapshot = readSnapshot();
-if (model.snapshot.sha256 !== snapshot.sha256) {
-  console.error('The model was not trained on this snapshot. Run `task search:train`.');
+const report = evaluate(buildCatalogues('held out', 777));
+console.log(formatReport(report));
+console.log(`Fitness ${fitness(report).toFixed(4)}`);
+const failed = Object.values(report).some((scores) =>
+  (['word', 'half word', 'words'] as const).some((kind) => {
+    const score = scores[kind];
+    return !score || score.right < score.total || score.exact < score.total;
+  }),
+);
+if (failed) {
+  console.error('Correctly typed words must always find exactly the right titles.');
   process.exit(1);
 }
-const report = evaluate(buildCases(snapshot.recipes.map((r) => r.title)), createSearch(model));
-console.log(
-  `Model ${model.snapshot.id}: ${model.paths.length} recipes, ${atob(model.weights).length} bytes of weights + ${atob(model.pairs).length} byte pair bitmap`,
-);
-console.log(formatReport(report));
-if (report.failures.length) process.exit(1);

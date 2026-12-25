@@ -1,289 +1,145 @@
 /**
- * Hill climb the smallest model that gets every required query right.
- *
- * For a given number of buckets, start with all weights at 0 and repeatedly set each weight to
- * whichever of -1, 0, 1, 2 lowers the loss most, giving failed queries more say after each round.
- * Many hash functions are tried. Buckets grow until a model passes; more buckets = more bytes.
- * Seeds are fixed, so the same snapshot always gives the same model.
+ * Hill climb the weights of the recipe search and write weights.json. Runs from the same start with
+ * the same seed give the same weights on any machine; the cores only change how long it takes.
  */
-import { execFile } from 'node:child_process';
+import { fork } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
-import {
-  createSearch,
-  features,
-  packWeights,
-  pairBitmap,
-  rank,
-  toBase64,
-  tokenize,
-  type SearchModel,
-} from '../../src/lib/search/model.js';
-import { buildCases, isHeldOut, REQUIRED, type Case, type Kind } from './cases.js';
-import { evaluate, formatReport } from './evaluate.js';
-import { MODEL_FILE, readSnapshot } from './files.js';
+import type { Weights } from '../../src/lib/search/model.js';
+import { buildCatalogues } from './catalogues.js';
+import { evaluate, fitness, merge, type Report } from './evaluate.js';
+import { pick, random, shuffle } from './random.js';
 
-const VALUES = [-1, 0, 1, 2];
-const THRESHOLD = 0.8;
-const SHARPNESS = 0.9;
-const ROUNDS = 9;
-const BUCKET_STEP = 4;
-const FIRST_BUCKETS = 32;
-const MAX_BUCKETS = 512;
-const JOBS = 4;
-const TRIES_PER_JOB = 12;
-/** Train on one in this many typos (they outnumber real words 50 to 1). */
-const TYPO_SAMPLE = 6;
-const IMPORTANCE: Partial<Record<Kind, number>> = {
-  'first word': 20,
-  'any word': 10,
-  'two words': 5,
-  '3 letters': 3,
-  typo: 1,
-  other: 2,
+type Name = keyof Weights;
+const SEED = 1;
+const FILE = fileURLToPath(new URL('../../src/lib/search/weights.json', import.meta.url));
+
+/** Round numbers near what earlier runs found. A better start only makes the climb shorter. */
+const START: Weights = {
+  /** A wrong letter that is close: next key, both vowels, or a similar sound. Else `other`. */
+  near: 20,
+  other: 30,
+  /** A letter left out, one too many, one typed twice, and two that changed places. */
+  miss: 10,
+  extra: 30,
+  double: 20,
+  swap: 15,
+  /** The first letter is wrong, which is rare. */
+  first: 5,
+  /** The word is not finished. */
+  half: 5,
+  /** Correcting a word that the catalogue has, and correcting anything at all. */
+  known: 20,
+  slip: 20,
+  /** Per halving of the number of titles with the word meant, and per doubling of all titles. */
+  rare: 8,
+  crowd: 8,
+  /** Taken off per letter triple that no title has: it is likely a slip. */
+  odd: 4,
+  /** One word typed for two ("playdough"), and two typed for one ("meat loaf"). */
+  split: 20,
+  joined: 25,
+  /** Highest cost of a word of six letters, more per further letter, and more next to other words. */
+  base: 50,
+  perLetter: 8,
+  loose: 15,
+  /** Titles this much dearer than the best one are still listed. */
+  margin: 15,
+  /** A result is called a guess above this percentage of the highest cost. Set after the climb. */
+  sure: 80,
 };
+const NAMES = (Object.keys(START) as Name[]).filter((name) => name !== 'sure');
+/** Random moves of several weights per round: some only help together. */
+const JOINT_MOVES = 80;
+/** Guesses should be right less often than this, or they do not deserve the label. */
+const GUESS_RIGHT = 0.85;
 
-interface Candidate {
-  failures: number;
-  /** Trained-on typos whose top score is right; breaks ties. */
-  typos: number;
-  hash: SearchModel['hash'];
-  weights: number[];
-}
+type Evaluate = (weights: Weights) => Promise<Report>;
 
-interface Row {
-  case: Case;
-  counts: [bucket: number, count: number][];
-  size: number;
-  cut: number;
-  weight: number;
-  scores: Int32Array;
-  expected: boolean[];
-  best: boolean[];
-  sumAll: number;
-  sumBest: number;
-}
-
-/** Loop-safe read of a typed array that is always in range here. */
-const get = (a: Int32Array | Float64Array | Int8Array, i: number): number => a[i] as number;
-const EXP = Float64Array.from({ length: 1001 }, (_, i) => Math.exp((i - 500) * SHARPNESS));
-const exp = (score: number): number => get(EXP, score + 500);
-
-function climb(
-  cases: Case[],
-  pairs: Uint8Array,
-  n: number,
-  buckets: number,
-  hash: SearchModel['hash'],
-): Candidate {
-  const rows = cases.map((c): Row => {
-    const { active, size } = features(tokenize(c.query), pairs, buckets, hash);
-    const counts = new Map<number, number>();
-    for (const f of active) counts.set(f, (counts.get(f) ?? 0) + 1);
-    const recipes = Array.from({ length: n }, (_, i) => i);
-    return {
-      case: c,
-      counts: [...counts],
-      size,
-      cut: Math.exp(-THRESHOLD * size * SHARPNESS),
-      weight: IMPORTANCE[c.kind] ?? 1,
-      scores: new Int32Array(n),
-      expected: recipes.map((i) => c.expected.includes(i)),
-      best: recipes.map((i) => c.best.includes(i)),
-      sumAll: 0,
-      sumBest: 0,
-    };
-  });
-  const byBucket = Array.from({ length: buckets }, (): [Row, number][] => []);
-  for (const row of rows) for (const [f, count] of row.counts) byBucket[f]?.push([row, count]);
-
-  const refresh = (row: Row): void => {
-    row.sumAll = row.sumBest = 0;
-    for (let i = 0; i < n; i++) {
-      const e = exp(get(row.scores, i));
-      row.sumAll += e;
-      if (row.best[i]) row.sumBest += e;
-    }
+async function climb(run: Evaluate): Promise<Weights> {
+  const r = random(SEED);
+  let weights = START;
+  let best = fitness(await run(weights));
+  const tryChange = async (change: Partial<Weights>): Promise<boolean> => {
+    const next = { ...weights, ...change };
+    if (Object.values(next).some((value) => value < 0)) return false;
+    const value = fitness(await run(next));
+    if (value <= best + 1e-9) return false;
+    [weights, best] = [next, value];
+    return true;
   };
-  rows.forEach(refresh);
 
-  /** Loss change when a recipe's weight in one bucket moves by `step`. */
-  const change = (touched: [Row, number][], i: number, step: number): number => {
-    let total = 0;
-    for (const [row, count] of touched) {
-      const from = exp(get(row.scores, i));
-      const to = exp(get(row.scores, i) + step * count);
-      // Listed or not: logistic loss around the threshold.
-      let delta = row.expected[i]
-        ? Math.log((1 + 1 / (to * row.cut)) / (1 + 1 / (from * row.cut)))
-        : Math.log((1 + to * row.cut) / (1 + from * row.cut));
-      // Best match first: softmax loss over all recipes.
-      if (row.case.best.length) {
-        delta += Math.log((row.sumAll + to - from) / row.sumAll);
-        if (row.best[i]) delta -= Math.log((row.sumBest + to - from) / row.sumBest);
+  for (let round = 0; ; round++) {
+    const before = best;
+    const size = round % 2 ? 1 : 2;
+    for (const name of shuffle(r, NAMES)) {
+      for (const step of [size, -size]) {
+        let steps = 0;
+        while (await tryChange({ [name]: weights[name] + step })) steps++;
+        if (steps) break;
       }
-      total += delta * row.weight;
     }
-    return total;
-  };
-
-  const weights = new Int8Array(buckets * n);
-  let winner: Candidate | undefined;
-  for (let round = 0; round < ROUNDS; round++) {
-    for (let sweep = 0; sweep < (round ? 2 : 5); sweep++) {
-      let moved = false;
-      byBucket.forEach((touched, f) => {
-        for (let i = 0; i < n; i++) {
-          const old = get(weights, f * n + i);
-          let value = old;
-          let gain = -1e-6;
-          for (const v of VALUES) {
-            const delta = v === old ? 0 : change(touched, i, v - old);
-            if (delta < gain) [gain, value] = [delta, v];
-          }
-          if (value === old) continue;
-          moved = true;
-          weights[f * n + i] = value;
-          for (const [row, count] of touched) {
-            row.scores[i] = get(row.scores, i) + (value - old) * count;
-            refresh(row);
-          }
-        }
-      });
-      if (!moved) break;
-    }
-
-    let failures = 0;
-    let typos = 0;
-    for (const row of rows) {
-      const { expected, best, kind } = row.case;
-      if (kind === 'typo') {
-        const top = rank(row.scores, row.size, { threshold: THRESHOLD, closest: 0 }).hits[0];
-        if (top !== undefined && best.includes(top)) typos++;
+    for (let k = 0; k < JOINT_MOVES; k++) {
+      const change: Partial<Weights> = {};
+      for (const name of shuffle(r, NAMES).slice(0, 2 + (k % 3))) {
+        change[name] = weights[name] + pick(r, [-3, -2, -1, 1, 2, 3]);
       }
-      if (!REQUIRED.includes(kind)) continue;
-      const { hits } = rank(row.scores, row.size, { threshold: THRESHOLD, closest: Infinity });
-      const exact = hits.length === expected.length && hits.every((i) => expected.includes(i));
-      if (exact && best.includes(hits[0] ?? -1)) continue;
-      failures++;
-      row.weight *= 1.5;
+      await tryChange(change);
     }
-    if (
-      !winner ||
-      failures < winner.failures ||
-      (failures === winner.failures && typos > winner.typos)
-    ) {
-      winner = { failures, typos, hash, weights: [...weights] };
-    }
+    console.log(`Round ${round + 1}: ${best.toFixed(5)} ${JSON.stringify(weights)}`);
+    if (size === 1 && best === before) return weights;
   }
-  if (!winner) throw new Error('ROUNDS must be positive');
-  return winner;
 }
 
-const better = (a: Candidate, b: Candidate): Candidate =>
-  b.failures < a.failures || (b.failures === a.failures && b.typos > a.typos) ? b : a;
-
-function search(titles: string[], buckets: number, job: number): Candidate {
-  let seen = 0;
-  const cases = buildCases(titles).filter(
-    (c) => !isHeldOut(c.kind) && (c.kind !== 'typo' || seen++ % TYPO_SAMPLE === 0),
-  );
-  const pairs = pairBitmap(titles.flatMap(tokenize));
-  let state = 1 + job * 7919 + buckets * 104_729;
-  const random = (max: number): number => {
-    state = (state * 48_271) % 2_147_483_647;
-    return state % max;
-  };
-  const attempt = (): Candidate =>
-    climb(cases, pairs, titles.length, buckets, [
-      1 + random(63),
-      1 + random(63),
-      random(8),
-      1 + random(63),
-      random(buckets),
-    ]);
-  let winner = attempt();
-  for (let i = 1; i < TRIES_PER_JOB; i++) winner = better(winner, attempt());
-  return winner;
-}
-
-/**
- * Pick the "closest match" cut-off that best separates typos from unrelated words. Typos count
- * double: a wrong guess is labelled as a guess, while a missed typo is a failed search.
- */
-function tuneClosest(model: SearchModel, cases: Case[]): number {
-  let winner = { closest: THRESHOLD, value: -1 };
-  for (let tenth = 0; tenth <= THRESHOLD * 20; tenth++) {
-    const closest = tenth / 20;
-    const { scores } = evaluate(cases, createSearch({ ...model, closest }));
-    const share = (kind: Kind): number => {
-      const s = scores.get(kind);
-      return s ? s.best / s.total : 0;
-    };
-    const value = 2 * share('typo') + share('other');
-    if (value > winner.value) winner = { closest, value };
+/** The lowest cut-off above which results are too often wrong to be shown as sure. */
+async function chooseSure(run: Evaluate, weights: Weights): Promise<number> {
+  for (let sure = 50; sure < 100; sure += 5) {
+    const scores = Object.values(await run({ ...weights, sure })).flatMap((s) => Object.values(s));
+    const sum = (key: 'guesses' | 'rightGuesses') => scores.reduce((n, s) => n + s[key], 0);
+    if (sum('rightGuesses') < GUESS_RIGHT * sum('guesses')) return sure;
   }
-  return winner.closest;
+  return 100;
 }
 
 async function main(): Promise<void> {
-  const { recipes, ...snapshot } = readSnapshot();
-  const titles = recipes.map((r) => r.title);
-  const run = promisify(execFile);
-  const self = fileURLToPath(import.meta.url);
-
-  /** JOBS independent searches; the job split is fixed so results do not depend on the machine. */
-  const trySize = async (buckets: number): Promise<Candidate> => {
-    const results: Candidate[] = [];
-    let next = 0;
-    const worker = async (): Promise<void> => {
-      while (next < JOBS) {
-        const job = next++;
-        const args = [...process.execArgv, self, String(buckets), String(job)];
-        const { stdout } = await run(process.execPath, args, { maxBuffer: 1 << 26 });
-        results[job] = JSON.parse(stdout) as Candidate;
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(JOBS, availableParallelism()) }, worker));
-    return results.reduce(better);
-  };
-
-  for (let buckets = FIRST_BUCKETS; buckets <= MAX_BUCKETS;) {
-    const found = await trySize(buckets);
-    const bytes = Math.ceil((buckets * titles.length) / 4) + pairBitmap([]).length;
-    console.log(
-      `${buckets} buckets, ${bytes} bytes with the pair bitmap: ${found.failures} required queries wrong`,
+  const parts = availableParallelism();
+  const workers = await Promise.all(
+    Array.from({ length: parts }, async (_, part) => {
+      const child = fork(fileURLToPath(import.meta.url), [String(part), String(parts)], {
+        execArgv: process.execArgv,
+      });
+      child.on('exit', (code) => code && process.exit(code));
+      await new Promise((ready) => child.once('message', ready));
+      return child;
+    }),
+  );
+  // One evaluation runs at a time, so the next message from a worker is always its answer.
+  const run: Evaluate = async (weights) =>
+    merge(
+      await Promise.all(
+        workers.map(
+          (worker) =>
+            new Promise<Report>((done) => {
+              worker.once('message', (report) => done(report as Report));
+              worker.send(weights);
+            }),
+        ),
+      ),
     );
-    if (found.failures) {
-      // Far off: take bigger steps.
-      buckets += BUCKET_STEP * Math.min(8, 1 + Math.floor(found.failures / 8));
-      continue;
-    }
-    const model: SearchModel = {
-      snapshot,
-      paths: recipes.map((r) => r.path),
-      buckets,
-      hash: found.hash,
-      pairs: toBase64(pairBitmap(titles.flatMap(tokenize))),
-      threshold: THRESHOLD,
-      closest: THRESHOLD,
-      weights: packWeights(found.weights),
-    };
-    const cases = buildCases(titles);
-    model.closest = tuneClosest(model, cases);
-    writeFileSync(MODEL_FILE, `${JSON.stringify(model, null, 2)}\n`);
-    console.log(formatReport(evaluate(cases, createSearch(model))));
-    return;
-  }
-  throw new Error(`No passing model up to ${MAX_BUCKETS} buckets`);
+  const weights = await climb(run);
+  weights.sure = await chooseSure(run, weights);
+  writeFileSync(FILE, JSON.stringify(weights));
+  workers.forEach((worker) => worker.disconnect());
 }
 
-const [buckets, job] = process.argv.slice(2).map(Number);
-if (buckets !== undefined && job !== undefined) {
-  const titles = readSnapshot().recipes.map((r) => r.title);
-  process.stdout.write(JSON.stringify(search(titles, buckets, job)));
-} else {
-  await main();
+const [part, parts] = process.argv.slice(2).map(Number);
+if (part === undefined || parts === undefined) await main();
+else {
+  const catalogues = buildCatalogues('train', SEED).map((catalogue) => ({
+    ...catalogue,
+    cases: catalogue.cases.filter((_, i) => i % parts === part),
+  }));
+  process.on('message', (weights: Weights) => process.send!(evaluate(catalogues, weights)));
+  process.send!('ready');
 }
