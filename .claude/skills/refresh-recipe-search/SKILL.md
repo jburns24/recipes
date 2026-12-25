@@ -16,8 +16,9 @@ queries in `web/scripts/search/` (`cases.ts`, `typos.ts`, `catalogues.ts`).
 2. Run `task search:train` in the background; it takes about 15 minutes on 4 cores. It always starts from
    `START` in `train.ts` with a fixed seed, so the same code gives the same weights. Without the
    `task` CLI, run the commands under `search:*` in `Taskfile.yml`.
-3. Compare the tables. Keep the new weights only if "RECIPE EXISTS" and "NO SUCH RECIPE" are no worse
-   for any size. "word", "half word" and "words" must stay at 100%.
+3. Compare the tables. Keep the new weights only if "RECIPE EXISTS", "NO SUCH RECIPE" and "SEARCH
+   HABITS" (`habits.ts`: extra words, fillers and misspelled titles, not trained on) are no worse for
+   any size. "word", "half word" and "words" must stay at 100%.
 4. Run `task lint` and `task test:unit`, and report both tables.
 
 To fix one bad query, add its kind of mistake to the training queries. Never edit `weights.json` by

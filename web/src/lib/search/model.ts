@@ -27,6 +27,15 @@ const MAX_QUERY_WORDS = 10;
 const NEVER = 1e6;
 
 const STOP_WORDS = ' and with aka the a of ';
+/** Words about the search more than the food. They count in titles, but a title may lack them. */
+export const EXTRA_WORDS =
+  ' recipe recipes easy best quick simple homemade how to make for dinner lunch ';
+
+/**
+ * A title word that this many times fewer titles have than a similar one may be a variant of it, or
+ * a misspelling: "Brocolli" next to a hundred titles with "Broccoli".
+ */
+const FAR_COMMONER = 8;
 
 /** Lowercase words of letters and digits in any script, without accents and filler words. */
 export const tokenize = (text: string): string[] =>
@@ -53,10 +62,9 @@ const isVowel = (letter: string): boolean => 'aeiouy'.includes(letter);
 function substitute(a: string, b: string, { near, other }: Weights): number {
   if (a === b) return 0;
   if (a < 'a' || b < 'a') return NEVER;
-  const gap = Math.abs(KEYBOARD.indexOf(a) - KEYBOARD.indexOf(b));
-  return gap === 1 ||
-    gap === 10 ||
-    gap === 11 ||
+  const [from, to] = [KEYBOARD.indexOf(a), KEYBOARD.indexOf(b)];
+  const gap = Math.abs(from - to);
+  return (from >= 0 && to >= 0 && (gap === 1 || gap === 10 || gap === 11)) ||
     (isVowel(a) && isVowel(b)) ||
     SOUND_ALIKE.includes(a + b) ||
     SOUND_ALIKE.includes(b + a)
@@ -106,19 +114,16 @@ export function createSearch(
   const allowed = (typed: string): number =>
     Math.max(0, weights.base + weights.perLetter * (typed.length - 6));
 
-  /** Titles with a word that `typed` may stand for, up to a cost of `limit`. */
-  function read(typed: string, limit: number): Costs {
-    const { miss, extra, double, swap, first, half, known, slip, rare, crowd, odd, split } =
-      weights;
-    const costs: Costs = new Map();
-    const n = typed.length;
+  /** Cost of the best title that has every word typed, though maybe none of them finished. */
+  const almost = weights.half + 1;
 
-    // Letters in an order the catalogue never has suggest a slip; a word it does have does not.
-    const correction =
-      slip +
-      (vocabulary.some((word) => word.startsWith(typed)) ? known : 0) -
-      odd * triples(typed).filter((triple) => !knownTriples.has(triple)).length;
-    const bound = Math.max(half, limit - correction);
+  /**
+   * Weighted edit distance from `typed` to every catalogue word that it is at most `bound` from.
+   * Longer words are compared by the part typed so far, plus `half`.
+   */
+  function compare(typed: string, bound: number, found: (word: string, slips: number) => void) {
+    const { miss, extra, double, swap, half } = weights;
+    const n = typed.length;
     const shortest = n - bound / Math.min(double, extra);
 
     const extras = Int32Array.from({ length: n }, (_, i) =>
@@ -179,7 +184,28 @@ export function createSearch(
           slips = Math.min(slips, table[r * row + n]! + (r < word.length ? half : 0));
         }
       }
-      if (slips > bound) return;
+      if (slips <= bound) found(word, slips);
+    });
+  }
+
+  /** Titles with a word that `typed` may stand for, up to a cost of `limit`. */
+  function read(typed: string, limit: number): Costs {
+    const { first, half, known, slip, rare, crowd, odd, split } = weights;
+    const costs: Costs = new Map();
+    const n = typed.length;
+
+    let exact = 0;
+    for (const word of vocabulary)
+      if (word.startsWith(typed)) exact += titlesWith.get(word)!.length;
+    // Letters in an order the catalogue never has suggest a slip; a word it does have does not.
+    const correction =
+      slip +
+      (exact ? known : 0) -
+      odd * triples(typed).filter((triple) => !knownTriples.has(triple)).length;
+    // Variants differ by a detail inside the word. Short words with one are mostly other words.
+    const detail = exact ? 5 * (n - 2) - 1 : 0;
+
+    compare(typed, Math.max(half, detail, limit - correction), (word, slips) => {
       const list = titlesWith.get(word)!;
       let cost = slips;
       if (!word.startsWith(typed)) {
@@ -187,6 +213,12 @@ export function createSearch(
         cost += correction + (word[0] === typed[0] ? 0 : first);
         cost += (rare * (Math.clz32(list.length) - 30)) >> 2;
         cost -= (crowd * (Math.clz32(titles.length) - 22)) >> 2;
+        const isVariant =
+          slips <= detail &&
+          list.length >= FAR_COMMONER * exact &&
+          word[0] === typed[0] &&
+          (word.at(-1) === typed[n - 1] || word.includes(typed.slice(-2)));
+        if (isVariant) cost = almost;
       }
       if (cost <= limit) for (const t of list) offer(costs, t, cost);
     });
@@ -204,14 +236,33 @@ export function createSearch(
     return costs;
   }
 
-  function find(typed: string[]): SearchResult {
-    const { half, loose, joined, margin, sure } = weights;
+  return (query) => {
+    const { loose, joined, margin, sure } = weights;
+    let typed = tokenize(query).slice(0, MAX_QUERY_WORDS);
+    // Next to titles with the very words typed, corrections are noise.
+    const perfect = almost * typed.length;
+
+    /** What it costs a title to lack a word, for words that it may lack. */
+    const optional = new Map<string, number>();
+    const last = ` ${typed.at(-1)}`;
+    for (const word of typed) {
+      if (EXTRA_WORDS.includes(` ${word} `)) optional.set(word, perfect + margin);
+    }
+    // "chicken wi" is maybe on its way to "chicken with", and "chicken rec" to "chicken recipe".
+    if (STOP_WORDS.includes(last)) optional.set(last.slice(1), almost);
+    else if (EXTRA_WORDS.includes(last)) optional.set(last.slice(1), perfect + margin);
+    if (optional.size === new Set(typed).size) optional.delete(typed[0]!);
+    const needed = typed.filter((word) => !optional.has(word));
+    typed = [...needed, ...typed.filter((word) => optional.has(word))];
+
     const nothing: Costs = new Map();
     let limit = 0;
     /** Costs up to the last word, and up to the one before it. */
     let total = nothing;
     let previous = nothing;
     typed.forEach((word, i) => {
+      const lacking = optional.get(word);
+      limit += lacking ?? allowed(word);
       if (i && !total.size && !previous.size) return;
       const next: Costs = new Map();
       const add = (soFar: Costs, costs: Costs, isStart: boolean): void => {
@@ -219,21 +270,19 @@ export function createSearch(
           offer(next, t, cost + (isStart ? 0 : (soFar.get(t) ?? NEVER)));
       };
       // Several words that fit the same title back each other up.
-      add(total, read(word, allowed(word) + (typed.length > 1 ? loose : 0)), i === 0);
+      add(total, read(word, allowed(word) + (needed.length > 1 ? loose : 0)), i === 0);
       if (i) {
         // "meat loaf" for "Meatloaf"
         const whole = (typed[i - 1]! + word).slice(0, MAX_WORD);
         add(previous, read(whole, allowed(whole) - joined), i === 1);
       }
-      limit += allowed(word);
+      if (lacking) for (const [t, cost] of total) offer(next, t, cost + lacking);
       previous = total;
       total = next;
     });
 
     let best = limit;
     for (const cost of total.values()) best = Math.min(best, cost);
-    // Next to titles with the very words typed, corrections are noise.
-    const perfect = half * typed.length;
     const cutoff = best > perfect ? Math.min(limit, best + margin) : perfect;
     // By cost, then titles that start with the query, then short titles, then catalogue order.
     const order = new Map<number, number>();
@@ -245,13 +294,5 @@ export function createSearch(
     }
     const hits = [...order.keys()].sort((a, b) => order.get(a)! - order.get(b)! || a - b);
     return { hits, guess: hits.length > 0 && best * 100 > sure * limit };
-  }
-
-  return (query) => {
-    const typed = tokenize(query).slice(0, MAX_QUERY_WORDS);
-    const result = find(typed);
-    // "chicken wi" is probably on its way to "chicken with".
-    const isFiller = typed.length > 1 && STOP_WORDS.includes(` ${typed.at(-1)}`);
-    return isFiller && !result.hits.length ? find(typed.slice(0, -1)) : result;
   };
 }

@@ -1,4 +1,4 @@
-import { tokenize } from '../../src/lib/search/model.js';
+import { EXTRA_WORDS, tokenize } from '../../src/lib/search/model.js';
 import { pick, random, shuffle, type Random } from './random.js';
 import { byEar, slip } from './typos.js';
 
@@ -22,13 +22,24 @@ export const ABSENT = [
   'everyday word',
   'nonsense',
 ] as const;
-export type Kind = (typeof PRESENT)[number] | (typeof ABSENT)[number];
+/** Queries of habits.ts, which are checked but not trained on. */
+export const HABITS = [
+  'extra words',
+  'extra words, other food',
+  'next word',
+  'misspelled title',
+] as const;
+export type HabitKind = (typeof HABITS)[number];
+type TrainedKind = (typeof PRESENT)[number] | (typeof ABSENT)[number];
+export type Kind = TrainedKind | HabitKind;
 
 export interface Case {
   query: string;
   kind: Kind;
   /** Titles where every word meant starts one of the words. Empty for the ABSENT kinds. */
   expected: number[];
+  /** Titles that all have to be listed for the answer to be right, not only a good first one. */
+  listed?: number[];
 }
 
 const EVERYDAY =
@@ -107,7 +118,7 @@ export function buildCases(titles: string[], options: CaseOptions): Case[] {
 
   type Query = [typed: string, meant: string[]];
   const typo = (word: string, slips?: number): Query => [mistype(word, slips), [word]];
-  const make: Record<Kind, () => Query | undefined> = {
+  const make: Record<TrainedKind, () => Query | undefined> = {
     word: () => {
       const word = wordOf(3);
       return [word, [word]];
@@ -161,6 +172,8 @@ export function buildCases(titles: string[], options: CaseOptions): Case[] {
     'other food, slip': () => typo(pick(r, missing)),
     'not together': () => {
       const meant = shuffle(r, [wordOf(3), r() < 0.5 ? pick(r, missing) : wordOf(4)]);
+      // "easy casserole" may find any casserole.
+      if (meant.some((word) => EXTRA_WORDS.includes(` ${word} `))) return undefined;
       return [meant.join(' '), meant];
     },
     'everyday word': () => {

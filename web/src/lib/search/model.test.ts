@@ -41,6 +41,53 @@ describe('createSearch', () => {
       expect(found(typed)).toEqual(['Chicken and Broccoli with Dill Sauce']);
   });
 
+  it('still lists other titles when the last word may be a filler or may not', () => {
+    const list = createSearch(['Tuna Bake', 'Tuna and Dill', 'Tuna Wraps', 'Plain Wraps']);
+    for (const typed of ['tuna w', 'tuna wi', 'tuna an']) {
+      expect([...list(typed).hits].sort()).toEqual([0, 1, 2]);
+    }
+    expect(list('tuna w').hits[0]).toBe(2);
+    expect(list('tuna wr').hits).toEqual([2]);
+  });
+
+  it.each(['# recipe', 'easy #', 'best # recipes', 'homemade #', '# for dinner', '# rec'])(
+    'does not need the extra words in "%s"',
+    (query) => {
+      const typed = (food: string) => query.replace('#', food);
+      expect(found(typed('chicken vegetables'))).toEqual([
+        'One Pot Chicken and Vegetables Skillet',
+      ]);
+      expect(found(typed('chocolat scones'))).toEqual(['Chocolate Chip Scones']);
+      expect(found(typed('fried rice'))).toEqual([]);
+      expect(found(typed('chocolate mousse'))).toEqual([]);
+    },
+  );
+
+  it('counts extra words that a title has', () => {
+    const list = createSearch(['Pickles', 'Homemade Pickles', 'Easy Bread']);
+    expect(list('homemade pickles').hits).toEqual([1]);
+    expect(list('homemade pickles recipe').hits).toEqual([1]);
+    expect(list('easy').hits).toEqual([2]);
+    expect(list('easy recipes').hits).toEqual([2]);
+    expect(list('easy pickles').hits).toEqual([0, 1]);
+  });
+
+  it('lists the common spelling after a rare one', () => {
+    const soups = Array.from({ length: 12 }, (_, i) => `Broccoli Soup ${i}`);
+    const breads = Array.from({ length: 12 }, (_, i) => `Butter Bread ${i}`);
+    const list = createSearch([...soups, ...breads, 'Brocolli Bake', 'Batter Mix']);
+    expect(list('brocolli').hits).toEqual([24, ...soups.keys()]);
+    expect(list('broccoli').hits).toEqual([...soups.keys()]);
+    expect(list('batter').hits).toEqual([25]);
+  });
+
+  it('knows neighbouring keys only for letters that are on the keyboard', () => {
+    // Three wrong letters in seven are too many, unless they count as close ones.
+    const list = createSearch(['Пирожки', 'Борщ']);
+    expect(list('пzzzжки').hits).toEqual([]);
+    expect(list('пqpqжки').hits).toEqual([]);
+  });
+
   it('puts whole words before longer ones', () => {
     expect(found('butter')).toEqual(['Butterbeer']);
     expect(createSearch(['Butterbeer', 'Peanut Butter'])('butter').hits).toEqual([1, 0]);

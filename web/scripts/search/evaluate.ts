@@ -1,5 +1,5 @@
 import { createSearch, type Weights } from '../../src/lib/search/model.js';
-import { ABSENT, PRESENT, type Kind } from './cases.js';
+import { ABSENT, HABITS, PRESENT, type Kind } from './cases.js';
 import type { Catalogue, Size } from './catalogues.js';
 
 export interface Score {
@@ -21,10 +21,11 @@ export function evaluate(catalogues: Catalogue[], weights?: Weights): Report {
   for (const { size, titles, cases } of catalogues) {
     const search = createSearch(titles, weights);
     const scores = (report[size] ??= {});
-    for (const { query, kind, expected } of cases) {
+    for (const { query, kind, expected, listed } of cases) {
       const { hits, guess } = search(query);
       const wanted = new Set(expected);
-      const isRight = wanted.size ? wanted.has(hits[0] ?? -1) : !hits.length;
+      const isFirstRight = wanted.size ? wanted.has(hits[0] ?? -1) : !hits.length;
+      const isRight = isFirstRight && (listed ?? []).every((t) => hits.includes(t));
       const score = (scores[kind] ??= emptyScore());
       score.total++;
       if (isRight) score.right++;
@@ -78,19 +79,20 @@ export function formatReport(report: Report): string {
   const percent = (part: number): string => (100 * part).toFixed(1).padStart(6);
   const sizes = Object.entries(report);
   const line = (label: string, cells: string[]): string =>
-    [label.padEnd(18), ...cells.map((c) => c.padEnd(26))].join('').trimEnd();
+    [label.padEnd(25), ...cells.map((c) => c.padEnd(26))].join('').trimEnd();
   return [
     'Best match and exact list in %, then guesses and how many of them were right.',
     line(
       '',
       sizes.map(([size]) => size),
     ),
-    ...[...PRESENT, ...ABSENT].map((kind) =>
+    ...[...PRESENT, ...ABSENT, ...HABITS].map((kind) =>
       line(
         kind,
         sizes.map(([, scores]) => {
-          const s = scores[kind] ?? emptyScore();
-          const n = Math.max(1, s.total);
+          const s = scores[kind];
+          if (!s) return '     -     -';
+          const n = s.total;
           return `${percent(s.right / n)}${percent(s.exact / n)}  ${s.guesses}/${s.rightGuesses}`;
         }),
       ),
@@ -102,6 +104,10 @@ export function formatReport(report: Report): string {
     line(
       'NO SUCH RECIPE',
       sizes.map(([, scores]) => percent(share(scores, ABSENT))),
+    ),
+    line(
+      'SEARCH HABITS',
+      sizes.map(([, scores]) => percent(share(scores, HABITS))),
     ),
   ].join('\n');
 }
